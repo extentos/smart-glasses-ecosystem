@@ -1,0 +1,1457 @@
+{
+  "lastUpdated": "2026-08-05",
+  "columns": [
+    {
+      "key": "sdk",
+      "label": "Third-party SDK",
+      "note": "Is there an official SDK a third-party developer can build on today?"
+    },
+    {
+      "key": "appModel",
+      "label": "App model",
+      "note": "How a third-party app is structured — a companion/extension app on a phone, or an app that runs on the glasses (native or web). (VR-style headsets are a separate device category.)"
+    },
+    {
+      "key": "distribution",
+      "label": "Distribution today",
+      "note": "How a third-party app actually reaches an end user right now."
+    },
+    {
+      "key": "publicPublishing",
+      "label": "Public publishing",
+      "note": "Can any developer publish to any user, store-style — or is it gated?"
+    },
+    {
+      "key": "displayUi",
+      "label": "Third-party UI on-lens",
+      "note": "Can a third-party app render its own UI to a display/HUD on the device?"
+    },
+    {
+      "key": "aiAccess",
+      "label": "AI / assistant access",
+      "note": "Is the platform AI/assistant open to third parties, or must you bring your own AI?"
+    }
+  ],
+  "rows": [
+    {
+      "id": "meta",
+      "name": "Meta smart glasses",
+      "href": "/docs/ecosystem/platforms/meta",
+      "tier": "primary",
+      "review": false,
+      "cells": {
+        "sdk": {
+          "status": "yes",
+          "label": "Native SDK (Kotlin + Swift), preview",
+          "note": "DAT v0.9.0, public developer preview (opened 2025-12-04); free download, Mock Device Kit for hardware-free dev. APIs still shifting pre-GA.",
+          "source": "https://github.com/facebook/meta-wearables-dat-android"
+        },
+        "appModel": {
+          "status": "yes",
+          "label": "Native companion app + Display web apps",
+          "note": "Two systems: DAT native iOS/Android app over Bluetooth (camera/audio/display), plus HTTPS-hosted Web Apps on the Display glasses only. Pairing requires Meta's first-party AI app.",
+          "source": "https://wearables.developer.meta.com/docs/develop/webapps/setup/"
+        },
+        "distribution": {
+          "status": "partial",
+          "label": "Invite-only release channels",
+          "note": "Meta: 'All release channels for Device Access Toolkit are currently invite-only.' Testers are invited by email and must have a Meta account. Meta's release-channel docs publish no fixed cap — 'the maximum number of release channels per integration and users per channel are configured per app' (check your project's distribution page) — though Meta's Display build post cites release channels of up to 100 testers. No published content-review criteria — Meta's docs name a 'publishing review' that Developer Mode lets you skip, but publishing is closed during the preview, and the only review documented in detail is an internal permission justification. Web Apps share via password-protected URLs; Meta ships no first-party store, though unofficial community catalogs (MetaGlassApps, GlassApps) index and accept Display Web Apps.",
+          "source": "https://developers.meta.com/blog/build-for-display-glasses/"
+        },
+        "publicPublishing": {
+          "status": "partial",
+          "label": "Partner-gated in preview; GA planned 2026",
+          "note": "Only select partners can publish to the general public today; iOS App Store publishing not supported (ExternalAccessory/MFi → rejection).",
+          "source": "https://developers.meta.com/blog/introducing-meta-wearables-device-access-toolkit/"
+        },
+        "displayUi": {
+          "status": "yes",
+          "label": "On-lens display on Ray-Ban Display only",
+          "note": "Monocular HUD via DAT declarative components (vertical, full-replace) or Web Apps (fixed 600×600 additive overlay). Not on camera/audio models.",
+          "source": "https://wearables.developer.meta.com/docs/develop/webapps/build/"
+        },
+        "aiAccess": {
+          "status": "no",
+          "label": "Meta AI closed; bring your own",
+          "note": "No third-party access to Meta AI or the 'Hey Meta' wake word; voice commands not in preview. Apps run their own STT/LLM/TTS off-device. No on-device AI runtime.",
+          "source": "https://developers.meta.com/blog/introducing-meta-wearables-device-access-toolkit/"
+        }
+      }
+    },
+    {
+      "id": "snap",
+      "name": "Snap Spectacles",
+      "href": "/docs/ecosystem/platforms/snap",
+      "tier": "primary",
+      "review": false,
+      "cells": {
+        "sdk": {
+          "status": "yes",
+          "label": "Lens Studio 5 (free, TS/JS) + WebXR + NDK",
+          "note": "Free proprietary AR IDE, GA; TypeScript + JavaScript + SnapML; first-party kits (SIK/UI/Sync/Auth/Nav/Mobile) from the Asset Library, samples MIT on GitHub. Second web path via WebXR Browser Lens (no Lens Studio); Native Development Kit adds C/C++ + Unity Migration Agent; Lens Studio's built-in MCP server drives Claude Code/Codex/Cursor. Hardware access narrowed: Snap has withdrawn the published sign-up for its subscription Developer Program (announced $99/mo US, €110/mo in six EU countries) with no EOL notice; the only listed purchase route to hardware is a Specs pre-order at $2,195, alongside CLAD Device Access — application-gated, NDA-bound full-day on-site sessions with pre-launch SPECS hardware at Snap offices in LA, London, Amsterdam and Vienna.",
+          "source": "https://developers.snap.com/spectacles/get-started/introduction"
+        },
+        "appModel": {
+          "status": "yes",
+          "label": "Standalone on-glasses Lenses (+ WebXR path)",
+          "note": "Lenses run on Snap OS on the device; multiple authoring paths — Lens Studio (TS/JS + NDK C/C++/Unity migration) and a separate WebXR Browser Lens system. First-party Snap Cloud (Supabase) managed backend available. Snap's own phone app is controller/spectator/mirror, but Spectacles Mobile Kit ships iOS (Swift) and Android (Kotlin, com.snap.spectacles.kit) SDKs so a developer's own phone app can bond over BLE and serve API/asset requests from their Lens; the Lens still drives and glasses-side logic is still a Lens, so fit with Extentos's phone-companion model stays low.",
+          "source": "https://developers.snap.com/spectacles/about-spectacles-features/webxr"
+        },
+        "distribution": {
+          "status": "yes",
+          "label": "Public Lens Explorer (2–3 day review) + open web hosting",
+          "note": "Publish from Lens Studio; moderation in 2–3 business days; approved Lenses listed in on-device Lens Explorer (25 MB cap). Open to any dev in the program. WebXR Browser Lenses distribute via ordinary web hosting by URL, with no Lens Explorer submission and no documented review step.",
+          "source": "https://developers.snap.com/spectacles/get-started/start-building/publishing-lens"
+        },
+        "publicPublishing": {
+          "status": "yes",
+          "label": "Open; only Experimental APIs blocked",
+          "note": "Any program developer can publish publicly. Transparent Permission makes camera/mic/location + internet Lenses publicly publishable with supported permission combinations (per-launch prompt + capture LED), and Remote Service Gateway AI Lenses with camera ship without extended/experimental perms. The narrow residual block is Experimental APIs (and unsupported permission combos / insecure http).",
+          "source": "https://developers.snap.com/spectacles/permission-privacy/transparent-permission"
+        },
+        "displayUi": {
+          "status": "yes",
+          "label": "See-through binocular AR",
+          "note": "Full stereo waveguide (5th gen, 46° FOV) / LCoS (Specs, 51° FOV) display; render a 3D Lens Studio or WebXR scene into the FOV, SIK for spatial UI and hand interaction.",
+          "source": "https://newsroom.snap.com/introducing-specs-augmented-reality-glasses"
+        },
+        "aiAccess": {
+          "status": "partial",
+          "label": "Rich BYO-AI gateway, no open first-party assistant",
+          "note": "No third-party-open first-party voice assistant (partial for that reason). But a strong bring-your-own-AI path via Remote Service Gateway (OpenAI, Gemini/Imagen/Lyria, Snap-hosted DeepSeek R1, Snap3D) plus on-device SnapML — and these camera+internet AI Lenses ARE publicly publishable via Transparent Permission, no extended/experimental perms needed.",
+          "source": "https://developers.snap.com/spectacles/about-spectacles-features/apis/remoteservice-gateway"
+        }
+      }
+    },
+    {
+      "id": "android-xr",
+      "name": "Android XR",
+      "href": "/docs/ecosystem/platforms/android-xr",
+      "tier": "primary",
+      "review": true,
+      "cells": {
+        "sdk": {
+          "status": "yes",
+          "label": "Jetpack XR SDK, public (DP4)",
+          "note": "Free, Kotlin-first (Java via framework); glasses dev open to all since DP3 (Dec 2025); Developer Preview maturity (DP4, 19 May 2026); XR Runtime, SceneCore and ARCore reached 1.0.0-beta01 on 15 July 2026, while the glasses-specific Projected and Glimmer libraries stay alpha. Android Studio + AI Glasses emulator included.",
+          "source": "https://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/build"
+        },
+        "appModel": {
+          "status": "yes",
+          "label": "Projected activity, phone-hosted (Android host)",
+          "note": "Google: 'audio glasses and display glasses use a dedicated activity that runs within your phone's existing app. This activity is projected from the host device to the glasses.' Code runs natively on the paired phone, not as an on-device APK. The projected app is an Android Activity (manifest requiredDisplayCategory + ProjectedContext), so a third-party app implies an ANDROID host; Google separately says the glasses PAIR with both Android and iOS phones (I/O 2026 newsroom) — that is a hardware-pairing / first-party-Gemini fact, and no third-party path on an iOS host is documented. Single first-party dev system (Jetpack XR); WebXR/OpenXR are NOT available to this glasses class.",
+          "source": "https://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/first-activity"
+        },
+        "distribution": {
+          "status": "no",
+          "label": "No public glasses channel yet",
+          "note": "Play distribution currently only for XR headsets and wired XR glasses; for audio/display glasses, dev + emulator only, 'more updates on distribution coming in the future.' Official device launch window is fall 2026, but the publishing path is not yet open.",
+          "source": "https://developer.android.com/develop/xr/package-and-distribute"
+        },
+        "publicPublishing": {
+          "status": "no",
+          "label": "Not open for glasses",
+          "note": "Play Console publishing exists for supported XR classes (standard Play review + Android XR quality guidelines), but a public glasses publishing path is not yet available.",
+          "source": "https://developer.android.com/develop/xr/package-and-distribute"
+        },
+        "displayUi": {
+          "status": "partial",
+          "label": "Glimmer on display glasses only",
+          "note": "Display glasses get Jetpack Compose Glimmer over an optical see-through panel (legibility-first, transparent, tap/swipe/voice). Audio glasses render no visual UI. Preview caveats: display isn't auto-turned-on and flashes white on activity start.",
+          "source": "https://developer.android.com/develop/xr/jetpack-xr-sdk/jetpack-compose-glimmer"
+        },
+        "aiAccess": {
+          "status": "partial",
+          "label": "Gemini: invocable + Live API",
+          "note": "Gemini is the built-in assistant; reserved wake path is 'Hey Google' + frame-side tap. 3rd-party apps can be voice-invoked via XR_PROJECTED_LAUNCHER ('Open [app]') and integrate the Gemini Live API. Documented model is invoke-and-integrate; whether Gemini can be replaced is undocumented, and the platform-wide on-device/cloud split is unstated — though Gemini Live is explicitly cloud (persistent internet required, integrated and billed via Firebase AI Logic).",
+          "source": "https://developer.android.com/develop/xr/jetpack-xr-sdk/ai-glasses/first-activity"
+        }
+      }
+    },
+    {
+      "id": "brilliant-labs",
+      "name": "Brilliant Labs",
+      "href": "/docs/ecosystem/platforms/brilliant-labs",
+      "tier": "primary",
+      "review": false,
+      "cells": {
+        "sdk": {
+          "status": "yes",
+          "label": "OSS multi-language + on-device Lua + first-party IDE",
+          "note": "Single BSD-3 monorepo covering both glasses: Python, Flutter (iOS+Android), Web Bluetooth, plus an on-device Lua 5.3 VM. Two extra first-party on-ramps: AR Studio (VSCode extension — on-glasses REPL, auto-run/build over BLE, write/execute Lua on-device, FPGA/firmware updates) and the full open-source Noa Flutter app as a production host-app reference. frame-sdk-python is MIT. Open signup, free, no gating. Past 1.0, with bindings versioned independently (PyPI 1.0.0, npm 1.0.1, pub.dev 2.0.0).",
+          "source": "https://github.com/brilliantlabsAR/brilliant_sdk"
+        },
+        "appModel": {
+          "status": "yes",
+          "label": "Phone/host-companion over BLE (+ on-device Lua)",
+          "note": "Docs: glasses are a 'peripheral accessory for host apps'; host drives logic over BLE while glasses run an event loop. Optional second path: Lua scripts run on-glasses (Frame via AR Studio; Halo via the BLE Lua REPL plus a main.lua that runs at wakeup). Near-exact fit with Extentos's phone-companion model.",
+          "source": "https://docs.brilliant.xyz/frame/frame-sdk/"
+        },
+        "distribution": {
+          "status": "yes",
+          "label": "Ship your own host app, no gatekeeper",
+          "note": "An app is your own Python/Flutter/web host program distributed via normal channels; Brilliant reviews and gates nothing, and Lua is open to flash over BLE (Frame's firmware source is on GitHub; Halo's is still 'coming soon'). First-party sharing surfaces (AR Studio community publish, Noa Miniapps — which Brilliant brands as 'our App Store') exist but neither is a compiled-SDK store. No release-channel invite or MDM requirement.",
+          "source": "https://docs.brilliant.xyz/frame/frame-sdk/"
+        },
+        "publicPublishing": {
+          "status": "partial",
+          "label": "No first-party dev store; open self-distribution",
+          "note": "No Brilliant-run curated store for compiled SDK apps — you publish your own companion app. Two first-party sharing surfaces exist but neither is a compiled-SDK channel: AR Studio's community project browse/publish (on-device scripts/projects) and Noa's consumer Miniapps, which the Halo page calls 'our App Store' (natural-language-authored, shareable).",
+          "source": "https://brilliant.xyz/products/halo"
+        },
+        "displayUi": {
+          "status": "yes",
+          "label": "On-lens color OLED you render directly",
+          "note": "First-class display surface: render via Lua graphics APIs or host-pushed rasterized text/images. Frame 640x400 (20° FOV) RGB OLED (255 colors); Halo's 640x480 full-RGB OLEDoS panel (up to 5000 nit) exposes a 256x256 circular drawable area.",
+          "source": "https://docs.brilliant.xyz/halo/hardware/"
+        },
+        "aiAccess": {
+          "status": "yes",
+          "label": "Assistant is OSS + BYO-key/self-host",
+          "note": "Noa assistant backend is open-source (ISC), self-hostable, bring-your-own-key. Provider selection is first-class and multi-vendor: assistant (gpt/claude/groq), search (perplexity default, serp, dataforseo) and vision (GPT-4o or three Claude models) are each selectable runtime flags routed to dedicated clients. No reserved first-party assistant lock; Halo has an on-device Ethos-U55 NPU. Caveat: noa-assistant has had no commits since October 2024, and the Noa app is still 'coming soon' for Halo.",
+          "source": "https://github.com/brilliantlabsAR/noa-assistant"
+        }
+      }
+    },
+    {
+      "id": "rokid",
+      "name": "Rokid",
+      "href": "/docs/ecosystem/platforms/rokid",
+      "tier": "primary",
+      "review": false,
+      "cells": {
+        "sdk": {
+          "status": "yes",
+          "label": "Glasses/Phone SDKs + open AIUI runtime, free",
+          "note": "Native Glasses SDK (on-glasses) + Phone SDK (companion) in Kotlin/Java + iOS — closed-source AARs with no public source repo, published on maven.rokid.com under a declared Apache-2.0 licence (Rokid's Open Platform names the CXR-L/M/S SDKs). Plus an OPEN-SOURCE (Apache-2.0) AIUI app framework: JavaScript + Ink on the JSAR runtime, official CLI. Legacy Unity UXR is tethered-only. Free self-serve registration for the SDKs/AIUI tooling (the CXR-M phone SDK and the enterprise Platform OpenAPI key need sales approval); GA product, 2.x SDKs (glass3.open.sdk 2.2.0-E).",
+          "source": "https://x-docs.rokid.com/docs/en/terminal-sdk/glasses/"
+        },
+        "appModel": {
+          "status": "yes",
+          "label": "Phone companion + on-glasses native + AIUI web runtime + cloud agent",
+          "note": "Four dev axes: phone-companion over BLE/Wi-Fi Direct; on-glasses native Android (YodaOS-Sprite); on-glasses AIUI apps in JS+Ink on the JSAR web-style runtime (Meta-Display-Web-Apps analogue); and cloud AIUI agents over SSE. NOT uniformly native Android/iOS. The phone-companion axis maps cleanly onto Extentos's model.",
+          "source": "https://github.com/jsar-project/AIUI"
+        },
+        "distribution": {
+          "status": "partial",
+          "label": "Agent Store for AIUI agents; sideload (phone/WebUSB/community stores) for native binaries",
+          "note": "Sideload over BT SPP, Wi-Fi LAN, USB and browser WebUSB; Hi Rokid app installs local apps onto glasses; multiple community stores (RokidBrew, awesome-rokid). AIUI agents publish first-party to the Rokid Agent Store via the Rizon platform (aix pack -> upload -> submit for review -> hot update), surfaced internationally in the Hi Rokid app since v1.10.0. A documented first-party public store/review for native binaries is still not in place.",
+          "source": "https://github.com/Anezium/awesome-rokid"
+        },
+        "publicPublishing": {
+          "status": "partial",
+          "label": "AIUI agents publish first-party; native store gap",
+          "note": "AIUI agents have a fully documented English publish path: AIUI Studio (design→deploy without hardware), aix pack, upload to the Rizon platform, 'Submit for Review' (performance, interaction compliance, security), then listing in the Rokid Agent Store with hot updates; enterprises can bypass the store entirely via the Platform OpenAPI. On-glasses NATIVE public publishing/review is undocumented in English — sideload is the reliable route there.",
+          "source": "https://raw.githubusercontent.com/jsar-project/AIUI/main/documentation/0-guide/bundle/publish.en-US.md"
+        },
+        "displayUi": {
+          "status": "yes",
+          "label": "Monochrome-green Micro-LED waveguide HUD",
+          "note": "Dual-eye ~480×398, 1500 nits, low FOV (product page 30° / launch ~23°). Glanceable text/overlays rendered via on-glasses native apps, AIUI/Ink JSAR web-runtime apps, or phone-pushed messages. Not a rich spatial-AR canvas. (Sibling AI Glasses Style has no display.)",
+          "source": "https://global.rokid.com/products/rokid-glasses"
+        },
+        "aiAccess": {
+          "status": "yes",
+          "label": "Assistant open at model layer; wake reserved",
+          "note": "Bring-your-own-model via Customizable Agent / AIUI: install private models (DeepSeek R1, Qwen3, Kimi K2.5) via an agent URL+auth key over SSE; voice-invoked; NXP handles wake/low-power voice. The 'Hi Rokid' wake trigger and default assistant stay first-party, but third parties can register their own on-device wake phrases via the Glasses SDK's IOfflineCmdService (add/setWords, ZH_CN + EN_US, onVoiceTriggered callback, fully offline), and can intercept built-in assistant instructions via the LeqiInterceptor hook (2.1.9-E). Unusually open AI path for this class.",
+          "source": "https://x-docs.rokid.com/docs/en/openapi/Ai%E5%A4%A7%E6%A8%A1%E5%9E%8B%E6%8E%A5%E5%85%A5%E6%89%8B%E5%86%8C.html"
+        }
+      }
+    },
+    {
+      "id": "rayneo",
+      "name": "RayNeo (TCL)",
+      "href": "/docs/ecosystem/platforms/rayneo",
+      "tier": "primary",
+      "review": false,
+      "cells": {
+        "sdk": {
+          "status": "yes",
+          "label": "OpenXR Unity + Android ARDK (Unity MIT)",
+          "note": "RayNeo ARDK ships as an OpenXR Unity package (C#, MIT-licensed on GitHub, but the public repo is the X2-era 1.0.1-r3 last updated October 2024) plus a native Android ARDK (license not clearly published); the X3 Pro SDK targets Unity 2022.3.36f1 + OpenXR 'RayNeo XR feature group'. Open signup, no fee; docs via a public login-free developer manual, the Open Platform and the Qualcomm program.",
+          "source": "https://github.com/github-for-rayneo/OpenXR-Unity-ARDK"
+        },
+        "appModel": {
+          "status": "yes",
+          "label": "On-glasses standalone Android/Unity APK",
+          "note": "Apps run standalone on the glasses' Android OS as OpenXR APKs (launch activity com.rayneo.openxradapter.UnityOpenXrActivity), installed over ADB/USB-C (ADB itself must be unlocked on consumer firmware). Not a phone-companion model — poor fit for Extentos's phone-hosted-app abstraction.",
+          "source": "https://www.qualcomm.com/developer/project/get-started-with-rayneo-x3-pro-ar-development"
+        },
+        "distribution": {
+          "status": "partial",
+          "label": "Sideload via ADB; App Lab launcher, no catalog",
+          "note": "Apps reach devices by adb install and surface in the on-device 'App Lab' launcher; consumer firmware requires a hidden-gesture ADB unlock. No self-serve store push — everyday delivery is sideload plus community tooling (GBox's Play-Store compatibility layer; TapLink is a community XR browser, not an app catalog).",
+          "source": "https://skarredghost.com/2025/12/17/rayneo-x3-pro-review/"
+        },
+        "publicPublishing": {
+          "status": "no",
+          "label": "No self-serve store; brokered submission exists",
+          "note": "No self-serve store, but RayNeo's X-series docs publish a manually brokered route: Open Platform registration and certification, APK upload under 'Android 应用管理', an email to Developer@rayneo.com, then RayNeo functional and test-department sign-off before listing. At launch the on-device launcher surfaced mainly RayNeo's own bundled apps, with no third-party discovery surface.",
+          "source": "https://skarredghost.com/2025/12/17/rayneo-x3-pro-review/"
+        },
+        "displayUi": {
+          "status": "yes",
+          "label": "Binocular micro-LED waveguide, Unity render",
+          "note": "Full-color micro-LED optical-waveguide display (X3 Pro ~3,500 nits typ., 30° FOV); render on-lens via Unity dual-screen rendering through the OpenXR RayNeo feature group. Tracking is 3DoF at launch (6DoF SLAM Creator-Mode-gated/aspirational); plane/face detection exposed, eye/hand tracking unsupported.",
+          "source": "https://www.rayneo.com/products/x3-pro-ai-display-glasses"
+        },
+        "aiAccess": {
+          "status": "partial",
+          "label": "Assistant closed & region-split; BYO-AI in your app",
+          "note": "System assistant is a reserved 'Hey RayNeo' wake word fronting a first-party, region-split model — Google Gemini in Western firmware, Alibaba Qwen (Tongyi Qianwen) in China — with no third-party hook. You can call your own cloud AI inside an ARDK app, but not integrate with the system assistant or wake word.",
+          "source": "https://www.xrom.in/post/tcl-rayneo-unveiled-rayneo-v3-ai-glasses"
+        }
+      }
+    },
+    {
+      "id": "even-realities",
+      "name": "Even Realities",
+      "href": "/docs/ecosystem/platforms/even-realities",
+      "tier": "primary",
+      "review": false,
+      "cells": {
+        "sdk": {
+          "status": "yes",
+          "label": "Even Hub SDK (web/TS, npm) + MentraOS",
+          "note": "Official @evenrealities/even_hub_sdk + CLI + simulator (MIT/BSD, plain HTML/TS), launched publicly Apr 3 2026, G2 only. Separately, MentraOS is an open-source cross-vendor TS SDK officially supporting BOTH G1 and G2. G1 also has an official BSD demo of the raw dual-BLE protocol.",
+          "source": "https://github.com/even-realities/everything-evenhub"
+        },
+        "appModel": {
+          "status": "yes",
+          "label": "Phone-companion web app",
+          "note": "Plugin is a WebView web app on the paired phone; glasses render layout via LVGL and relay mic/input/IMU over BLE. Matches Extentos's phone-companion framing, but web/WebView not native SDK.",
+          "source": "https://hub.evenrealities.com/docs/get-started/overview"
+        },
+        "distribution": {
+          "status": "yes",
+          "label": "Even Hub store (OTA) + self-host BLE",
+          "note": "Users install over-the-air from the Even Hub tab; devs pack with the evenhub CLI and upload the .ehpk via the Developer Portal, with Private builds and email-invited Beta groups as unreviewed install paths. A raw-BLE gateway (men-g2-ble-gateway) also lets devs drive the G2 self-hosted, no store. G1: no Even store, but reachable via the Mentra app store through MentraOS.",
+          "source": "https://androidguys.com/news/even-realities-even-hub-app-store-for-g2-smart-glasses-launches/"
+        },
+        "publicPublishing": {
+          "status": "partial",
+          "label": "Curated store review; self-serve entry",
+          "note": "Developer entry is self-serve — signing in to the web hub flips the account to developer, no application or allowlist. Apps still go into an Even-curated store with a documented manual QA + content-review policy and a Draft→Test→Submitted→Released state machine (Released is immutable, fix-forward only). Private builds and email-invited Beta groups install unreviewed. Ungated alternatives (MentraOS, raw BLE) exist outside Even's channel.",
+          "source": "https://hub.evenrealities.com/docs/ship/app-submission"
+        },
+        "displayUi": {
+          "status": "yes",
+          "label": "Monochrome green HUD (LVGL)",
+          "note": "Dual micro-LED ~576×288/eye (some outlets say 640×350), green, up to 1200 nits. Render via SDK layout primitives → LVGL v9. No font-size or animation API; no camera/speaker.",
+          "source": "https://zenn.dev/bigdra/articles/eveng2-sdk-features?locale=en"
+        },
+        "aiAccess": {
+          "status": "partial",
+          "label": "BYO-AI via fetch; no assistant API",
+          "note": "Plugin SDK exposes no assistant or wake-word API; 'AI skills' is roadmap. Even AI/Translation/Teleprompter/Dashboard are reserved first-party surfaces on both models. The Even App does ship an undocumented 'Add Agent' setting that points Even AI at a developer-supplied OpenAI-compatible endpoint. Plugins are WebView apps, so devs otherwise wire their own STT + Claude/OpenAI/Gemini over fetch. No on-glasses AI — STT runs phone-side.",
+          "source": "https://hub.evenrealities.com/docs/get-started/overview"
+        }
+      }
+    },
+    {
+      "id": "vuzix",
+      "name": "Vuzix",
+      "href": "/docs/ecosystem/platforms/vuzix",
+      "tier": "primary",
+      "review": false,
+      "cells": {
+        "sdk": {
+          "status": "yes",
+          "label": "Ultralite SDK (Android + Apple), GA, free",
+          "note": "Official native SDK: ultralite-sdk-android (JitPack, v1.9 Mar 2025, Android 12+) and UltraliteSDK for iOS/watchOS/macOS. Publicly downloadable, no invite, free. License is proprietary (Vuzix SDK & Confidentiality Agreement), not OSS. A separate MIT-licensed, now-GA MentraOS (TypeScript) path also targets the Z100, though its third-party app SDK is mid-migration from the cloud runtime to a phone-local Miniapp SDK in private beta.",
+          "source": "https://github.com/Vuzix/ultralite-sdk-android"
+        },
+        "appModel": {
+          "status": "yes",
+          "label": "Phone-companion, display push over BLE",
+          "note": "Code runs on phone/watch/Mac; pushes text/image/canvas to the glasses over Bluetooth via the Vuzix Connect app. One app controls the display at a time. Maps cleanly onto Extentos's phone-companion architecture (different vendor/transport, and display-only). MentraOS offers an alternative TypeScript, cross-vendor runtime — a Z100 MentraOS app also runs on other makers' glasses.",
+          "source": "https://support.vuzix.com/docs/sdk-for-android"
+        },
+        "distribution": {
+          "status": "yes",
+          "label": "Ordinary phone app stores; no glasses gate",
+          "note": "A Z100 app is a normal Android/iOS app talking to a BT peripheral, shipped via Google Play / App Store (or sideload). No Vuzix app store, review, or release-channel gate for Z100. MentraOS apps ship via the now-live Mentra app store or a plain web link. Note: Vuzix has removed the Z100 from direct sale on its own store, so hardware now comes via resellers/partners.",
+          "source": "https://www.prnewswire.com/news-releases/vuzix-announces-general-availability-of-z100-smart-glasses-302311326.html"
+        },
+        "publicPublishing": {
+          "status": "yes",
+          "label": "Open — gated only by phone store review",
+          "note": "Any developer can publish; the only gate is Google/Apple's own store review, not Vuzix. No partner/enterprise-only restriction for the Z100 (unlike the enterprise HMDs' Vuzix App Store + MDM model). The MentraOS store is open to its 4,000+ developer community.",
+          "source": "https://github.com/Vuzix/ultralite-sdk-android"
+        },
+        "displayUi": {
+          "status": "yes",
+          "label": "Monochrome 640×480 waveguide, full render API",
+          "note": "The device is the display: single-eye transparent 640×480 monochrome microLED waveguide. Render via sendText/sendIcon/setLayout, Canvas direct-draw, ScrollingTextView, Anchor, LVGLImage, Icon, UltraliteColor.",
+          "source": "https://vuzix.github.io/ultralite-sdk-android/javadoc/com/vuzix/ultralite/package-summary.html"
+        },
+        "aiAccess": {
+          "status": "partial",
+          "label": "BYO-AI fully open, but no on-glasses assistant/sensors",
+          "note": "No platform assistant, wake word, camera, mic, or speaker on the Z100 — so nothing is reserved, but also nothing on-glasses to feed AI. AI is fully bring-your-own on the phone (open); MentraOS (MIT, GA) adds optional proactive AI/captions/translation off the phone/cloud. On-device (on-glasses) AI n/a.",
+          "source": "https://mentraglass.com/os"
+        }
+      }
+    },
+    {
+      "id": "inmo",
+      "name": "INMO",
+      "href": "/docs/ecosystem/platforms/inmo",
+      "tier": "primary",
+      "review": false,
+      "cells": {
+        "sdk": {
+          "status": "partial",
+          "label": "Unity SDK + native Android",
+          "note": "Air3-first Unity SDK downloads without login from INMO's own portal (developer.inmolens.com, InmoAir3SDK v0.8.2 beta, 2026-01-16); the shipped inmolib_common.xml documents 6DoF/head pose, camera intrinsics, 3DoF ring input, Bluetooth beacons and touchpad events, though no mic or display-region API appears; the portal now serves the narrative guide login-free, leaving only per-version changelogs on Feishu. Slow-moving, no license file. Older Air2+RING2 samples live on Gitee/GitHub. Native Android 14 dev also works. Open dev-mode, no gate.",
+          "source": "https://developer.inmolens.com/"
+        },
+        "appModel": {
+          "status": "yes",
+          "label": "On-glasses standalone Android",
+          "note": "Three surfaces: native Android and Unity apps run locally on Android 14, plus an n8n agent platform whose workflows are published INTO the on-device Super App (screen-region rendering, one-click publish + hot updates) — a curated INMO-hosted in-app runtime. Not a phone-companion peripheral.",
+          "source": "https://www.inmoxr.com/blogs/news/introduction-inmo-multimodal-agent-developer-platform"
+        },
+        "distribution": {
+          "status": "yes",
+          "label": "Play Store + Air3 store + sideload",
+          "note": "International units carry Google Play + Chrome (90%+ Android-app compat); plus a curated INMO Air3 App Store, ADB sideload, and agent-platform one-click publish/hot updates into the Super App.",
+          "source": "https://www.inmoxr.com/pages/inmo-air3"
+        },
+        "publicPublishing": {
+          "status": "yes",
+          "label": "Open via Play; store submission",
+          "note": "Google Play publishing is fully open; the Air3 App Store is submission-based against published criteria (Air2-era Gitee developer terms: security, privacy, performance, prohibited content, signing), with no Air3-specific policy or review SLA. No invite/partner gate to reach users.",
+          "source": "https://www.inmoxr.com/pages/inmo-air3"
+        },
+        "displayUi": {
+          "status": "yes",
+          "label": "Binocular 1080p waveguide",
+          "note": "Real on-lens display — binocular Sony Micro-OLED 1D waveguide, 1920×1080, 36° FOV, 600 nits; render as a standard Android/Unity full-screen surface, or target screen regions via the agent platform.",
+          "source": "https://www.inmoxr.com/products/inmo-air3-ar-glasses-all-in-one-full-color-waveguide"
+        },
+        "aiAccess": {
+          "status": "partial",
+          "label": "BYO-AI agent platform + managed layer (beta)",
+          "note": "Multimodal Agent platform (beta) is an explicit BYO-model path (OpenAI/Gemini/Claude/DeepSeek/Llama + MCP tools) plus a managed governance layer (centralized credentials, credits/token metering, access control, execution logs). Models run cloud/self-hosted, not on-device. A first-party 'OK Amu' wake word is reserved.",
+          "source": "https://www.inmoxr.com/blogs/news/introduction-inmo-multimodal-agent-developer-platform"
+        }
+      }
+    },
+    {
+      "id": "solos",
+      "name": "Solos",
+      "href": "/docs/ecosystem/platforms/solos",
+      "tier": "primary",
+      "review": false,
+      "cells": {
+        "sdk": {
+          "status": "yes",
+          "label": "Paid public SDK, iOS+Android",
+          "note": "Solos Smartglasses SDK, native iOS/Android, single codebase across models. GA/commercial. No invite/partner gate and no application step — access is paid self-service: buy the $1,999 kit (2 pairs + 1yr support) and SDK access is provided on purchase (SDK Terms 4.1). Proprietary, non-transferable license; not OSS; docs shipped as PDFs with the kit, plus a publicly downloadable V2 API specs PDF linked from the Developers page.",
+          "source": "https://solosglasses.com/products/sdk-developer-program"
+        },
+        "appModel": {
+          "status": "yes",
+          "label": "Phone-companion peripheral",
+          "note": "App runs on the phone; glasses are a BLE (control) + Wi-Fi (V2 video) peripheral. No standalone/web runtime, and the first-party Solos AirGo app is closed to plugins — you ship a separate standalone app. Extra integration surface: webhook/RTMP + ready-to-use n8n automation templates. Strong fit with Extentos's phone-companion model (minus any display).",
+          "source": "https://solosglasses.com/pages/developers"
+        },
+        "distribution": {
+          "status": "yes",
+          "label": "Your own app, normal stores",
+          "note": "No Solos app store or release-channel gate; you ship an ordinary iOS/Android app via App Store/Play. Only vendor conditions are contractual (attribution string, co-marketing approval).",
+          "source": "https://solosglasses.com/pages/sdk-develop-program-faq"
+        },
+        "publicPublishing": {
+          "status": "yes",
+          "label": "Commercial apps allowed",
+          "note": "Developers may build and release commercial products, provided they work only with Solos glasses. No Solos content review. Constraints: no publishing test/benchmark results without written approval, and SDK Data may not be used to build competing products or to train or fine-tune ML models for distribution or resale without Solos's prior written consent.",
+          "source": "https://solosglasses.com/pages/sdk-terms-and-conditions"
+        },
+        "displayUi": {
+          "status": "no",
+          "label": "No on-lens display",
+          "note": "No HUD/waveguide on any AirGo model, including the camera-free AirGo A6 announced July 2026 (audio + camera only). Output is open-ear directional audio; you cannot render visual UI on the glasses. Legacy Solos cycling glasses had a Kopin Pupil microdisplay HUD (~2018) but are discontinued and out of scope.",
+          "source": "https://solosglasses.com/blogs/news/solos-airgo-v2-debuts-with-stabilized-16mp-camera-and-live-streaming"
+        },
+        "aiAccess": {
+          "status": "partial",
+          "label": "BYO-AI yes; assistant closed",
+          "note": "First-party 'Hey Solos' / SolosChat 4.0 assistant (routes to ChatGPT/Claude/Gemini/DeepSeek) is not an open extension point. Third parties bring their own AI: pull camera (named Photo Taking + Photo Streaming APIs)/audio/sensor via SDK or webhook/RTMP and call any cloud model. Wake word reserved; inference is cloud-side, not on-device.",
+          "source": "https://solosglasses.com/blogs/news/solos-airgo-v2-modular-smart-glasses-with-camera-and-accessible-ai"
+        }
+      }
+    },
+    {
+      "id": "apple",
+      "name": "Apple smart glasses",
+      "href": "/docs/ecosystem/platforms/apple",
+      "tier": "primary",
+      "review": true,
+      "cells": {
+        "sdk": {
+          "status": "no",
+          "label": "No glasses SDK",
+          "note": "No glasses framework or docs exist. The real Apple on-device AI SDKs are phone/Mac-side and not glasses-scoped: Foundation Models (Swift, on-device, multimodal as of WWDC26), the new Core AI framework (load/run arbitrary on-device models), and MLX (run/fine-tune arbitrary LLMs on Apple silicon).",
+          "source": "https://developer.apple.com/machine-learning/whats-new/"
+        },
+        "appModel": {
+          "status": "unknown",
+          "label": "Undefined",
+          "note": "No device, no runtime. Apple has documented no phone↔glasses transport, but already ships the accessory frameworks a tethered design would use — AccessorySetupKit, ExternalAccessory, and the MFi Program (a genuine gating surface). Reported design is an iPhone-tethered audio accessory.",
+          "source": "https://developer.apple.com/documentation/accessorysetupkit/"
+        },
+        "distribution": {
+          "status": "unknown",
+          "label": "None yet",
+          "note": "No glasses device means no publishing channel or review path. Apple's general channels are the App Store (with App Review) and, for licensed hardware, the MFi Program — nothing glasses-specific is announced.",
+          "source": "https://developer.apple.com/accessories/"
+        },
+        "publicPublishing": {
+          "status": "unknown",
+          "label": "N/A (no device)",
+          "note": "No third-party glasses apps can be published because no glasses platform exists.",
+          "source": "https://developer.apple.com/"
+        },
+        "displayUi": {
+          "status": "no",
+          "label": "No display (reported)",
+          "note": "Reporting says the first-gen accessory has no on-lens display and is audio-first; unverified and unshipped, so no display/UI API exists.",
+          "source": "https://appleinsider.com/articles/26/05/31/longtime-leaker-joins-others-in-saying-apple-glasses-wont-arrive-until-late-2027"
+        },
+        "aiAccess": {
+          "status": "partial",
+          "label": "Phone-side only",
+          "note": "No glasses assistant, and Siri isn't openly programmable. But the phone-side on-device AI is real and fairly open: Foundation Models (on-device generation, tool calling, multimodal) plus a first-party LoRA adapter toolkit, the Core AI framework, and MLX for arbitrary/fine-tuned on-device models — a third-party provider layer (Claude, Gemini) is announced/upcoming.",
+          "source": "https://developer.apple.com/videos/play/wwdc2026/339/"
+        }
+      }
+    },
+    {
+      "id": "mentra",
+      "name": "Mentra",
+      "tier": "extended",
+      "review": true,
+      "cells": {
+        "sdk": {
+          "status": "yes",
+          "label": "Open TS SDK (@mentra/sdk, MIT)",
+          "note": "Fully open-source TypeScript SDK; entire stack (clients, cloud, SDKs, examples) is MIT-licensed. A separate Mentra Bluetooth SDK targets camera glasses (Mentra Live) over BLE.",
+          "source": "https://github.com/Mentra-Community/MentraOS/blob/main/README.md"
+        },
+        "appModel": {
+          "status": "yes",
+          "label": "Cloud app: webhook + WebSocket session",
+          "note": "Third-party apps run in the cloud, not on-device. Developer hosts a Node/Bun AppServer; MentraOS Cloud sends a webhook, onSession fires with an AppSession that connects over WebSocket for real-time hardware I/O. sessionId is userId-packageName. Sunsetting: MentraOS 3.0 (announced 2026-06-09) moves apps to phone-side Miniapps running inside the host app; the roadmap set 2026-08-03 as the date Cloud SDK apps stop working in the main Mentra app, surviving only on MentraOS Legacy until October 2026, with the Miniapp SDK in private beta from that date and public for display glasses in September 2026. The Miniapp half landed on schedule — @mentra/miniapp published to npm 2026-07-30 and its docs went public marked beta — but as of 2026-08-05 the Cloud SDK cutover has not: MentraOS 3.0 is still a GitHub pre-release, both app stores still serve 2.11, and the Cloud SDK docs carry no deprecation notice.",
+          "source": "https://cloud-docs.mentra.glass/sdk/getting-started"
+        },
+        "distribution": {
+          "status": "yes",
+          "label": "Mentra Store + web-link install",
+          "note": "Apps distributed through the Mentra Store / MiniApp Store (apps.mentra.glass), reachable via the companion app on iOS and Android; apps can also be installed directly from a web link.",
+          "source": "https://docs.mentraglass.com/app-devs/getting-started"
+        },
+        "publicPublishing": {
+          "status": "yes",
+          "label": "Open public app store",
+          "note": "Third-party developers register apps in the MentraOS Developer Console and publish to the public MiniApp Store. Mentra positions it as 'the only smart glasses OS with a full SDK, app store, and support for multiple hardware platforms' — the multi-hardware clause is load-bearing, since single-vendor platforms such as Snap OS also pair a full SDK with a public store.",
+          "source": "https://mentraglass.com/sdk"
+        },
+        "displayUi": {
+          "status": "yes",
+          "label": "Layouts API on display glasses",
+          "note": "Display glasses get a layouts API (e.g. session.layouts.showTextWall, reference cards, dashboard). Scoped to display hardware — Even Realities G1/G2, Mentra Mach 1, Vuzix Z100 — but capability varies: G1 supports text + image, while Mach 1 and Vuzix Z100 are text-only. Mentra Live camera glasses have no display and use the BLE SDK instead.",
+          "source": "https://github.com/Mentra-Community/MentraOS/blob/main/glasses-compatibility.md"
+        },
+        "aiAccess": {
+          "status": "partial",
+          "label": "Mira AI tools + transcription events",
+          "note": "Apps register AI Tools in the console that the built-in Mira assistant invokes via onToolCall (natural-language actions); apps also subscribe to Mentra-hosted speech transcription and translation services. Mentra exposes no general-purpose LLM or inference endpoint to third-party apps — generative models are the developer's own, run in their cloud app.",
+          "source": "https://docs.mentraglass.com/cookbook/dashboard-note-app"
+        }
+      }
+    },
+    {
+      "id": "xreal",
+      "name": "XREAL",
+      "tier": "extended",
+      "review": true,
+      "cells": {
+        "sdk": {
+          "status": "yes",
+          "label": "Unity SDK (XREAL SDK 3.x, ex-NRSDK)",
+          "note": "Unity 2021.3 LTS+ engine SDK, now under Unity's XR Plugin umbrella with AR Foundation + XR Interaction Toolkit. Formerly the proprietary NRSDK. No native Android/Kotlin SDK and no official WebXR path — Unity is the only engine XREAL supports, though unofficial community drivers (Linux/macOS IMU, a WebXR shim) exist outside it.",
+          "source": "https://docs.xreal.com/"
+        },
+        "appModel": {
+          "status": "partial",
+          "label": "Unity apps on a tethered host",
+          "note": "Apps are Unity builds; the glasses are display peripherals driven by a compute host (phone, PC, XREAL Beam Pro). Rendering uses 6DoF SLAM on camera-equipped models (One series with the detachable XREAL Eye camera, Air 2 Ultra; Light is discontinued) and 3DoF rotation-only on Air/Air 2/Air 2 Pro. No general-purpose native app model outside Unity.",
+          "source": "https://developer.xreal.com/download/"
+        },
+        "distribution": {
+          "status": "partial",
+          "label": "Sideload / OTA via ControlGlasses",
+          "note": "Apps deployed to the Android host and launched onto the glasses via the ControlGlasses companion app (OTA updates + 3D app launch). The older Nebula launcher is no longer maintained. No XREAL-run store channel for the tethered glasses yet; on Beam Pro, which ships the full Google Play Store, a Unity XREAL app is distributable as an ordinary Play listing. Confirmed against XREAL developer download page (2026).",
+          "source": "https://developer.xreal.com/download/"
+        },
+        "publicPublishing": {
+          "status": "no",
+          "label": "AR Lab store announced, not live",
+          "note": "XREAL AR Lab (a public app-delivery store) is announced as 'coming later this year' (2026) but is not yet available. For the tethered display glasses XREAL operates no first-party publishing surface today (the live channels are a Play listing on a Play-equipped Android host such as Beam Pro, plus community-run APK catalogs for the original Beam); the standalone Project Aura / AURA device (Android XR, out of class) is separately positioned for Google Play apps.",
+          "source": "https://developer.xreal.com/"
+        },
+        "displayUi": {
+          "status": "yes",
+          "label": "Birdbath optical see-through display",
+          "note": "Core device class is a wearable display: birdbath (Air series) or X Prism flat-prism (One Pro) optics render a virtual screen / spatially-anchored content. Full 6DoF spatial rendering with warping on camera models; Air-series without cameras render a rotation-locked (3DoF) virtual monitor.",
+          "source": "https://docs.xreal.com/XREALDevices/Compatibility"
+        },
+        "aiAccess": {
+          "status": "no",
+          "label": "No AI assistant / AI SDK surface",
+          "note": "SDK and device docs expose no onboard AI assistant and no developer AI/LLM access on the tethered glasses. Any AI would run in the developer's own Unity app on the host device.",
+          "source": "https://docs.xreal.com/"
+        }
+      }
+    },
+    {
+      "id": "viture",
+      "name": "VITURE",
+      "tier": "extended",
+      "review": true,
+      "cells": {
+        "sdk": {
+          "status": "yes",
+          "label": "Cross-platform SDK + Unity",
+          "note": "VITURE XR Glasses SDK is a unified toolkit for Android (8+), Linux, Windows, and macOS. The Android SDK page explicitly confirms raw IMU / head-tracking, device-state control, USB initialization, event callbacks, and display-mode + resolution switching (2D/3D, 1920×1080 / 3840×1080). A dedicated Android Integration Guide covers the USB file-descriptor flow, JNI bridging, Carina pose polling for Luma Ultra's onboard 6DoF VIO, and the Android 14+ CAMERA permission for pass-through UVC camera streaming (1920×1080@30fps MJPEG via viture_camera_provider.h). A separate Unity SDK targets the Neckband. Android SDK ships with a 'VITURE One Android SDK Guide.pdf'.",
+          "source": "https://www.viture.com/developer/glasses-sdk/glasses"
+        },
+        "appModel": {
+          "status": "partial",
+          "label": "Host-device app; glasses = display+IMU",
+          "note": "No on-glasses OS or app runtime. Developer code runs as a normal Android/desktop/Unity app on the tethered host device; the glasses act as a USB-C DisplayPort monitor and the SDK feeds head-tracking/IMU into that host app. Scoped to the tethered XR glasses; the standalone-class Neckband spatial computer is a separate product line.",
+          "source": "https://www.viture.com/developer"
+        },
+        "distribution": {
+          "status": "unknown",
+          "label": "Host platform stores (inferred)",
+          "note": "Because apps run on the host device, distribution would ride that platform's channels (Google Play, Steam, macOS/Windows). No dedicated VITURE glasses app store surfaced in a hunt across the developer portal, the first-party-only Download Center, and community GitHub projects; the standalone Pro Neckband product page instead advertises 'Access To The Official Google Play Store', so the host-store reading is documented on that line and inferred for the tethered glasses. The SDK itself is a downloadable toolkit from the developer portal.",
+          "source": "https://www.viture.com/developer"
+        },
+        "publicPublishing": {
+          "status": "unknown",
+          "label": "Publish via host stores (inferred, undocumented)",
+          "note": "No VITURE-run review or allowlist for glasses apps is documented — but neither is its absence explicitly stated. The host-app model implies a developer publishes through the underlying platform's normal store process; VITURE imposes no glasses-specific publishing gate found in its developer materials. Treat as inferred pending a definitive source.",
+          "source": "https://www.viture.com/developer"
+        },
+        "displayUi": {
+          "status": "partial",
+          "label": "Mirrored/extended monitor + SBS 3D",
+          "note": "No glasses-native UI toolkit. The display is a plug-and-play mirrored/extended screen (1920×1200/eye on the current Beast flagship, 120Hz Sony micro-OLED) with native full-SBS 3D (3840×1200); the app draws whatever the host renders, and the SDK lets it switch 2D/3D and resolution. UI = whatever the host framework produces.",
+          "source": "https://www.viture.com/product/viture-beast-xr-glasses"
+        },
+        "aiAccess": {
+          "status": "no",
+          "label": "No on-device AI in SDK",
+          "note": "The VITURE XR Glasses SDK surfaces IMU/head-tracking, device-state, display control (and, at the portal level, camera) only; no assistant, wake-word, or on-device AI primitive is exposed. Any AI would be built by the developer in their host app. Separately, VITURE Helix (announced at AWE 2026, shipping Q1 2027) is standalone industrial AI smart glasses that stream to a multimodal model over Wi-Fi, but its product page publishes no developer SDK or API.",
+          "source": "https://first.viture.com/developer/viture-sdk-for-android"
+        }
+      }
+    },
+    {
+      "id": "realwear",
+      "name": "RealWear",
+      "tier": "extended",
+      "review": false,
+      "cells": {
+        "sdk": {
+          "status": "yes",
+          "label": "Standard Android SDK + WearHF/WearML",
+          "note": "Apps are built with the ordinary Android SDK (web/HTML and Unity front-ends also supported). No proprietary runtime. The RealWear-specific layer is WearHF speech, offered at three levels: WearHF auto-assigns voice commands to common controls out of the box; WearML scripts authored in RealWear Explorer sit at the system level and tune a complex UI without editing the app's source; and WearHF directives in a view's content_description (pipe-separated) plus WearHF broadcast intents give the fullest control as source-level changes.",
+          "source": "https://developer.ari-os.com/device_docs/docs/Basics/environments/android"
+        },
+        "appModel": {
+          "status": "yes",
+          "label": "Native Android APK apps",
+          "note": "Full standalone Android apps run on-device (Navigator 520 = Android 13 AOSP; Arc 3 = Ari OS 2.0). Standard APKs; no sandboxed mini-app or web-widget model. WearHF adds hands-free voice control on top of a normal Android app.",
+          "source": "https://www.realwear.com/blog/realwear-navigator-500-series-now-powered-by-android-13-a-new-era-of-performance-and-security"
+        },
+        "distribution": {
+          "status": "yes",
+          "label": "RealWear Cloud + APK sideload",
+          "note": "Developers sign in to RealWear Cloud (cloud.realwear.com, now redirecting to business.ari-os.com), upload an APK and publish to their managed device fleet; RealWear Explorer allows USB/desktop sideload. Public App Marketplace also exists as a distribution channel.",
+          "source": "https://support.realwear.com/knowledge/add-a-new-app"
+        },
+        "publicPublishing": {
+          "status": "partial",
+          "label": "Curated Marketplace, gated by cert",
+          "note": "Publishing to the public RealWear App Marketplace requires a RealWear Pro Workspace with the Developer Toolkit enabled, plus a manual submission review against a developer-supplied test plan — not open self-serve like Google Play. 'Certified by RealWear' is a separate optional quality badge, not a listing gate: the Marketplace lists uncertified apps too. Private publishing to your own Cloud-managed devices is unrestricted.",
+          "source": "https://developer.ari-os.com/device_docs/docs/marketplace/01-overview"
+        },
+        "displayUi": {
+          "status": "yes",
+          "label": "Standard Android UI, monocular HMD",
+          "note": "Renders normal Android UI (Views/Compose) on a fixed-focus monocular assisted-reality microdisplay; WearML optimizes screens for hands-free voice navigation. Web and Unity front-ends are also supported.",
+          "source": "https://support.realwear.com/knowledge/device-specifications"
+        },
+        "aiAccess": {
+          "status": "partial",
+          "label": "Ari assistant (end-user); BYO AI for apps",
+          "note": "Ari is a device+cloud voice AI assistant: hardware control runs on the headset while reasoning, connectors and memory run in Ari Cloud. Developer extensibility is documented but no-code and cloud-side — Ari Cloud Skills plus the Ari Skill Creator, where a skill can point Ari at your own web address or REST API, with MCP server support listed as coming soon. No app-facing SDK or intent for invoking Ari from your own Android app is documented; RealWear's own Collaborate+AI reference codebase has developers bring their own Azure OpenAI/Speech services.",
+          "source": "https://github.com/realwear/collaborate"
+        }
+      }
+    },
+    {
+      "id": "digilens",
+      "name": "DigiLens (ARGO)",
+      "tier": "extended",
+      "review": false,
+      "cells": {
+        "sdk": {
+          "status": "yes",
+          "label": "DigiOS SDK (AOSP 12) + Unity/Spaces",
+          "note": "Native Android (Java/Kotlin) APIs for voice UI, gaze, and IMU-driven projector/display control, plus Unity via the Snapdragon Spaces SDK (DigiLens's own samples target Spaces v1.0.1, with a superseded v24 sample alongside; Qualcomm now steers Spaces developers to Android XR and ARGO is absent from Qualcomm's Spaces device roster); OpenXR/WebXR compatible. Public sample repos (VoiceUI-sample, Gaze-Interaction-Sample, AndroidStatusDisplay, Spaces-v1.0.1-Sample, etc.) under github.com/digilens-ar, confirmed as a 14-repo org.",
+          "source": "https://github.com/digilens-ar"
+        },
+        "appModel": {
+          "status": "yes",
+          "label": "Standalone AOSP apps on-device",
+          "note": "ARGO is an all-in-one XR2 device running DigiOS (AOSP Android 12); apps are standard Android or Unity builds executing on-glasses with no companion-phone requirement.",
+          "source": "https://www.digilens.com/argo/"
+        },
+        "distribution": {
+          "status": "partial",
+          "label": "Sideload + enterprise MDM",
+          "note": "Installed via sideloading (adb/Vysor) and provisioned/secured through MDM — certified for Microsoft Intune and supports ArborXR. Enterprise fleet management rather than open self-serve distribution.",
+          "source": "https://www.businesswire.com/news/home/20240319733368/en/DigiLens-ARGO-Now-Certified-for-Use-with-Leading-Mobile-Device-Management-MDM-Solution-Microsoft-Intune"
+        },
+        "publicPublishing": {
+          "status": "no",
+          "label": "No public app store",
+          "note": "DigiSaaS was DigiLens's curated certified-ISV partner program, launched as the 'official marketplace for the ARGO platform' — a browsable directory of named certified solutions (ArborXR, Taqtile Manifest, RemoteSpark, HoloLight Space, Omniverse) with categories and descriptions, but no install, download or purchase action. Both the DigiSaaS and Marketplace pages now return 404 and are absent from digilens.com's sitemap. No consumer or self-serve publishing path; apps reach devices through sideload or MDM provisioning.",
+          "source": "https://www.digilens.com/pr-digisaastaq/"
+        },
+        "displayUi": {
+          "status": "yes",
+          "label": "Dual waveguide, full spatial 3D",
+          "note": "Dual Crystal waveguide displays render true 3D spatial content; SDK samples cover projector on/off control, single/dual-display modes, gaze interaction, and voice UI — a full graphical AR surface, not a notification HUD only.",
+          "source": "https://github.com/digilens-ar/Gaze-Interaction-Sample"
+        },
+        "aiAccess": {
+          "status": "partial",
+          "label": "Google Gemini voice (via Google Cloud)",
+          "note": "ARGO integrates voice interaction powered by Google Gemini models via a Google Cloud partnership; developers can build voice UI (VoiceUI-sample). Depth of first-party developer AI APIs beyond standard Google Cloud/Android access is not clearly documented.",
+          "source": "https://www.digilens.com/pr-googlecloud0624/"
+        }
+      }
+    },
+    {
+      "id": "epson-moverio",
+      "name": "Epson Moverio (discontinued)",
+      "tier": "extended",
+      "review": true,
+      "cells": {
+        "sdk": {
+          "status": "yes",
+          "label": "Native Android AAR SDK",
+          "note": "Moverio Basic Function SDK ships as an Android .aar (minSdk 24) giving real control of the see-through display (DisplayManager brightness), the headset camera (still/video capture), and headset sensors (motion, direction, illuminance). A separate Controller Function SDK reprograms the USB-C controller buttons.",
+          "source": "https://tech.moverio.epson.com/en/basic_function_sdk/"
+        },
+        "appModel": {
+          "status": "yes",
+          "label": "Full-screen Android apps",
+          "note": "The glasses are a display peripheral, not a standalone computer: the headset tethers via USB-C to an Android host. On the BT-45CS that host is the bundled BO-IC400N Android controller (MOVERIO Link Pro); on the BT-45C it is the user's own Android or Windows device over USB-C DisplayPort Alt Mode (MOVERIO Link from Google Play). Developers write ordinary native Android APKs that render full-screen on the binocular display -- no restricted app/companion split. Epson has discontinued the Moverio line: epson.com labels all 20 Moverio SKUs Discontinued with no price or cart, and the Epson Europe range page carries no price, stock or basket for any headset — only 'Where to buy'. The Basic Function SDK and tech.moverio.epson.com remain up, so existing units stay developable.",
+          "source": "https://epson.com/For-Work/Wearables/Smart-Glasses/Moverio-BT-45C-AR-Smart-Glasses/p/V11H970020"
+        },
+        "distribution": {
+          "status": "partial",
+          "label": "Sideload APK, no store",
+          "note": "Moverio has no Moverio-specific app store -- Epson's own MOVERIO Apps Market closed 30 March 2023. Sideloading differs by controller: the BT-45CS controller (BO-IC400N) has no Google Mobile Services, so apps go on via the pre-installed Files app, while the BT-40S controller (BO-IC400) does ship Google Play. Standard open Android sideloading, but no first-party distribution channel or gating.",
+          "source": "https://tech.moverio.epson.com/en/technical_faq/"
+        },
+        "publicPublishing": {
+          "status": "partial",
+          "label": "No vendor store / review",
+          "note": "There is no Moverio-specific public store or app-review pipeline. Because apps are plain Android APKs run on an Android host, a developer could in principle distribute via Google Play targeting the host device, but Epson provides no Moverio publishing surface of its own. Epson's own FAQ and Android developer guide reference Google Play publishing requirements (targetSdkVersion) for Moverio apps, so the Play route is documented by Epson even though Epson runs no store of its own.",
+          "source": "https://tech.moverio.epson.com/en/technical_faq/"
+        },
+        "displayUi": {
+          "status": "yes",
+          "label": "Binocular Full HD see-through",
+          "note": "Full HD 1080p see-through binocular Si-OLED display, 34-degree field of view, roughly a 120-inch virtual screen at 5m, high contrast. Apps draw arbitrary standard Android UI onto the transparent display -- a developer-controlled AR screen, not a fixed notification HUD.",
+          "source": "https://epson.com/For-Work/Wearables/Smart-Glasses/Moverio-BT-45C-AR-Smart-Glasses/p/V11H970020"
+        },
+        "aiAccess": {
+          "status": "no",
+          "label": "No first-party AI layer",
+          "note": "Moverio is a display/AR platform with no vendor voice assistant or on-device AI exposed to developers; the SDK covers display, sensor, camera, audio, and device management only. Any assistant/AI experience is built by the developer in their own Android app. No primary source advertises a Moverio AI API -- absence verified against the SDK feature list.",
+          "source": "https://tech.moverio.epson.com/en/basic_function_sdk/"
+        }
+      }
+    },
+    {
+      "id": "thirdeye",
+      "name": "ThirdEye Gen",
+      "tier": "extended",
+      "review": true,
+      "cells": {
+        "sdk": {
+          "status": "yes",
+          "label": "Android (Java) + Unity + VisionEye SLAM SDK",
+          "note": "Developer portal documents native Android/Java app development, a Unity integration, and the in-house VisionEye SLAM SDK for markerless inside-out spatial tracking on X2. A broadcast-intent voice-command API (com.thirdeyegen.api.voicecommand) and a WebRTC audio API are also documented.",
+          "source": "https://thirdeyegen.gitbook.io/developer-portal/"
+        },
+        "appModel": {
+          "status": "yes",
+          "label": "Standalone Android APK on-device",
+          "note": "Glasses are self-contained Android computers (X2: Android 9.0 per the CEO interview; X3: Android 10, Snapdragon XR2, 6GB/128GB). Apps are ordinary APKs running on the headset itself, not phone-tethered companion apps.",
+          "source": "https://www.thirdeyegen.com/x3-glasses"
+        },
+        "distribution": {
+          "status": "partial",
+          "label": "Direct APK install over USB + proprietary MDM",
+          "note": "The ThirdEye App Store developer portal (developers.thirdeyegen.com) no longer resolves as of 2026-08-05 — NXDOMAIN on four public resolvers, with no replacement host — while thirdeyegen.com still links to it. Historically developers submitted a .apk and set free or paid pricing. Direct install is documented: the portal's Android Studio walkthrough deploys the APK onto the headset over USB (ADB is enabled by default), and ThirdEye markets a proprietary MDM with one-touch enrollment for fleets, live at mdm.thirdeyegen.com. The portal also states the X2 is not compatible with Google Play or GMS, so Play is not a route to the glasses themselves.",
+          "source": "https://medium.com/@thirdeyegen/thirdeyes-app-store-developer-platform-for-augmented-mixed-reality-584ef9589791"
+        },
+        "publicPublishing": {
+          "status": "no",
+          "label": "No reachable public app store",
+          "note": "The public ThirdEye App Store is unreachable as of 2026-08-05 (developers.thirdeyegen.com NXDOMAIN) and no replacement listing surface is reachable on thirdeyegen.com. Historically approved apps were publicly listed and downloadable by any ThirdEye glasses user, free or paid, with a 60% revenue split to the developer (ThirdEye, 2018). The submission and approval mechanics are not documented in any surviving primary source.",
+          "source": "https://medium.com/@thirdeyegen/thirdeyes-app-store-developer-platform-for-augmented-mixed-reality-584ef9589791"
+        },
+        "displayUi": {
+          "status": "yes",
+          "label": "Waveguide MR overlay, full native UI + SLAM 3D",
+          "note": "X3 renders on binocular waveguide optics; the product page lists 1440x1080px resolution and ~45° diagonal FOV, and describes waveguide as a category benefit (it does not state 'per eye'). Apps draw standard Android UI plus SLAM-anchored 3D/MR content via VisionEye/Unity — full-screen developer-controlled rendering, not a fixed system overlay.",
+          "source": "https://www.thirdeyegen.com/x3-glasses"
+        },
+        "aiAccess": {
+          "status": "partial",
+          "label": "RealEye AI is vendor app; no documented public AI SDK",
+          "note": "AI shows up mainly as ThirdEye's own 'RealEye AI' remote-assistance/teleconferencing layer (X3 marketed as 'built with RealEye AI in mind'). No clearly documented open AI-assistant/API surface for third-party app access; developers would integrate their own cloud AI over the standard Android/WebRTC stack.",
+          "source": "https://www.thirdeyegen.com/x3-glasses"
+        }
+      }
+    },
+    {
+      "id": "iristick",
+      "name": "Iristick",
+      "tier": "extended",
+      "review": true,
+      "cells": {
+        "sdk": {
+          "status": "yes",
+          "label": "Native SDK, Android + iOS",
+          "note": "Iristick SDK ships a low-level 'core' library plus a 'support' library (com.iristick.smartglass namespace), with sample apps and reference docs at developer.iristick.com, now credential-gated (the formerly public 1.3.x pages 404; /android and /ios return 401). Same glasses link to both Android phones and iPhones.",
+          "source": "https://iristick.com/developers"
+        },
+        "appModel": {
+          "status": "partial",
+          "label": "Phone app + tethered glasses peripheral",
+          "note": "Developers build a standard Android/iOS app that runs on the paired smartphone; the glasses are a peripheral exposing cameras, HUD, touchpad/buttons, and IMU/sensors via the SDK. No code runs standalone on the glasses (G3 even draws power over USB-C from the phone).",
+          "source": "https://docs.iristick.com/smart-glasses/specifications/"
+        },
+        "distribution": {
+          "status": "yes",
+          "label": "Google Play + App Store",
+          "note": "Apps are distributed as ordinary phone applications through the Google Play Store and Apple App Store, since the app runs on the companion phone.",
+          "source": "https://iristick.com/developers"
+        },
+        "publicPublishing": {
+          "status": "partial",
+          "label": "Gated: partner certification or internal-only licence",
+          "note": "SDK access requires paid developer-program enrollment (NDA + SDK agreement; EUR1,137.50 one-time including the first three months, then EUR1,000/yr). Two release paths: Certified Software Partner (technical/quality review yields a production API key and partner visibility) or an SDK Licence restricted to internal/non-public apps.",
+          "source": "https://iristick.com/developers"
+        },
+        "displayUi": {
+          "status": "yes",
+          "label": "Native monocular HUD API",
+          "note": "SDK gives direct control of a monocular heads-up display for UI, prompts, checklists and overlays. Current models G3 and H1 use an OLED 640x400 panel (up to 2000 nits); G2 PRO uses an LCD WQVGA 426x240 panel. The 3-axis adjustable HUD sits in the wearer's line of sight and pivots out of view when not needed. Developer renders directly; no separate web/WebView runtime.",
+          "source": "https://docs.iristick.com/smart-glasses/specifications/"
+        },
+        "aiAccess": {
+          "status": "partial",
+          "label": "On-device voice control; no first-party AI",
+          "note": "SDK provides voice control (wake-word, command grammar, free-form dictation) but no first-party LLM/AI-assistant surface. AI (machine vision, NLP) is integrated by the developer or a third-party software partner rather than through an Iristick-native API.",
+          "source": "https://iristick.com/developers"
+        }
+      }
+    },
+    {
+      "id": "jorjin",
+      "name": "Jorjin J-Reality",
+      "tier": "extended",
+      "review": true,
+      "cells": {
+        "sdk": {
+          "status": "yes",
+          "label": "J7 SDK, sales-gated",
+          "note": "Jorjin's J7 SDK exposes display, camera, sensor and ToF APIs. No SDK documentation is published on jorjin.com; the only live SDK mention is a design-feature bullet on the J9 page ('Enabling limitless applications'). Jorjin's July 2026 site rebuild retired the public downloads/SDK-application-form surface; the current sitemap (19 URLs) contains no SDK download, documentation or developer-signup page, and jorjin.com directs enquiries to sales@jorjin.com. The SDK binary is nonetheless mirrored, ungated, in public community GitHub repositories.",
+          "source": "https://www.jorjin.com/products/j9"
+        },
+        "appModel": {
+          "status": "partial",
+          "label": "Android app on a tethered Android host",
+          "note": "Android-based, but the J7EF/Plus glasses are a display+sensor unit that connects over USB-C to a companion Android smartphone or to a separate 'computing box' which runs the app (Jorjin's own archived wording; the live spec table lists only a passive 45 g Interface Box and requires Android 8.0 or later on the host device) (Jorjin's own archived wording; the live spec table lists only a passive 45 g Interface Box and requires Android 8.0 or later on the host device) — not a fully standalone on-glasses OS.",
+          "source": "https://web.archive.org/web/2024id_/https://www.jorjin.com/products/ar-vr-glasses/j-reality/j7ef-plus/"
+        },
+        "distribution": {
+          "status": "partial",
+          "label": "Partner/ODM, SDK by sales request",
+          "note": "Jorjin operates as an AR ODM supplying reference designs + SDK to 100+ partners for customized enterprise solutions; SDK access runs through sales@jorjin.com rather than open self-serve onboarding.",
+          "source": "https://www.digitimes.com/news/a20210830PD206.html"
+        },
+        "publicPublishing": {
+          "status": "no",
+          "label": "No consumer app store",
+          "note": "No Jorjin-operated public app store. Apps are Android APKs distributed enterprise/sideload via the partner's own host app; no consumer marketplace surface found.",
+          "source": "https://www.jorjin.com/products/j7ef-plus"
+        },
+        "displayUi": {
+          "status": "yes",
+          "label": "Binocular full-HD OST display",
+          "note": "Optical see-through binocular display: 1920x1080 (the spec table does not state 'per eye'; 3D is delivered side-by-side), ~34° FOV, ~1000 cd/m2 typical — a full display-capable AR device. Built on Epson's Si-OLED micro-projection optical engine.",
+          "source": "https://www.jorjin.com/products/j7ef-plus"
+        },
+        "aiAccess": {
+          "status": "unknown",
+          "label": "No documented on-glasses AI API",
+          "note": "Jorjin markets company-level 'AI-XR Solutions,' and the J7M markets an 'AI-powered Assistant' as a device feature, but no API for it is published anywhere; the shipped SDK exposes only camera, display, sensor and ToF classes. Treat on-glasses AI as unavailable to third-party code — the 2020-era J7EF line exposes no AI surface at all.",
+          "source": "https://jorjin.com/"
+        }
+      }
+    },
+    {
+      "id": "lenovo-thinkreality",
+      "name": "Lenovo ThinkReality",
+      "tier": "extended",
+      "review": true,
+      "cells": {
+        "sdk": {
+          "status": "yes",
+          "label": "Snapdragon Spaces (Unity/Unreal, OpenXR)",
+          "note": "Qualcomm Snapdragon Spaces XR SDK with Unity and Unreal integrations, built on a Khronos OpenXR-conformant runtime; provides plane detection, hand and positional tracking, anchors, meshing, image and QR code tracking. Qualcomm now steers new work to Android XR — a site-wide 'Start migrating from Snapdragon Spaces to Android XR' banner plus a Spaces-compatibility plugin for Android XR — though the Spaces SDK still ships and the A3 is still a listed supported device.",
+          "source": "https://docs.spaces.qualcomm.com/platform/setup/lenovo-thinkreality-a3-dev-kit"
+        },
+        "appModel": {
+          "status": "partial",
+          "label": "Tethered Android APK; host phone/PC runs the runtime",
+          "note": "Not self-contained. Glasses connect via USB-C to a Snapdragon 8-series Motorola phone or a PC; the host runs the Android 'Snapdragon Spaces Services' app (OpenXR runtime + perception) and the app itself, rendering to the glasses. A controller companion app runs on the phone. Contrast Extentos's model, where a companion app drives capture/audio primitives on a self-contained wearable rather than hosting a full spatial runtime.",
+          "source": "https://docs.spaces.qualcomm.com/platform/setup/launching-apps-on-lenovo-thinkreality-a3-dev-kit"
+        },
+        "distribution": {
+          "status": "yes",
+          "label": "Sideload, Google Play, or Lenovo managed",
+          "note": "Four documented install paths: manual adb install, Google Play Store, direct deploy via Unity/Unreal SDKs, and the Lenovo UDC Client (requires Qualcomm authorization). Enterprise fleets managed through the ThinkReality software platform.",
+          "source": "https://docs.spaces.qualcomm.com/platform/setup/launching-apps-on-lenovo-thinkreality-a3-dev-kit"
+        },
+        "publicPublishing": {
+          "status": "partial",
+          "label": "Enterprise-oriented; no consumer store",
+          "note": "Apps are standard Android APKs so Google Play distribution is technically possible, but the A3 is marketed as an enterprise device tethered to specific hardware and managed via ThinkReality; there is no dedicated consumer glasses app store — the only curated surface is the org-scoped User Apps / Featured Apps lists in the ThinkReality Cloud Portal; no community catalog found. No public store gating requirement documented.",
+          "source": "https://news.lenovo.com/pressroom/press-releases/thinkreality-a3-most-versatile-smart-glasses-ever-designed-for-the-enterprise/"
+        },
+        "displayUi": {
+          "status": "yes",
+          "label": "Dual 1080p see-through; full app-rendered spatial UI",
+          "note": "Stereoscopic 1080p-per-eye optical see-through displays; apps render their own OpenXR spatial content and can present up to five virtual 2D screens. Full developer control of on-glasses UI.",
+          "source": "https://news.lenovo.com/pressroom/press-releases/thinkreality-a3-most-versatile-smart-glasses-ever-designed-for-the-enterprise/"
+        },
+        "aiAccess": {
+          "status": "no",
+          "label": "No vendor AI-assistant API",
+          "note": "The A3 is a display/compute-tethered AR platform; the SDK exposes perception/tracking primitives, not a first-party voice assistant or on-device LLM API for third-party apps. Developers integrate their own AI via the host device.",
+          "source": "https://docs.spaces.qualcomm.com/platform/setup/lenovo-thinkreality-a3-dev-kit"
+        }
+      }
+    },
+    {
+      "id": "emteq",
+      "name": "Emteq (OCOsense)",
+      "tier": "extended",
+      "review": true,
+      "cells": {
+        "sdk": {
+          "status": "yes",
+          "label": "Unity SDK (C#/UPM) + Python LSL client",
+          "note": "Emteq's Unity SDK (UPM, Unity 2019.4+) is documented only for the emteqPRO VR mask, not the OCOsense glasses; the OCOsense developer surface is an open-source Python-based Lab Streaming Layer client on GitHub (emteqlabs/emteq-LSL-client) for real-time sensor ingestion and CSV recording. SDK exposes raw sensor streams and processed metrics, not raw facial images.",
+          "source": "https://support.emteqlabs.com/01_ocosense/05_lab-streaming-layer/"
+        },
+        "appModel": {
+          "status": "partial",
+          "label": "Data-integration, not on-device apps",
+          "note": "No app runtime on the glasses. Developers build host-side experiences (Unity apps, research pipelines) that consume synchronized sensor streams via LSL; a companion OCO Supervision app (iPadOS 16+ / Apple-silicon macOS 13+) manages connection, tasks, and streaming. Model is physiological-data capture and analysis, not apps executing on the wearable.",
+          "source": "https://support.emteqlabs.com/01_ocosense/"
+        },
+        "distribution": {
+          "status": "partial",
+          "label": "Developer kit + GitHub/UPM",
+          "note": "OCOsense ships as a purchased developer kit; SDK code is obtained from the Emteq Labs GitHub org (LSL client) and via Unity Package Manager (Unity SDK). No centralized app-distribution channel for end-user software running on the device. Kit purchase runs through Brain Products, which states it is Emteq's exclusive worldwide sales channel for the research market.",
+          "source": "https://github.com/emteqlabs"
+        },
+        "publicPublishing": {
+          "status": "no",
+          "label": "No consumer publishing path",
+          "note": "No app store or public app-submission process for the glasses; OCOsense is positioned as a research/developer sensing platform. Distribution of any built experience is the developer's own responsibility outside an Emteq storefront.",
+          "source": "https://support.emteqlabs.com/01_ocosense/"
+        },
+        "displayUi": {
+          "status": "no",
+          "label": "No display; LED status only",
+          "note": "The glasses have no heads-up display or visual output surface — only status LEDs (red/yellow/blue/green) for pairing, calibration, connection, and error states. This is a sensing device, not an AR/display platform; there is no UI-rendering API for the eyewear.",
+          "source": "https://support.emteqlabs.com/01_ocosense/02_ocosense-glasses/"
+        },
+        "aiAccess": {
+          "status": "partial",
+          "label": "Emteq's own affect/expression ML; no third-party AI",
+          "note": "On-platform intelligence is Emteq's expression-recognition algorithm (requires calibration; intensity/certainty for smile, frown, eyebrow raise, squeezed eyes, neutral, etc.) and affect/activity metrics (attention, expressivity, valence, engagement) over the sensor data. No exposed third-party AI assistant or LLM integration; developers get processed biometric signals to feed their own models, not an on-device AI runtime.",
+          "source": "https://support.emteqlabs.com/01_ocosense/06_data-and-insights/"
+        }
+      }
+    },
+    {
+      "id": "microoled",
+      "name": "MICROOLED ActiveLook",
+      "tier": "extended",
+      "review": false,
+      "cells": {
+        "sdk": {
+          "status": "yes",
+          "label": "Open BLE SDK, Android + iOS + generic API",
+          "note": "Free, open-source Android and iOS SDKs on GitHub (connection, resource upload, sensor config) plus a fully documented BLE/GATT command protocol for non-mobile hosts. Android via JitPack; iOS via CocoaPods/SPM.",
+          "source": "https://github.com/ActiveLook/android-sdk"
+        },
+        "appModel": {
+          "status": "no",
+          "label": "Phone-companion only, no on-glasses runtime",
+          "note": "Apps run on a companion device (phone/watch/computer) and transmit graphical commands over BLE; the glasses are a memory display, not a host for third-party apps. Same companion topology Extentos assumes.",
+          "source": "https://www.activelook.net/news-blog/developing-with-activelook-getting-started"
+        },
+        "distribution": {
+          "status": "yes",
+          "label": "Embed in your own app, no gatekeeper",
+          "note": "The SDK ships inside your own Android/iOS app distributed through standard app stores; no ActiveLook approval or signing gate to release.",
+          "source": "https://www.activelook.net/news-blog/developing-with-activelook-getting-started"
+        },
+        "publicPublishing": {
+          "status": "no",
+          "label": "No app marketplace",
+          "note": "No centralized ActiveLook app store; distribution is decentralized. A certification program exists for ecosystem-compatibility/visibility, but it is not a publishing channel.",
+          "source": "https://www.activelook.net/news-blog/developing-with-activelook-getting-started"
+        },
+        "displayUi": {
+          "status": "yes",
+          "label": "304x256 microdisplay, 16 greys or 81 colors",
+          "note": "Memory microdisplay in two variants - 16-grey mono (MDP05) and 81-colour RG (MDP08, shipping in ENGO 3), 304x256 total with ~244x206 usable after margins. You push graphical commands (text, icons, vectors, pre-loaded fonts), not video frames.",
+          "source": "https://www.activelook.net/pages/the-tech"
+        },
+        "aiAccess": {
+          "status": "no",
+          "label": "No first-party AI",
+          "note": "No assistant or AI API. Platform is oriented to sport-data HUDs (Garmin data fields, navigation via partners). Any AI must come from your own companion app.",
+          "source": "https://www.activelook.net/news-blog/developing-with-activelook-getting-started"
+        }
+      }
+    },
+    {
+      "id": "omi",
+      "name": "Based Hardware (Omi)",
+      "tier": "extended",
+      "review": true,
+      "cells": {
+        "sdk": {
+          "status": "yes",
+          "label": "Open SDKs: Python, Swift, RN, Expo",
+          "note": "First-party SDKs in Python, Swift, and React Native, plus an Expo app framework for OmiGlass. Whole stack (hardware, firmware, software) is MIT-licensed open source on GitHub (BasedHardware/omi).",
+          "source": "https://github.com/BasedHardware/omi"
+        },
+        "appModel": {
+          "status": "yes",
+          "label": "Prompt apps + webhook integration apps",
+          "note": "Two app classes: prompt-based apps (no backend, customize AI behavior/persona) and integration apps (a developer-run mini-backend receiving webhooks for memory-created events, real-time transcripts, chat tools, and audio streaming). The model is centered on the Omi audio ecosystem; OmiGlass adds camera/vision on top.",
+          "source": "https://docs.omi.me/doc/developer/apps/Introduction"
+        },
+        "distribution": {
+          "status": "yes",
+          "label": "Omi app marketplace + open GitHub",
+          "note": "Apps distribute through the public Omi app store/marketplace (h.omi.me/apps), which currently lists roughly 480-610 apps across categories. Additionally, OmiGlass itself is fully open source (clone the repo, flash firmware, run the Expo app), so integrations can also be self-hosted/DIY.",
+          "source": "https://help.omi.me/en/articles/10401566-build-publish-and-earn-with-omi-apps"
+        },
+        "publicPublishing": {
+          "status": "yes",
+          "label": "Public store, subscription payouts",
+          "note": "Developers 'Submit Your App' to a public marketplace and monetize via subscription fees; Omi pays out (Stripe/PayPal, $10 min, monthly). Usage-based earnings were discontinued Jan 15 2025 in favor of paid-app subscriptions; free apps generate no earnings. The store has had a quality cleanup; review criteria, community guidelines, and common rejection reasons are published, with most apps reviewed within 24h.",
+          "source": "https://help.omi.me/en/articles/10401566-build-publish-and-earn-with-omi-apps"
+        },
+        "displayUi": {
+          "status": "no",
+          "label": "No display — vision/camera capture only",
+          "note": "OmiGlass is built on the XIAO ESP32-S3 Sense with an integrated camera; the published hardware BOM and the omi.me/glass lineup list camera and microphone only — no display, no speaker. It is a capture/input device — output (chat, summaries) surfaces in the Omi apps on phone, desktop or web rather than on the glasses.",
+          "source": "https://docs.omi.me/doc/hardware/omiGlass"
+        },
+        "aiAccess": {
+          "status": "yes",
+          "label": "Full AI access, BYO keys / local models",
+          "note": "No closed/reserved assistant layer — the AI pipeline is open and developer-controlled. OmiGlass vision runs through developer-supplied keys (Groq, OpenAI) or a local model (Ollama + Moondream). The real-time transcript / memory-event / raw-audio-streaming app surface is part of the broader Omi audio ecosystem; per the January 2026 firmware commits in BasedHardware/omi (mic streaming, then ESP32 OTA support) OmiGlass captures audio + video in the same conversation and takes OTA firmware updates, so on-board audio and vision both feed the AI path.",
+          "source": "https://docs.omi.me/doc/hardware/omiGlass"
+        }
+      }
+    },
+    {
+      "id": "htc-vive-eagle",
+      "name": "HTC VIVE Eagle",
+      "tier": "primary",
+      "review": true,
+      "cells": {
+        "sdk": {
+          "status": "yes",
+          "label": "Public iOS + Android SDK, 0.6.0 beta, free anonymous download",
+          "note": "HTC ships a method-level VIVE AI Glasses SDK covering Android (Kotlin/Java) and iOS (Swift) from one documented API surface. The download page lists both archives with direct links behind no sign-in, account, NDA or approval — an unauthenticated request for Android_ViveGlassSDK_0.6.0_beta.7z returns HTTP 200, application/x-7z-compressed, 12,439,619 bytes. Latest is 0.6.0, \"Release date: 03 July 2026\". Every artifact is labelled beta in its filename and the SDK has not reached 1.0.",
+          "source": "https://developer.vive.com/resources/vive-ai-glasses-sdk/download/latest-release/060/"
+        },
+        "appModel": {
+          "status": "yes",
+          "label": "Your phone app drives the glasses; no on-glasses code",
+          "note": "Code runs in the developer's own iOS or Android app; there is no documented way to deploy anything to the device. The iOS setup page documents two transports: directly over Bluetooth (NSBluetoothAlwaysUsageDescription, with UIBackgroundModes bluetooth-central for background operation) and via the VIVE Connect companion app over Bonjour (NSBonjourServices _viveglass_connect._tcp, LSApplicationQueriesSchemes viveglass-connect), with your own CFBundleURLTypes scheme for the callback. A ViveGlassSimulator adapter swaps in for the real kit so you can build with no hardware.",
+          "source": "https://developer.vive.com/resources/vive-ai-glasses-sdk/documentation/ios/setup/"
+        },
+        "distribution": {
+          "status": "partial",
+          "label": "Ordinary App Store / Play app, plus HTC app registration",
+          "note": "The product is an ordinary phone app, so it reaches users through Apple's and Google's stores; there is no HTC store for Eagle apps and no on-device runtime to host one. HTC's 2026 developer programme asked finalists for exactly a normal mobile release — \"Andoriod系統提供apk. iOS系統提供Testflight\" [sic] plus app-store presentation assets. The catch sits upstream: the app must first be registered with HTC to talk to the glasses at all. That programme was also restricted to ROC nationals, foreign nationals holding valid ROC residency and resident in Taiwan, or entities registered in Taiwan — and it ran 8 January to 22 July 2026.",
+          "source": "https://www.vive.com/tw/aiglassesdevprogram/"
+        },
+        "publicPublishing": {
+          "status": "partial",
+          "label": "Phone app publishes freely; glasses link needs HTC registration",
+          "note": "Nothing stops you publishing the phone app itself, but the glasses integration is gated: the Android setup page opens \"Step 1: Register the application — You must register your app to enable communication between the software and hardware\", and gives no form, URL, email or portal. The SDK enforces it as UnregisteredAppException and as ConnectionState.ERROR_UNREGISTER_APP, so an app that never crashes can still silently fail to connect. No registration route is documented on the developer site, in either shipped archive, or in any public repository; the only documented route ran through HTC's Taiwan-restricted developer programme, which closed 22 July 2026.",
+          "source": "https://developer.vive.com/resources/vive-ai-glasses-sdk/documentation/android/setup/"
+        },
+        "displayUi": {
+          "status": "no",
+          "label": "No display on the device; no render API",
+          "note": "Eagle is displayless. HTC's spec sheet enumerates every hardware subsystem — chip, weight, camera, AI models, RAM/storage, LED indicators, audio, battery, IP rating, lenses, connectivity, input, OS compatibility — with no display row of any kind, and the product's own structured data on the overview page states \"鏡片為一般鏡片，無 AR 或 HUD 顯示\" (ordinary lenses, no AR or HUD display). On the API side the complete ViveGlass topic list carries no render, overlay or surface entry. Output to the wearer is speakText through 2x stereo bass-enhanced open-ear speakers; any UI belongs on the phone.",
+          "source": "https://www.vive.com/tw/product/vive-eagle/spec/"
+        },
+        "aiAccess": {
+          "status": "partial",
+          "label": "Bring your own model; VIVE AI closed to third parties",
+          "note": "The complete ViveGlass API surface contains no assistant, chat, prompt, LLM or completion entry point. HTC's own VIVE AI lets the end user switch the underlying model — the spec sheet lists \"VIVE AI 可存取以下模型：• Google Gemini • OpenAI GPT（目前為 Beta 版本）\" — but that is a user setting, not a developer API, and \"Hey VIVE\" is reserved. Third parties get startTranscription (STT), speakText (TTS) and the single AI-button KeyEvent, and must bring their own model, called from the phone. HTC brokers no AI gateway and imposes no model choice on developers.",
+          "source": "https://developer.vive.com/resources/vive-ai-glasses-sdk/documentation/android/viveglass/"
+        }
+      },
+      "href": "/docs/ecosystem/platforms/htc-vive-eagle"
+    },
+    {
+      "id": "ntt-qonoq-mirza",
+      "name": "NTT QONOQ MiRZA",
+      "tier": "extended",
+      "review": true,
+      "cells": {
+        "sdk": {
+          "status": "yes",
+          "label": "MiRZA SDK 1.0.0 + Snapdragon Spaces for Unity",
+          "note": "Public, ungated developer docs — no login, registration or approval gate anywhere on the developer site. A vendor SDK shipped as a Unity tarball package on top of Snapdragon Spaces for Unity (OpenXR). The vendor's recommended-environment table gives MiRZA SDK 1.0.0, Snapdragon Spaces SDK 1.0.2, Unity Editor 2022.3 LTS or Unity 6.0 LTS, URP; MiRZA Library versions separately at 1.2.1 and its own page recommends Spaces 1.0.3. Beyond the generic Spaces feature set (camera frame access, hand tracking, hit testing, spatial anchors and meshing, plane detection, image and QR tracking, foveated rendering) the MiRZA Library adds glasses-specific APIs: glasses-mic recording, incremental and batch, with four mic modes; MR-mode start/stop plus state notifications; touch-sensor gesture events; and Wi-Fi RSSI and band for the glasses link. Samples index carries 11 function samples plus 2 QONOQ Devices samples. Alongside the changelog, live to 2026-06-05, the docs maintain known-issues, FAQ, Tips, an operations/demo guide and a blog. Japanese-only.",
+          "source": "https://www.xr.docomo.ne.jp/developer/doc/setup/mirza-sdk/overview and https://www.xr.docomo.ne.jp/developer/doc/setup/mirza-sdk/mirza-library/overview"
+        },
+        "appModel": {
+          "status": "yes",
+          "label": "Phone-hosted Android app; glasses are the display",
+          "note": "MiRZA is tethered — the smartphone is the compute host and the APK target, installed on the phone rather than the glasses (「本サイトからアプリ（apkファイル）をダウンロードし、直接スマートフォンへインストール」). Two documented render modes, and the choice is architectural: Headworn, where 「Unityプロセスは ARグラスのみ を描画し、スマートフォンの画面は別プロセスにより管理されます。」, and Dual Render Fusion, where 「Unityプロセスが、スマートフォンとARグラスの両方に対して描画します。」 Host-phone support is narrow: only AQUOS R10 (SH-51F / SH-M31), R9 pro (SH-54E / SH-M30) and R9 (SH-51E / SH-M28) are listed, with 「その他対応機種については順次公開予定」.",
+          "source": "https://xr.docomo.ne.jp/mirza/xrd-t01/ and https://www.xr.docomo.ne.jp/developer/doc/setup/spaces-sdk/difference-between-headworn-and-drf"
+        },
+        "distribution": {
+          "status": "partial",
+          "label": "Vendor-site APK sideload; Google Play used by at least one third party",
+          "note": "Two coexisting paths. First-party titles ship as direct APK downloads from the vendor's site with unknown-sources enabled — 「本アプリは、Google Playストアなどを経由せず、株式会社NTTコノキューデバイス…のウェブサイトからapkファイルをダウンロードし、直接スマートフォンへインストールしていただく形式で提供しております。」 Google Play is not merely theoretical: the third-party title XRAI Glass ships via a Play listing linked from the vendor's own app page, and that listing resolves. The catch is a two-step install — 「アプリインストール後、MiRZA用アプリの追加インストールが必要です。」 — so Play delivers the phone app and a separate MiRZA-specific install follows.",
+          "source": "https://www.xr.docomo.ne.jp/software/xraiglass/ and https://www.xr.docomo.ne.jp/software/3dmodelviewer/"
+        },
+        "publicPublishing": {
+          "status": "partial",
+          "label": "No MiRZA store, and no gatekeeper found",
+          "note": "The vendor's app page lists first- and third-party titles together — MiRZA 3D Model Viewer, CamMirror, MiRZA Offline PDF Viewer and スマホアプリビュー from NTTコノキューデバイス, NTT XR Real Support from NTTドコモ, and 「XRAI Glass -文字起こし・通訳アプリ」 from XRAI, Inc. No MiRZA storefront, review queue or developer registration appears on the developer site, so nothing blocks shipping a build to a user. Equally, the platform supplies no discovery, update or purchase flow of its own; individual titles carry their own Google Play link where they have one.",
+          "source": "https://www.xr.docomo.ne.jp/software/ and https://www.xr.docomo.ne.jp/developer/doc/category/setup"
+        },
+        "displayUi": {
+          "status": "yes",
+          "label": "Full 3D/UI to dual 1920x1080 see-through displays",
+          "note": "A third-party Unity app draws its own content to the binocular displays through Snapdragon Spaces. Panel per the product page: 「MicroOLED 両眼フルカラー」 at 「FHD (1920×1080)」, 「45°（対角）」, 「約1,000nits」, on Snapdragon AR2 Gen1 at 約125g. Rendering per the Dual Render Fusion page: 「同じAndroidのActivity内で、スマートフォンの画面と接続されたARグラスの両方に同時に描画できます。」 — so phone-touch UI and head-worn UI can come from one Activity, or the app can run Headworn and render to the glasses only.",
+          "source": "https://xr.docomo.ne.jp/mirza/xrd-t01/ and https://www.xr.docomo.ne.jp/developer/doc/category/features/dual-render-fusion"
+        },
+        "aiAccess": {
+          "status": "no",
+          "label": "No platform assistant — bring your own AI",
+          "note": "No first-party assistant or AI API appears anywhere in the developer documentation, whose sections run start guide, setup, Spaces features, samples, Tips, known issues, operations/demo guide, FAQ, blog and changelog. The vendor's own camera-recognition sample instead wires the glasses camera to a third-party model on a developer-supplied paid key: 「このサンプルは、OpenAIのGPT-4oを使用して、ARグラスのカメラに写っている物を認識します。」 and 「このサンプルを動作させるには、OpenAIの有料プランであるGPT-4oのAPIキーが必要です。」 AI on MiRZA is the developer's own stack and bill.",
+          "source": "https://www.xr.docomo.ne.jp/developer/doc/samples/samples-qonoq-devices/unity-packages/function/image-recognition"
+        }
+      }
+    },
+    {
+      "id": "everysight-maverick",
+      "name": "Everysight Maverick",
+      "tier": "extended",
+      "review": true,
+      "cells": {
+        "sdk": {
+          "status": "yes",
+          "label": "Public Android + iOS SDK, key comes with purchase",
+          "note": "EvsKit and NativeEvsKit 2.6.1. Android pulls com.everysight:evskit and com.everysight:nativeevskit from GitHub Packages (maven.pkg.github.com/everysight-maverick/m1-android-maven), which requires a GitHub personal access token with the read:packages scope; iOS is plain SPM from github.com/everysight-maverick/m1-ios-spm.git, SPM-hosted since SDK 2.6.0, with no auth documented. Open samples for both platforms, versioned API reference (2.6.0, 2.5.0), a desktop simulator, GitHub issues and forums for support. A hosted MCP server at https://mcp-sdk.everysight.com/mcp states \"No API key required\" and exposes six tools (search_sdk_docs, search_api_reference, generate_screen_boilerplate, validate_sdk_code, simulate_device_interaction, get_code_sample) at 60 req/min, 1,000/hour, 10,000/day per IP — the only part of the developer surface reachable without buying hardware. No partner or invite gate, but nothing connects without an sdk.key issued on purchase. Maverick AI / AI Pro run a separate alpha SDK: com.everysight.mav2:maverick-ai-sdk-android, shown as 0.1.0 in prose and 1.0.1 in the same page's version-catalog example.",
+          "source": "https://everysight.github.io/maverick_docs/libraries-api/android/ + https://everysight.github.io/maverick_docs/libraries-api/ios/ + https://everysight.github.io/maverick_docs/libraries-api/mcp/"
+        },
+        "appModel": {
+          "status": "yes",
+          "label": "Phone- or watch-tethered display peripheral",
+          "note": "\"The Maverick SDK runs as a part of your mobile application\" and \"Maverick is wirelessly tethered to your smartphone or watch via Bluetooth\"; the SDK handles Bluetooth communication, rendering commands, and receiving information from the glasses. Four first-class targets with floors: iOS 15.6, Android 8.1, Apple Watch 9.6, WearOS 2.0 — a standalone watch HUD is a supported app shape, but with a hard limit: \"Due to Apple Watch limitation, Bluetooth does not have a permission to run in the background. As a result, Apple Watch applications must be in the foreground to use the glasses.\" No standalone on-glasses runtime and no on-device install path is documented on the SDK portal. On Maverick AI, watch support is still a roadmap item.",
+          "source": "https://everysight.github.io/maverick_docs/start-development + https://everysight.github.io/maverick_docs/architecture/"
+        },
+        "distribution": {
+          "status": "yes",
+          "label": "Your own app in App Store / Google Play",
+          "note": "Third-party apps are ordinary phone or watch apps shipped through Apple and Google. Everysight's own four apps take the same route — Fitness (Cycling & Running), Translate (Real Time HUD Translation), Arcade (HUD Arcade LOS Games) and Walker (Urban Navigation), each with iOS and Android listings under \"Everysight on AppStore\" and \"Everysight on GooglePlay\". No Everysight store, sideload channel or on-device install path is documented anywhere on the portal, which is consistent with the architecture: the app runs on the phone, so there is nothing to install on the glasses.",
+          "source": "https://everysight.github.io/maverick_docs/maverick-apps/"
+        },
+        "publicPublishing": {
+          "status": "partial",
+          "label": "Release build needs a reviewed app.key; dev licence expires",
+          "note": "Two keys, and the distinction is commercial rather than procedural. The sdk.key is provisioned \"Upon purchasing the sdk kit or extending existing developer license\" — a time-limited licence, requested at everysight.com/developer per the SDK repo README (the request form itself exceeds fetch limits and was not inspected). Publishing needs a separate runtime app.key, requested by email to support@everysight.com with \"Your application AppStore or GooglePlay URL\", \"Your contact information (full name, country, email, phone number)\" and \"Attach your sdk.key file\", one application per email; \"Our support team will review the request and contact you afterwards.\" The runtime key is what makes a shipped app durable: it \"will enable your application to connect any glasses, even when your developer license is expired.\" On Maverick AI that key does not exist yet — its api-key page marks it \"Planned - see Roadmap\".",
+          "source": "https://everysight.github.io/maverick_docs/api-key/ + https://everysight.github.io/maverick-ai-docs/getting-started/api-key/"
+        },
+        "displayUi": {
+          "status": "yes",
+          "label": "640x400 HUD, app-drawn, own UI kit",
+          "note": "IEvsDisplayService (from Evs.instance().display()) — \"The glasses display resolution is 640x400 pixels\", with a developer-defined virtual rendering area smaller than the physical display and brightness on a 1-255 scale. The app owns power-on (\"The SDK won't turn on automatically the display... It is the application responsibility to turn on\") while the system auto-disables it on charger connect, app disconnect or inactivity — real lifecycle obligations, not a passive canvas. A stock adjustment UI ships as Evs.instance().showUI(\"adjust\"). On top sit a UI Kit (lifecycle, rendering pipeline, resources, transformations, animations, clipping, custom controls) and a beta Line of Sight kit (coordinate systems, ArWindow, ArModel, ArScreen). The optics are described on the vendor's store listing as \"Full-color Sony OLED monocular projection\", 5,000 nits, 22 degrees field of view.",
+          "source": "https://everysight.github.io/maverick_docs/sdk-engine/display/ + https://www.everysight.com/collections/all/products.json?limit=50"
+        },
+        "aiAccess": {
+          "status": "partial",
+          "label": "No vendor assistant; BYO-AI, and only on the unshipped AI line",
+          "note": "On the shipping Sport there is no capture surface to attach a model to. The store listing never mentions a camera, microphone or speaker; the sensors service exposes exactly six types (Touch, Proximity, Ambient, Gyroscope, Magnetometer, Accelerometer) with no camera, microphone or audio API; and the glasses service exposes only battery level, charging state, serial number, firmware version, power-off and touch events. Capture lives solely in the separate alpha Maverick AI SDK: M2AIVisionService (via Evs.visionService) with Snapshot, Stream and Continuous Snap configs, GFWX-compressed frames decoded to RGBA and delivered through IM2AIFrame.getImageBitmap(), with a mandatory frame.release() against a pool of 10 reusable buffers or frame delivery stops; and M2MicService (via Evs.micService) streaming 8 kHz mono Ogg/Opus, which the docs say \"can be directly forwarded to speech-to-text APIs (e.g. Google Speech, Whisper) without decoding\". That naming of third-party STT is the vendor's own framing: no Everysight-hosted assistant, LLM or wake word is offered to third parties on either portal.",
+          "source": "https://everysight.github.io/maverick_docs/sdk-engine/sensors/ + https://everysight.github.io/maverick-ai-docs/guides/vision/ + https://everysight.github.io/maverick-ai-docs/guides/microphone/"
+        }
+      }
+    },
+    {
+      "id": "six15-st1",
+      "name": "Six15 ST1",
+      "tier": "extended",
+      "review": true,
+      "cells": {
+        "sdk": {
+          "status": "yes",
+          "label": "Public Android SDK, no login or NDA",
+          "note": "ST1 Android SDK 5.0.2 (2025-09-30) downloads straight from a public S3 bucket with no registration, NDA or developer-program application, and 17 prior versions back to 2.5.0 (2021-03-29) are hosted alongside it. AIDL and broadcast-Intent APIs are both documented method-by-method. Watch the floor: the compatibility section still says 'supported back to Android 5.0 (Lollipop). minSdkVersion 21', but the 5.0.2 changelog says 'Increase minSdkVersion to 27' for both the service app and the examples — take 27. MIT-licensed Java samples at github.com/Six15-Technologies/ST1-Examples.",
+          "source": "https://six15.engineering/st1_sdk_overview/index.html"
+        },
+        "appModel": {
+          "status": "yes",
+          "label": "Ordinary phone app; glasses are a tethered HUD",
+          "note": "Nothing runs on the glasses. Your code is a normal Android app, and the HUD is a display/camera peripheral reached through the Six15 service app, which 'Communicate with ST1 hardware (ST1, ST1-C, and ST1 Bluetooth Beta)'. The wired units need the host to support USB 2.0 in Host mode (OTG); only the Bluetooth model is wireless. Your existing Android toolchain, languages and libraries apply unchanged.",
+          "source": "https://six15.engineering/st1_sdk_overview/index.html"
+        },
+        "distribution": {
+          "status": "yes",
+          "label": "Normal Android channels; service app on Google Play",
+          "note": "Your app ships however any Android app does. The hard dependency is the Six15 ST1 service app (com.six15.st1_connect), obtainable 'via sideloading from the SDK or through the Google Play Store' — but multiple variants exist and they are not equivalent: Known Issues states the Android 10 USB-permission bug affects the Play build specifically ('The \"Six15 ST1\" app which is deployed through the Google Play Store is susceptible to this bug'), so the SDK/direct build may be the one to deploy.",
+          "source": "https://six15.engineering/st1_sdk_overview/index.html"
+        },
+        "publicPublishing": {
+          "status": "yes",
+          "label": "No Six15 store or review; you ship via Play",
+          "note": "No Six15-operated app store, submission process or approval step appears anywhere in the docs, which cover only APK-file install and 'adb install app-name.apk'. Publishing is therefore whatever Google Play or your MDM allows. The six-15.com navigation carries no Shop, Store, Buy or Pricing link and those paths 404, so the practical ceiling is hardware ownership rather than vendor permission.",
+          "source": "https://six15.engineering/reference/index.html"
+        },
+        "displayUi": {
+          "status": "yes",
+          "label": "Full 640x400 framebuffer, or a one-line broadcast",
+          "note": "Two surfaces at very different power levels. AIDL gives you the display outright: sendImageToHud ('Send a bitmap to the HUD'), sendBufferToHud ('Send a raw JPEG buffer'), sendDisplayText (a small subtitle-style overlay), setBrightnessLevel 0-3 and clearHudDisplay, at 640x400. The Intent Interface needs no service binding — ACTION_SEND_TEXT renders 1-4 formatted rows with per-row colour, background, padding, gravity, weight and line limits, and is drivable from adb shell with no app at all. Helpers at six15.engineering/examples/ mirror or render an existing Android view hierarchy to the HUD, including from a Service with the phone screen off.",
+          "source": "https://six15.engineering/aidl_interface/"
+        },
+        "aiAccess": {
+          "status": "no",
+          "label": "No vendor assistant; bring your own on the phone",
+          "note": "There is no Six15 AI or voice assistant to integrate with — the SDK changelog records 'Remove voice control from Warehouse Picking demo.' at 2.7.1, and the docs hand speech recognition back to you: 'Using the Vosk library is one way to implement speech recognition. Feel free to use a different library.' A vosk-speech-recognition example plus a ~50MB English model ship as separate modules in the GitHub examples repo. Since your code runs on the phone, any STT or model stack is unconstrained by the vendor.",
+          "source": "https://six15.engineering/reference/index.html"
+        }
+      }
+    },
+    {
+      "id": "dpvr",
+      "name": "DPVR AI Glasses",
+      "tier": "extended",
+      "review": true,
+      "cells": {
+        "sdk": {
+          "status": "yes",
+          "label": "Public Android + iOS SDK, no login — but it is an ODM's, not DPVR's",
+          "note": "developer.dpvr.com lists an \"AI Glasses SDK\" for G6/G3/G1 as direct zip downloads with no registration, account or developer program; four of the five camera product pages carry the same links. Both zips fetch anonymously (Android 50,354,054 bytes; iOS 1,315,563). Android ships LIB_GLASSES_SDK-release.aar whose plain-text manifest reads package=\"com.glasses.sdk\" and minSdkVersion=\"23\", in a folder stamped GLASSES_SDK_1.2.3_20260407, with a 29 KB Markdown + PDF guide. iOS ships a code-signed QCSDK.framework (37 methods in QGSDKCmdCreator.h, 33 delegate/manager methods in QGSDKManager.h) plus a buildable QCSDKDemo Xcode project. The guide is titled 青橙无线眼镜SDK使用说明 and bylined \"Shenzhen QC.wireless Technology Co., Ltd.\", describing its purpose as supplying partner companies with a glasses SDK for that vendor's devices; the download path is /resources/qcglasses/. classes.jar also carries com/oudmon/* packages beside com/glasses/*, and the iOS demo bundles Jieli BT-audio frameworks — an ODM stack DPVR redistributes rather than maintains, so support and versioning sit with a party DPVR does not control. Docs lag the binary: the guide self-labels \"Version：1.0.0\" and states Android 5.0 / API 21 as the floor while the shipped manifest declares 23 — prefer the manifest.",
+          "source": "https://developer.dpvr.com/sdk.html"
+        },
+        "appModel": {
+          "status": "partial",
+          "label": "Phone companion app over BLE, SPP and Wi-Fi; closed firmware",
+          "note": "The SDK is a phone-side control library: your Android or iOS app scans, pairs, then drives capture, recording, mic PCM, volume, OTA and bulk media transfer. Transport is not purely BLE — the AAR carries a Bluetooth Classic SPP stack (com/glasses/ble/base/bluetooth/spp/, with a jieli/ subpackage) alongside GATT, plus com/glasses/wifi/ for bulk media. Nothing third-party runs on the glasses; no on-device app or web runtime is documented. Two integration constraints a host app inherits from the AAR manifest: uses-feature android.hardware.wifi.direct is declared required=\"true\", which becomes a Play Store install filter, and the library requests ANSWER_PHONE_CALLS and NEARBY_WIFI_DEVICES and sets usesCleartextTraffic=\"true\". Retail pages disagree on the companion app — G1 names HeyCyan, G3/G4/G6 name a \"DPVR Glasses app\" (no store listing verified for it here), G5 names DPAI Glasses. Native ABIs cover arm64-v8a, armeabi-v7a, x86 and x86_64, but the two x86 slices omit the gyro/EIS stabilization libraries that ship only for ARM.",
+          "source": "https://dl.dpvr.com/resources/qcglasses/Android_SDK.zip"
+        },
+        "distribution": {
+          "status": "yes",
+          "label": "Ship a normal iOS/Android app; pairs directly with the glasses",
+          "note": "A third-party app reaches users exactly like any other mobile app — App Store or Google Play — then pairs with the glasses over Bluetooth. The shipping companion app HeyCyan is a live, free App Store listing at v1.3.5, seller \"Shenzhen Qingcheng Future Technology Co., Ltd.\", updated within the last week, which demonstrates the model works in practice. No DPVR account, API key, entitlement or approval step appears anywhere in the SDK's documented connection flow, which begins directly at a Bluetooth scan (Android_SDK.zip guide §2). Note the seller is the ODM side rather than DPVR, and the listing does not name DPVR or any G-series model.",
+          "source": "https://apps.apple.com/us/app/heycyan/id6742974094"
+        },
+        "publicPublishing": {
+          "status": "yes",
+          "label": "No vendor gate — and no glasses store to publish to",
+          "note": "Publishing is governed by Apple and Google review alone. Hunting the negative across dpvr.com and developer.dpvr.com surfaced no developer program, app-submission form, review queue or glasses app store: the developer site's entire navigation is HOME / SDK / SOLUTIONS (DPVR StarLink, DPVR Remote Control) / RESOURCES / ASSISTANT — SDK downloads, tools and docs only. The flip side of that openness is that there is no glasses-native storefront where such an app could be discovered. This negative was verified against DPVR's own sites only.",
+          "source": "https://developer.dpvr.com/sdk.html"
+        },
+        "displayUi": {
+          "status": "no",
+          "label": "No display on any shipping model; no rendering API",
+          "note": "The G-series are audio-and-camera smart glasses with no HUD or waveguide, so there is no surface for a third-party app to draw on — the G6 product page (dpvr.com/en/product/dpvr-g6-smart-glasses/) describes photochromic lenses, open-ear audio and a camera, and mentions no display, HUD, screen or waveguide. No rendering, overlay or text-display call appears in either shipped surface: the Android guide's only screen-related symbols are videoAngle and direction, both of which set captured-video landscape/portrait orientation. One display-related symbol does exist — QCFeatureParser.h line 58 declares a read-only BOOL opticalWaveguide flag commented \"Indicates whether the device uses optical waveguide display technology\". It is a device-capability bit, not a drawing API, and it is notable mainly because it shows the shared ODM SDK already anticipates waveguide hardware elsewhere in its device family. The photochromic lenses on G5/G6 tint in sunlight but display nothing.",
+          "source": "https://dl.dpvr.com/resources/qcglasses/iOS_SDK.zip"
+        },
+        "aiAccess": {
+          "status": "partial",
+          "label": "Assistant is toggle-and-mode level; the AI-chat stream is readable",
+          "note": "You cannot reprogram the built-in assistant, but the control surface is wider than a single switch: wake on/off (aiVoiceWake on Android, setVoiceWakeup / getVoiceWakeupWithFinished on iOS), a speak mode (setAISpeekModel), an AI-photo trigger (takeAIImageWithSharpnessLevel, documented as triggering the glasses AI to take a photo), a playback-state signal (aiVoicePlay) and stopAIChat. You can observe and interrupt: iOS delegates deliver the AI-chat image, the reply voice as both Opus and PCM, and the generated text (didReceiveAIChatTextMessage). No method in either shipped surface injects your own reply back into the assistant, so bring-your-own-AI in practice means consuming raw mic PCM plus captured images and playing your model's speech through the glasses as a standard Bluetooth audio sink. Two capabilities worth knowing: a head-gesture and wear event stream (didReceiveDeviceTouchEvent: with QCDeviceTouchAction Wear/Remove/Forward/Backward/LongPress/Single/Double/TripleTap) is exposed to third parties on iOS — the Android guide documents only wear detection — and third-party apps are handed full firmware-update authority (switchToDFU, the DFU packet pipeline, plus sendOTAFileLink: which accepts an arbitrary firmware URL). Feature availability is negotiated per-device at runtime via QCFeatureParser (translate, offlineVoiceCmd, aiEnable, cameraSwitchSupported, imageEnhancement and more), which is a more reliable answer to \"what does this unit support\" than the SDK page's model list.",
+          "source": "https://dl.dpvr.com/resources/qcglasses/iOS_SDK.zip"
+        }
+      }
+    },
+    {
+      "id": "pupil-labs-neon",
+      "name": "Pupil Labs Neon",
+      "tier": "extended",
+      "review": true,
+      "cells": {
+        "sdk": {
+          "status": "yes",
+          "label": "Published OpenAPI spec + Python/C++/Unity/MATLAB clients",
+          "note": "Pupil Labs publishes the Neon Companion Realtime API as an OpenAPI 3.0.0 specification (title \"Pupil Labs Neon Companion Realtime API\", info.version 2.1.0, servers http://neon.local:8080/api) in a public MIT-licensed repo that also carries an Invisible Companion Realtime API v1.1.0 spec. Official clients: Python (pl-realtime-api, MIT, on PyPI as pupil-labs-realtime-api), C++ (pl-realtime-cpp-client, MIT, RTSP streaming via Live555), Unity C# (neon-xr) and MATLAB/Octave (pl-neon-matlab, requiring \"MATLAB R2021b or later\"), plus a Real-time Screen Gaze Python package the MATLAB integration builds on. The Python and C++ repos show MIT; the Unity and MATLAB repos show no LICENSE file. The Python client states it covers \"Pupil Invisible and Neon, Pupil Core uses a different API.\"",
+          "source": "https://github.com/pupil-labs/realtime-network-api"
+        },
+        "appModel": {
+          "status": "partial",
+          "label": "Host-side clients; no third-party code on the wearable",
+          "note": "The Neon module is a passive USB-C sensor package with no compute of its own; processing runs in Pupil Labs' own Neon Companion Android app on a bundled phone — \"Neon ships with a Samsung Galaxy S25 or Motorola Edge 40 Pro\", with a wider supported list (Galaxy S25/S25+/S25 Ultra on Android 15-16, Moto Edge 40 Pro / Edge+ 2023 / X40 Pro on Android 13-15, OnePlus 10 Pro, OnePlus 8/8T) and the Galaxy Tab S9 marked experimental. No documented way to load third-party code onto the glasses or into the Companion app. Integration instead happens through documented first-party egress: the Companion app has built-in Lab Streaming Layer support (two outlets, gaze/eye-state and events, streaming without an active recording), an official PsychoPy plugin, and the network real-time API driven from a PC, phone or Unity application on the same network.",
+          "source": "https://docs.pupil-labs.com/neon/hardware/compatible-devices/"
+        },
+        "distribution": {
+          "status": "partial",
+          "label": "You ship your own host app; SDKs from PyPI/GitHub",
+          "note": "Clients come from PyPI and the pupil-labs GitHub org and are embedded in software the developer distributes through their own channels; the PsychoPy plugin installs through PsychoPy's own package manager. Nothing is delivered to the wearer through Pupil Labs — reaching an end user means that user already owns a Neon and puts your host application on the same network as their Companion device.",
+          "source": "https://github.com/pupil-labs/pl-realtime-api"
+        },
+        "publicPublishing": {
+          "status": "no",
+          "label": "No third-party publishing channel surfaced",
+          "note": "Hunted and found none: the shop sells hardware bundles, the Cloud pricing page sells only a Free Plan and an Unlimited Analysis Plan, and Alpha Lab — \"This is a place for tinkering. We build prototypes to test out novel ideas\" — is Pupil Labs' own prototype and recipe collection, with every listed project authored by Pupil Labs and no submission process. Structurally there is nothing to publish: the device runs no third-party code, so no artifact exists for a marketplace to carry.",
+          "source": "https://docs.pupil-labs.com/alpha-lab/"
+        },
+        "displayUi": {
+          "status": "no",
+          "label": "No display — sensing-only eyewear",
+          "note": "The module technical overview enumerates a binocular pair of infrared eye cameras with matching 850nm illuminator LEDs, a front-facing scene camera at the module centre, an integrated microphone, a 9-DoF IMU, a USB connector, a Data Matrix and indicator LEDs — no display, screen, waveguide or projector. The real-time API's complete path list (/status, /recording:start, /recording:stop_and_save, /recording:cancel, /event, /template_def, /template_data) is remote control plus read-only data and exposes no render surface. Frames take ordinary or prescription lenses.",
+          "source": "https://docs.pupil-labs.com/neon/hardware/module-technical-overview/"
+        },
+        "aiAccess": {
+          "status": "partial",
+          "label": "Vendor ML (NeonNet) with no documented hook; bring your own, off-device",
+          "note": "NeonNet is \"the machine learning technology powering our Neon eye tracker\", producing \"gaze, blinks, pupil diameter, eye orientation and position, and eyelid aperture\" in real time. Pupil Labs publishes no weights and documents no hook for substituting or extending the model, though it does ship an \"Open source real-time blink detector\" separately — treat the closedness as undocumented rather than vendor-asserted. No assistant, wake word or LLM surface is documented on the device. Developers consume the derived signals over the real-time API or LSL and run their own models on their own host.",
+          "source": "https://pupil-labs.com/products/neon/neonnet"
+        }
+      }
+    },
+    {
+      "id": "tobii-glasses3",
+      "name": "Tobii Pro Glasses 3",
+      "tier": "extended",
+      "review": true,
+      "cells": {
+        "sdk": {
+          "status": "yes",
+          "label": "Free device API + official Python & .NET clients",
+          "note": "Tobii's developer zone calls the Glasses 3 API \"a free application programming interface for the creation of solutions that work with Tobii Pro Glasses 3\" and \"platform and language independent\" (developer.tobii.com/glasses). The transport detail lives in the official .NET client repo: WebSocket + HTTP control, RTSP and WebRTC for media, device discovery via `new G3Browser()` / `ProbeForDevices()`, a Developers Guide, and an API browser the device serves itself at http://<serialnumber>.local/browse.html. The Python client names Zeroconf outright as its service-discovery protocol. One material caveat, verbatim from the .NET README: \"The SDK does not handle streaming data via WebRTC or RTSP on its own, you will need exteral libraries for that\" — first-party clients cover control and state, scene-video decoding is yours. Both client repos carry a research-use SDLA, so commercial products need a separate Tobii license.",
+          "source": "https://github.com/tobii/tobii-glasses3-sdk"
+        },
+        "appModel": {
+          "status": "partial",
+          "label": "Host app off-device; nothing runs on the glasses",
+          "note": "There is no third-party app runtime on the eyewear or its recording unit. The documented model is a host application you write that discovers the unit on the network (`new G3Browser()`, http://<serialnumber>.local) and drives it over WebSocket/HTTP while pulling media over RTSP or WebRTC using your own libraries — the SDK explicitly does not carry the streams for you. The device serves an API browser at http://<serialnumber>.local/browse.html for exploration, and a Developers Guide is linked from the SDK README.",
+          "source": "https://github.com/tobii/tobii-glasses3-sdk"
+        },
+        "distribution": {
+          "status": "partial",
+          "label": "Ship your own host app; no vendor channel",
+          "note": "A third-party app reaches a user the way any ordinary desktop software does — you ship it yourself, and the recipient must already own a unit. The .NET client is a normal NuGet dependency: Tobii.Glasses3.SDK, latest 1.2.0 published 2/5/2024, 8.1K downloads, neither deprecated nor unlisted, targeting .NET 5.0 / .NET Standard 2.1 / .NET Framework 4.7.2, installed with `dotnet add package Tobii.Glasses3.SDK --version 1.2.0`. The Python client installs from source. No Tobii-operated app channel for Glasses 3 surfaced on the developer zone, the software listing, or either product page.",
+          "source": "https://www.nuget.org/packages/Tobii.Glasses3.SDK"
+        },
+        "publicPublishing": {
+          "status": "no",
+          "label": "No store; commercial use needs a Tobii license",
+          "note": "No store-style publishing surface exists, and the gate is contractual rather than technical. The \"TOBII SOFTWARE DEVELOPMENT LICENSE AGREEMENT FOR RESEARCH USE\" shipped with the clients permits use \"strictly permitted solely to develop Your Software for your own research, use and distribution within the Research Community and non-commercial use outside of the Research Community\", and adds: \"You may not commercialise, sell, lease or profit from Your Software. If You wish to commercialise Your Software... You must contact Tobii at sales@tobii.com to arrange a Commercial License.\" Research Community is defined as researchers working for or supplying academia and not-for-profits. The same SDLA document (Tobii-Research-SDLA-2022-05-10.pdf) ships in the newer Glasses X API repo, so the gate follows across generations. Whether the raw device API can be used commercially without the client libraries is not addressed publicly.",
+          "source": "https://raw.githubusercontent.com/tobii/glasses3-pylib/main/LICENSE.md"
+        },
+        "displayUi": {
+          "status": "no",
+          "label": "No display — sensor eyewear only",
+          "note": "The published specification lists no display, HUD, or see-through optical element. Glasses 3 is capture hardware: a 1920x1080 @25 fps H.264 scene camera at 106 deg diagonal (95 x 63 deg), four eye-tracking sensors (two per eye) at 50 or 100 Hz with 0.6 deg accuracy, a 16-bit mono microphone, and a 76.5 g head unit (including cable) tethered to a 312 g recording unit. There is no surface for a third-party app to render to on the wearer's eye. Glasses X is the same in this respect.",
+          "source": "https://www.tobii.com/products/eye-trackers/wearables/tobii-pro-glasses-3"
+        },
+        "aiAccess": {
+          "status": "no",
+          "label": "No vendor assistant; raw streams, BYO models",
+          "note": "Tobii's software listing enumerates eight products — Pro Lab, Glasses Explore, Sticky, Pro SDK, the Glasses 3 Controller App, the Glasses 3 API, Eye Tracker Manager and Ocumen — a data-access and analysis line with no assistant, no AI layer and no app store. The trade runs favourably the other way: the API gives \"data streamed live from the glasses or as stored data for post-recording analytics\", so gaze, scene video and audio are yours to feed whatever model you like, off-device.",
+          "source": "https://www.tobii.com/products/software"
+        }
+      }
+    },
+    {
+      "id": "osaig",
+      "name": "OSAIG (open hardware)",
+      "tier": "extended",
+      "review": true,
+      "cells": {
+        "sdk": {
+          "status": "yes",
+          "label": "In-repo C/C++ SDK v0.7.2 (binary lib, licence unstated)",
+          "note": "SDK/ai_glass_sdk ships 12 headers (camera, audio, display, GPIO, BLE, SPP, IPC, text events, Wi-Fi, HTTP, WebSocket, logging), prebuilt libai_glass_sdk.a/.so, 12 examples and 8 per-module API docs in zh+en pairs; a second sample set (audio_streaming, http, live_broadcast, video_recorder) sits at samples/. Apps link -lai_glass_sdk and talk to a prebuilt ai-core daemon over Unix domain sockets. Transports reach past Wi-Fi: BLE through the Unix socket exposed by bt_service, and Bluetooth Classic SPP registering UUID 00001911-0000-1000-8000-00805f9b34fb on RFCOMM channel 10. Licence is the notable gap — the repo is Apache-2.0, but there is no LICENSE under SDK/ai_glass_sdk and its README says only that the SDK \"follows the same license as the main AI Core Service project\", a project not present in this repository, so the prebuilt library's terms are undetermined by the repo's own text.",
+          "source": "https://raw.githubusercontent.com/Iam5tillLearning/OpenSource-Ai-Glasses/main/SDK/ai_glass_sdk/README.en.md"
+        },
+        "appModel": {
+          "status": "yes",
+          "label": "Native ARM Linux binaries on-device; system UI forkable",
+          "note": "Apps are native ARM ELF binaries running in the glasses' own embedded-Linux userland beside the prebuilt ai-core daemon — not phone-side code driving a peripheral. Documented loop: edit on a Debian/Ubuntu or WSL2 host, cross-compile with arm-rockchip831-linux-uclibcgnueabihf-gcc, adb push to /userdata/apps/, chmod +x, run. Unusually for this map, the device's own system UI is in the tree and forkable: src/ holds launcher-app (LVGL) and display-service, so a developer can rebuild the launcher and the display server rather than only side-loading alongside stock UI. An OSAIG Android companion client is described in the README but is not currently distributed (no .apk on any release, no client source in the tree); it is scoped to binding, status, RTSP preview and BLE debugging, and is not an app host.",
+          "source": "https://raw.githubusercontent.com/Iam5tillLearning/OpenSource-Ai-Glasses/main/docs/APPLICATION_DEVELOPMENT.en.md"
+        },
+        "distribution": {
+          "status": "no",
+          "label": "adb push to /userdata/apps — no packaging or channel",
+          "note": "The only documented deployment mechanism is a manual adb push of a cross-compiled binary to /userdata/apps/ followed by chmod +x and direct execution; the application-development guide covers no packaging format, installer, app registration, autostart or lifecycle. Nothing on the device discovers or starts a third-party binary: src/launcher-app/main.c is a fixed three-item LVGL menu (HOME_ITEM_CAMERA / HOME_ITEM_RECORD / HOME_ITEM_MORE) with no directory scan and no exec/fork/system call, and no code in the repo reads /userdata/apps. Reaching another person's glasses means they flash firmware and side-load your binary themselves.",
+          "source": "https://raw.githubusercontent.com/Iam5tillLearning/OpenSource-Ai-Glasses/main/docs/APPLICATION_DEVELOPMENT.en.md"
+        },
+        "publicPublishing": {
+          "status": "no",
+          "label": "No store or developer program on the project's own surfaces",
+          "note": "No app store, submission flow, review process, signing requirement or developer program appears in the repository, its docs or its releases. All 8 GitHub Releases — v0.5.0 (2025-12-02) through v0.7.0 (2026-05-08), none draft or prerelease — carry firmware .img images and nothing else. Distribution to third parties is whatever a developer builds themselves. This reads as the expected shape of a single-maintainer maker platform rather than a deliberate gate; the negative is verified against the project's own surfaces, not against community channels.",
+          "source": "https://api.github.com/repos/Iam5tillLearning/OpenSource-Ai-Glasses/releases"
+        },
+        "displayUi": {
+          "status": "yes",
+          "label": "Shared-mem framebuffer + arbitrated focus (display SKU)",
+          "note": "On display-equipped hardware an app renders its own UI directly: ai_display_get_framebuffer(client) and ai_display_get_framebuffer_slot(client, slot) hand back a shared-memory buffer, ai_display_commit_frame(client, slot, x, y, width, height) submits a dirty region, and ai_display_request_focus(client) asks for foreground rights, which the doc describes as arbitrated by the service in a multi-client scenario. The two slots are a \"dual buffer slot design\" — slot 0 the main framebuffer, slot 1 an overlay layer — not two independent apps on screen; the doc's only concurrency statement is the opposite, that a single client handle must not be used across threads. The shipped API reference gives format only as 4BPP against AI_DISPLAY_WIDTH / AI_DISPLAY_HEIGHT / AI_DISPLAY_FRAME_SIZE constants; the 640x480 panel figure comes from the README spec list and the maker's Chinese-only design doc, not from the API surface. ai_display_service must be running before ai_display_connect(). Gated on hardware: the 30-degree-FOV monocular display is optional and needs the DisplayVersion firmware build.",
+          "source": "https://raw.githubusercontent.com/Iam5tillLearning/OpenSource-Ai-Glasses/main/SDK/ai_glass_sdk/docs/Display_Client_API.en.md"
+        },
+        "aiAccess": {
+          "status": "partial",
+          "label": "Built-in AI read-only, but documented takeover for BYO AI",
+          "note": "The built-in assistant runs inside the prebuilt ai-core service and the SDK exposes its output read-only — a three-function receive-only text-event client with sources AI_TEXT_SOURCE_ASR / _LLM / _SYS and no call to inject text, retarget the model or supply a key. Bring-your-own AI is a first-class documented path rather than a workaround: ai_audio_suspend_resources() asks AI-Core to release camera and audio, ai_audio_set_disable_aicore_physical_actions() lets an app override AI-Core's physical-button handling (two of the twelve shipped examples exist only for this), and the SDK ships mbedTLS-backed http_client and ws_client. Camera egress is RTSP — H.265 1920x1080 at rtsp://<device_lan_ip>:554/live/0 with a 704x576 sub-stream at /live/1 — which the project's own doc routes as \"Glasses RTSP stream -> LAN/VPN/gateway -> frame extraction or transcoding -> cloud AI inference\". So the stock assistant is a sealed box, but the SDK ships the switch that takes the mic and the button away from it.",
+          "source": "https://raw.githubusercontent.com/Iam5tillLearning/OpenSource-Ai-Glasses/main/SDK/ai_glass_sdk/README.en.md"
+        }
+      }
+    }
+  ]
+}
