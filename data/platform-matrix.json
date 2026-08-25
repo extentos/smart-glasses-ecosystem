@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-08-05",
+  "lastUpdated": "2026-08-24",
   "columns": [
     {
       "key": "sdk",
@@ -73,7 +73,7 @@
         "aiAccess": {
           "status": "no",
           "label": "Meta AI closed; bring your own",
-          "note": "No third-party access to Meta AI or the 'Hey Meta' wake word; voice commands not in preview. Apps run their own STT/LLM/TTS off-device. No on-device AI runtime.",
+          "note": "No open developer API into Meta AI, and the 'Hey Meta' wake word is system-owned — third parties are reachable through it only via DAT's voice-invocation permission (launch only, not access to Meta AI) or a curated Meta partnership (Be My Eyes, Spotify, Audible). Apps run their own STT/LLM/TTS off-device. No on-device AI runtime.",
           "source": "https://developers.meta.com/blog/introducing-meta-wearables-device-access-toolkit/"
         }
       }
@@ -133,13 +133,13 @@
         "sdk": {
           "status": "yes",
           "label": "Jetpack XR SDK, public (DP4)",
-          "note": "Free, Kotlin-first (Java via framework); glasses dev open to all since DP3 (Dec 2025); Developer Preview maturity (DP4, 19 May 2026); XR Runtime, SceneCore and ARCore reached 1.0.0-beta01 on 15 July 2026, while the glasses-specific Projected and Glimmer libraries stay alpha. Android Studio + AI Glasses emulator included.",
+          "note": "Free, Kotlin-first (Java via framework); glasses dev open to all since DP3 (Dec 2025); Developer Preview maturity (DP4, 19 May 2026); XR Runtime, SceneCore and ARCore reached 1.0.0-beta02 on 12 August 2026, while the glasses-specific Projected and Glimmer libraries stay alpha. Android Studio + AI Glasses emulator included.",
           "source": "https://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/build"
         },
         "appModel": {
           "status": "yes",
           "label": "Projected activity, phone-hosted (Android host)",
-          "note": "Google: 'audio glasses and display glasses use a dedicated activity that runs within your phone's existing app. This activity is projected from the host device to the glasses.' Code runs natively on the paired phone, not as an on-device APK. The projected app is an Android Activity (manifest requiredDisplayCategory + ProjectedContext), so a third-party app implies an ANDROID host; Google separately says the glasses PAIR with both Android and iOS phones (I/O 2026 newsroom) — that is a hardware-pairing / first-party-Gemini fact, and no third-party path on an iOS host is documented. Single first-party dev system (Jetpack XR); WebXR/OpenXR are NOT available to this glasses class.",
+          "note": "Google: 'audio glasses and display glasses use a dedicated activity that runs within your phone's existing app. This activity is projected from the host device to the glasses.' Code runs natively on the paired phone, not as an on-device APK. The projected app is an Android Activity (manifest requiredDisplayCategory + ProjectedContext), so a third-party app implies an ANDROID host; Google separately says the glasses PAIR with both Android and iOS phones (I/O 2026 newsroom) — that is a hardware-pairing / first-party-Gemini fact, and no third-party path on an iOS host is documented. Single first-party dev system (Jetpack XR); WebXR/OpenXR are documented only for XR headsets and wired XR glasses, never for this glasses class — treat both as unavailable here.",
           "source": "https://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/first-activity"
         },
         "distribution": {
@@ -178,7 +178,7 @@
         "sdk": {
           "status": "yes",
           "label": "OSS multi-language + on-device Lua + first-party IDE",
-          "note": "Single BSD-3 monorepo covering both glasses: Python, Flutter (iOS+Android), Web Bluetooth, plus an on-device Lua 5.3 VM. Two extra first-party on-ramps: AR Studio (VSCode extension — on-glasses REPL, auto-run/build over BLE, write/execute Lua on-device, FPGA/firmware updates) and the full open-source Noa Flutter app as a production host-app reference. frame-sdk-python is MIT. Open signup, free, no gating. Past 1.0, with bindings versioned independently (PyPI 1.0.0, npm 1.0.1, pub.dev 2.0.0).",
+          "note": "Single BSD-3 monorepo covering both glasses: Python, Flutter (iOS+Android), Web Bluetooth, plus an on-device Lua 5.4 VM. Two extra first-party on-ramps: AR Studio (VSCode extension — on-glasses REPL, auto-run/build over BLE, write/execute Lua on-device, FPGA/firmware updates) and the full open-source Noa Flutter app as a production host-app reference. frame-sdk-python is MIT. Open signup, free, no gating. Past 1.0, with bindings versioned independently (PyPI 1.0.0, npm 2.0.0, pub.dev 2.0.0).",
           "source": "https://github.com/brilliantlabsAR/brilliant_sdk"
         },
         "appModel": {
@@ -190,13 +190,13 @@
         "distribution": {
           "status": "yes",
           "label": "Ship your own host app, no gatekeeper",
-          "note": "An app is your own Python/Flutter/web host program distributed via normal channels; Brilliant reviews and gates nothing, and Lua is open to flash over BLE (Frame's firmware source is on GitHub; Halo's is still 'coming soon'). First-party sharing surfaces (AR Studio community publish, Noa Miniapps — which Brilliant brands as 'our App Store') exist but neither is a compiled-SDK store. No release-channel invite or MDM requirement.",
+          "note": "An app is your own Python/Flutter/web host program distributed via normal channels; Brilliant reviews and gates nothing about shipping, and Lua is open to flash over BLE (Frame's firmware source is on GitHub; Halo's went public 2026-08-19 as halo-firmware, with owner-flashable signed OTA builds). First-party sharing surfaces (AR Studio community publish, Noa Miniapps — which Brilliant brands as 'our App Store') exist but neither is a compiled-SDK store. No release-channel invite or MDM requirement.",
           "source": "https://docs.brilliant.xyz/frame/frame-sdk/"
         },
         "publicPublishing": {
           "status": "partial",
           "label": "No first-party dev store; open self-distribution",
-          "note": "No Brilliant-run curated store for compiled SDK apps — you publish your own companion app. Two first-party sharing surfaces exist but neither is a compiled-SDK channel: AR Studio's community project browse/publish (on-device scripts/projects) and Noa's consumer Miniapps, which the Halo page calls 'our App Store' (natural-language-authored, shareable).",
+          "note": "No Brilliant-run curated store for compiled SDK apps — you publish your own companion app. Several first-party sharing surfaces exist but none is a compiled-SDK channel: the docs' curated Community Projects index (third-party projects listed by pull request), AR Studio's community project browse/publish (on-device scripts/projects) and Noa's consumer Miniapps, which the Halo page calls 'our App Store' (natural-language-authored, shareable).",
           "source": "https://brilliant.xyz/products/halo"
         },
         "displayUi": {
@@ -223,7 +223,7 @@
         "sdk": {
           "status": "yes",
           "label": "Glasses/Phone SDKs + open AIUI runtime, free",
-          "note": "Native Glasses SDK (on-glasses) + Phone SDK (companion) in Kotlin/Java + iOS — closed-source AARs with no public source repo, published on maven.rokid.com under a declared Apache-2.0 licence (Rokid's Open Platform names the CXR-L/M/S SDKs). Plus an OPEN-SOURCE (Apache-2.0) AIUI app framework: JavaScript + Ink on the JSAR runtime, official CLI. Legacy Unity UXR is tethered-only. Free self-serve registration for the SDKs/AIUI tooling (the CXR-M phone SDK and the enterprise Platform OpenAPI key need sales approval); GA product, 2.x SDKs (glass3.open.sdk 2.2.0-E).",
+          "note": "Native Glasses SDK (on-glasses) + Phone SDK (companion) in Kotlin/Java + iOS — AARs with no public source repo, published on maven.rokid.com under a declared Apache-2.0 licence with sources jars alongside (partial for glass3.open.sdk, complete for the phone.sdk.server/api modules, none for the CXR artifacts) (Rokid's Open Platform names the CXR-L/M/S SDKs). Plus an OPEN-SOURCE (Apache-2.0) AIUI app framework: JavaScript + Ink on the JSAR runtime, official CLI. Legacy Unity UXR is tethered-only. Free self-serve registration for the SDKs/AIUI tooling (the CXR-M phone SDK and the enterprise Platform OpenAPI key need sales approval); GA product, 2.x SDKs (glass3.open.sdk 2.2.0-E).",
           "source": "https://x-docs.rokid.com/docs/en/terminal-sdk/glasses/"
         },
         "appModel": {
@@ -280,13 +280,13 @@
         "distribution": {
           "status": "partial",
           "label": "Sideload via ADB; App Lab launcher, no catalog",
-          "note": "Apps reach devices by adb install and surface in the on-device 'App Lab' launcher; consumer firmware requires a hidden-gesture ADB unlock. No self-serve store push — everyday delivery is sideload plus community tooling (GBox's Play-Store compatibility layer; TapLink is a community XR browser, not an app catalog).",
+          "note": "Apps reach devices by adb install and surface in the on-device 'App Lab' launcher; consumer firmware requires a hidden-gesture ADB unlock. No self-serve store push — everyday delivery is sideload plus community tooling (GBox's Play-Store compatibility layer; TapLink, a community XR browser whose bundled 'GlassApps Store' opens community glassapps.io web apps as URLs rather than installing anything).",
           "source": "https://skarredghost.com/2025/12/17/rayneo-x3-pro-review/"
         },
         "publicPublishing": {
           "status": "no",
           "label": "No self-serve store; brokered submission exists",
-          "note": "No self-serve store, but RayNeo's X-series docs publish a manually brokered route: Open Platform registration and certification, APK upload under 'Android 应用管理', an email to Developer@rayneo.com, then RayNeo functional and test-department sign-off before listing. At launch the on-device launcher surfaced mainly RayNeo's own bundled apps, with no third-party discovery surface.",
+          "note": "No self-serve store, but RayNeo's X-series docs publish a self-serve submission console with a brokered review: Open Platform registration and certification, APK upload under 'Android 应用管理', an email to Developer@rayneo.com, then RayNeo functional and test-department sign-off before listing. On Western firmware the on-device launcher at launch surfaced mainly RayNeo's own bundled apps, with no RayNeo-run third-party catalog; China-market X3 Pro units shipped a 'RayNeo AR application virtual machine' carrying a first batch of 30-odd mainstream Android apps.",
           "source": "https://skarredghost.com/2025/12/17/rayneo-x3-pro-review/"
         },
         "displayUi": {
@@ -337,13 +337,13 @@
         "displayUi": {
           "status": "yes",
           "label": "Monochrome green HUD (LVGL)",
-          "note": "Dual micro-LED ~576×288/eye (some outlets say 640×350), green, up to 1200 nits. Render via SDK layout primitives → LVGL v9. No font-size or animation API; no camera/speaker.",
-          "source": "https://zenn.dev/bigdra/articles/eveng2-sdk-features?locale=en"
+          "note": "Dual micro-LED 576×288 px per eye — Even's developer docs, design guidelines and SDK coordinate space (xPosition/width 0–576, yPosition/height 0–288) all use that figure, so it is what you build against; Even's own consumer spec sheet publishes \"Resolution 640*350\" for the same display and the vendor has never reconciled the two. Green, up to 1200 nits. Render via SDK layout primitives → LVGL v9. No font-size or animation API in the Even Hub SDK (the G1's raw BLE text protocol does carry a settable font size); no camera/speaker.",
+          "source": "https://hub.evenrealities.com/docs/build/display"
         },
         "aiAccess": {
           "status": "partial",
           "label": "BYO-AI via fetch; no assistant API",
-          "note": "Plugin SDK exposes no assistant or wake-word API; 'AI skills' is roadmap. Even AI/Translation/Teleprompter/Dashboard are reserved first-party surfaces on both models. The Even App does ship an undocumented 'Add Agent' setting that points Even AI at a developer-supplied OpenAI-compatible endpoint. Plugins are WebView apps, so devs otherwise wire their own STT + Claude/OpenAI/Gemini over fetch. No on-glasses AI — STT runs phone-side.",
+          "note": "Plugin SDK exposes no assistant or wake-word API; 'AI skills' is roadmap. Even AI/Translation/Teleprompter/Dashboard are reserved first-party surfaces on both models. The Even App does ship an 'Agent Configuration' setting (Settings → Even AI, gated to enrolled Even Hub developers) that points Even AI at a developer-supplied OpenAI-compatible endpoint — documented in Even's support centre rather than the developer docs. Plugins are WebView apps, so devs otherwise wire their own STT + Claude/OpenAI/Gemini over fetch. No on-glasses AI — STT runs phone-side.",
           "source": "https://hub.evenrealities.com/docs/get-started/overview"
         }
       }
@@ -433,7 +433,7 @@
         "aiAccess": {
           "status": "partial",
           "label": "BYO-AI agent platform + managed layer (beta)",
-          "note": "Multimodal Agent platform (beta) is an explicit BYO-model path (OpenAI/Gemini/Claude/DeepSeek/Llama + MCP tools) plus a managed governance layer (centralized credentials, credits/token metering, access control, execution logs). Models run cloud/self-hosted, not on-device. A first-party 'OK Amu' wake word is reserved.",
+          "note": "Multimodal Agent platform (beta) is an explicit BYO-model path (OpenAI/Gemini/Claude/DeepSeek/Llama + MCP tools) plus a managed governance layer (centralized credentials, credits/token metering, access control, execution logs). Agent-platform models run cloud/self-hosted; INMO claims no on-device inference, though Air3 is a full Android 14 device an app can run a local model on. A first-party 'OK Amu' wake word is reserved.",
           "source": "https://www.inmoxr.com/blogs/news/introduction-inmo-multimodal-agent-developer-platform"
         }
       }
@@ -499,7 +499,7 @@
         "appModel": {
           "status": "unknown",
           "label": "Undefined",
-          "note": "No device, no runtime. Apple has documented no phone↔glasses transport, but already ships the accessory frameworks a tethered design would use — AccessorySetupKit, ExternalAccessory, and the MFi Program (a genuine gating surface). Reported design is an iPhone-tethered audio accessory.",
+          "note": "No device, no runtime. Apple has documented no glasses-specific transport, but already ships the accessory frameworks a tethered design would use — AccessorySetupKit for pairing, AccessoryTransportExtension (iOS 26.2+) for secure data transfer to your own accessory, ExternalAccessory, and the MFi Program (a genuine gating surface). Reported design is an iPhone-tethered audio accessory.",
           "source": "https://developer.apple.com/documentation/accessorysetupkit/"
         },
         "distribution": {
@@ -536,20 +536,20 @@
       "cells": {
         "sdk": {
           "status": "yes",
-          "label": "Open TS SDK (@mentra/sdk, MIT)",
-          "note": "Fully open-source TypeScript SDK; entire stack (clients, cloud, SDKs, examples) is MIT-licensed. A separate Mentra Bluetooth SDK targets camera glasses (Mentra Live) over BLE.",
+          "label": "Open TS SDK (@mentra/miniapp, MIT, beta)",
+          "note": "Fully open-source TypeScript stack, MIT-licensed. MentraOS 3.0 replaced the cloud SDK with the phone-local Miniapp SDK: @mentra/miniapp (0.3.0-beta.1, 2026-07-30) is the current package, alongside @mentra/miniapp-cli, @mentra/engine and create-mentra-miniapp. The legacy @mentra/sdk remains at 2.1.29 (2026-01-06) and carries NO npm deprecation, and its docs are still served. A separate Mentra Bluetooth SDK targets camera glasses (Mentra Live) over BLE.",
           "source": "https://github.com/Mentra-Community/MentraOS/blob/main/README.md"
         },
         "appModel": {
           "status": "yes",
-          "label": "Cloud app: webhook + WebSocket session",
-          "note": "Third-party apps run in the cloud, not on-device. Developer hosts a Node/Bun AppServer; MentraOS Cloud sends a webhook, onSession fires with an AppSession that connects over WebSocket for real-time hardware I/O. sessionId is userId-packageName. Sunsetting: MentraOS 3.0 (announced 2026-06-09) moves apps to phone-side Miniapps running inside the host app; the roadmap set 2026-08-03 as the date Cloud SDK apps stop working in the main Mentra app, surviving only on MentraOS Legacy until October 2026, with the Miniapp SDK in private beta from that date and public for display glasses in September 2026. The Miniapp half landed on schedule — @mentra/miniapp published to npm 2026-07-30 and its docs went public marked beta — but as of 2026-08-05 the Cloud SDK cutover has not: MentraOS 3.0 is still a GitHub pre-release, both app stores still serve 2.11, and the Cloud SDK docs carry no deprecation notice.",
-          "source": "https://cloud-docs.mentra.glass/sdk/getting-started"
+          "label": "Phone-local miniapp inside the Mentra app (beta)",
+          "note": "MentraOS 3.0 shipped: Google Play served 3.0.0 on 2026-08-08 and the App Store 3.0 on 2026-08-15. Third-party code is now a miniapp running on the PHONE inside the Mentra app, in a per-miniapp JSContext (iOS JavaScriptCore, Android QuickJS), driving the glasses through the SDK — Mentra's own words: 'Apps used to be cloud-hosted servers built with @mentra/sdk. They're now built on-device with the Mentra Miniapp SDK.' It is not yet the default path: the SDK is beta and ships behind Settings > Debug Settings > Miniapp Developer Settings. The cloud model is not dead — MentraOS Legacy keeps Cloud SDK apps running, the legacy docs host carries no deprecation banner, and @mentra/sdk has no npm deprecation.",
+          "source": "https://docs.mentraglass.com/app-devs/getting-started/overview"
         },
         "distribution": {
           "status": "yes",
-          "label": "Mentra Store + web-link install",
-          "note": "Apps distributed through the Mentra Store / MiniApp Store (apps.mentra.glass), reachable via the companion app on iOS and Android; apps can also be installed directly from a web link.",
+          "label": "Miniapp Store submission + LAN QR install",
+          "note": "MentraOS 3.0 documents exactly three install paths, and none is a web link: a dev install (mentra-miniapp dev, LAN + QR, explicitly 'not an installation'), a release install (mentra-miniapp release behind a miniapp://release LAN QR), and Miniapp Store submission of a packed ZIP through the Developer Console. The v2 web-link/store-deeplink install is retired. The public store (apps.mentra.glass) currently lists ten apps, all of them Cloud SDK apps and only one third-party; no miniapp has shipped to it yet.",
           "source": "https://docs.mentraglass.com/app-devs/getting-started"
         },
         "publicPublishing": {
@@ -560,15 +560,15 @@
         },
         "displayUi": {
           "status": "yes",
-          "label": "Layouts API on display glasses",
-          "note": "Display glasses get a layouts API (e.g. session.layouts.showTextWall, reference cards, dashboard). Scoped to display hardware — Even Realities G1/G2, Mentra Mach 1, Vuzix Z100 — but capability varies: G1 supports text + image, while Mach 1 and Vuzix Z100 are text-only. Mentra Live camera glasses have no display and use the BLE SDK instead.",
-          "source": "https://github.com/Mentra-Community/MentraOS/blob/main/glasses-compatibility.md"
+          "label": "session.display.render() on display glasses",
+          "note": "session.display.render() draws the whole frame each call, from three element types (text, images, rectangles) positioned by coordinate boxes. Per-device support: Even Realities G2 (576x288) and NIMO (500x220) get full positioning; Even Realities G1 (640x200) and Vuzix Z100 (640x480) get a text fallback, where text collapses into a single full-view layout in reading order and image and rect elements are dropped. Mentra Mach 1 is absent from the 3.0 device table. Mentra Live camera glasses have no display and use the BLE SDK instead.",
+          "source": "https://docs.mentraglass.com/app-devs/core-concepts/display/layouts"
         },
         "aiAccess": {
           "status": "partial",
-          "label": "Mira AI tools + transcription events",
-          "note": "Apps register AI Tools in the console that the built-in Mira assistant invokes via onToolCall (natural-language actions); apps also subscribe to Mentra-hosted speech transcription and translation services. Mentra exposes no general-purpose LLM or inference endpoint to third-party apps — generative models are the developer's own, run in their cloud app.",
-          "source": "https://docs.mentraglass.com/cookbook/dashboard-note-app"
+          "label": "Mentra AI actions (MCP-shaped) + transcription",
+          "note": "The assistant was renamed Mira -> Mentra AI (package com.mentra.ai, wake phrase 'Hey Mentra'), and the tool surface was renamed onToolCall -> actions. A miniapp declares actions in miniapp.json and registers them with session.actions.handle(id, handler); Mentra states these 'map 1:1 onto MCP tools' (id to name, description, parameters to inputSchema, outputSchema) and that exposing them 'is open to every miniapp'. The asymmetry matters: the CALLING side — session.miniapps.list/start/stop and session.actions.invoke — is restricted to system miniapps. Apps also subscribe to Mentra-hosted transcription and translation. Mentra still exposes no general-purpose LLM or inference endpoint to third parties; generative models are the developer's own.",
+          "source": "https://docs.mentraglass.com/app-devs/core-concepts/miniapp-interop"
         }
       }
     },
@@ -738,7 +738,7 @@
           "status": "yes",
           "label": "Dual waveguide, full spatial 3D",
           "note": "Dual Crystal waveguide displays render true 3D spatial content; SDK samples cover projector on/off control, single/dual-display modes, gaze interaction, and voice UI — a full graphical AR surface, not a notification HUD only.",
-          "source": "https://github.com/digilens-ar/Gaze-Interaction-Sample"
+          "source": "https://github.com/digilens-ar/AndroidStatusDisplay"
         },
         "aiAccess": {
           "status": "partial",
@@ -763,7 +763,7 @@
         "appModel": {
           "status": "yes",
           "label": "Full-screen Android apps",
-          "note": "The glasses are a display peripheral, not a standalone computer: the headset tethers via USB-C to an Android host. On the BT-45CS that host is the bundled BO-IC400N Android controller (MOVERIO Link Pro); on the BT-45C it is the user's own Android or Windows device over USB-C DisplayPort Alt Mode (MOVERIO Link from Google Play). Developers write ordinary native Android APKs that render full-screen on the binocular display -- no restricted app/companion split. Epson has discontinued the Moverio line: epson.com labels all 20 Moverio SKUs Discontinued with no price or cart, and the Epson Europe range page carries no price, stock or basket for any headset — only 'Where to buy'. The Basic Function SDK and tech.moverio.epson.com remain up, so existing units stay developable.",
+          "note": "The glasses are a display peripheral, not a standalone computer: the headset tethers via USB-C to an Android host. On the BT-45CS that host is the bundled BO-IC400N Android controller (MOVERIO Link Pro); on the BT-45C it is the user's own Android or Windows device over USB-C DisplayPort Alt Mode (MOVERIO Link from Google Play). Developers write ordinary native Android APKs that render full-screen on the binocular display -- no restricted app/companion split. Epson has withdrawn the Moverio line in the US but not in Europe: epson.com labels all 20 Moverio SKUs Discontinued with no price or cart, while Epson's own German, French and UK stores carry live prices, stock strings and working baskets for the current headsets. No Epson surface anywhere states end-of-life for the hardware, and the Basic Function SDK (1.2.2, 2025-09-25, added targetSdkVersion 35) and tech.moverio.epson.com remain up.",
           "source": "https://epson.com/For-Work/Wearables/Smart-Glasses/Moverio-BT-45C-AR-Smart-Glasses/p/V11H970020"
         },
         "distribution": {
@@ -1046,7 +1046,7 @@
           "status": "yes",
           "label": "304x256 microdisplay, 16 greys or 81 colors",
           "note": "Memory microdisplay in two variants - 16-grey mono (MDP05) and 81-colour RG (MDP08, shipping in ENGO 3), 304x256 total with ~244x206 usable after margins. You push graphical commands (text, icons, vectors, pre-loaded fonts), not video frames.",
-          "source": "https://www.activelook.net/pages/the-tech"
+          "source": "https://github.com/ActiveLook/Activelook-API-Documentation/blob/main/ActiveLook_API.md"
         },
         "aiAccess": {
           "status": "no",
@@ -1121,13 +1121,13 @@
         "distribution": {
           "status": "partial",
           "label": "Ordinary App Store / Play app, plus HTC app registration",
-          "note": "The product is an ordinary phone app, so it reaches users through Apple's and Google's stores; there is no HTC store for Eagle apps and no on-device runtime to host one. HTC's 2026 developer programme asked finalists for exactly a normal mobile release — \"Andoriod系統提供apk. iOS系統提供Testflight\" [sic] plus app-store presentation assets. The catch sits upstream: the app must first be registered with HTC to talk to the glasses at all. That programme was also restricted to ROC nationals, foreign nationals holding valid ROC residency and resident in Taiwan, or entities registered in Taiwan — and it ran 8 January to 22 July 2026.",
-          "source": "https://www.vive.com/tw/aiglassesdevprogram/"
+          "note": "The product is an ordinary phone app, so it reaches users through Apple's and Google's stores; there is no HTC store for Eagle apps and no on-device runtime to host one. HTC's 2026 developer programme asked finalists for exactly a normal mobile release — the live App Store listing URL plus presentation assets (icon, UI screenshots) for a consumer app, or a genuinely working connected backend for a business app. The catch sits upstream: the app must first be registered with HTC to talk to the glasses at all. That programme was also restricted to ROC nationals, foreign nationals holding valid ROC residency and resident in Taiwan, or entities registered in Taiwan — and it ran from 8 January 2026 to that July. HTC has since deleted the programme page (HTTP 404 as of 2026-08-24), so this is cited from the Internet Archive capture of 15 May 2026.",
+          "source": "https://web.archive.org/web/20260515234049/https://www.vive.com/tw/aiglassesdevprogram/"
         },
         "publicPublishing": {
           "status": "partial",
           "label": "Phone app publishes freely; glasses link needs HTC registration",
-          "note": "Nothing stops you publishing the phone app itself, but the glasses integration is gated: the Android setup page opens \"Step 1: Register the application — You must register your app to enable communication between the software and hardware\", and gives no form, URL, email or portal. The SDK enforces it as UnregisteredAppException and as ConnectionState.ERROR_UNREGISTER_APP, so an app that never crashes can still silently fail to connect. No registration route is documented on the developer site, in either shipped archive, or in any public repository; the only documented route ran through HTC's Taiwan-restricted developer programme, which closed 22 July 2026.",
+          "note": "Nothing stops you publishing the phone app itself, but the glasses integration is gated: the Android setup page opens \"Step 1: Register the application — You must register your app to enable communication between the software and hardware\", and gives no form, URL, email or portal. The SDK enforces it as UnregisteredAppException and as ConnectionState.ERROR_UNREGISTER_APP, so an app that never crashes can still silently fail to connect. No registration route is documented on the developer site, in either shipped archive, or in any public repository; the only documented route ran through HTC's Taiwan-restricted developer programme, which closed in July 2026 and whose page HTC has since deleted.",
           "source": "https://developer.vive.com/resources/vive-ai-glasses-sdk/documentation/android/setup/"
         },
         "displayUi": {
@@ -1424,7 +1424,7 @@
         "appModel": {
           "status": "yes",
           "label": "Native ARM Linux binaries on-device; system UI forkable",
-          "note": "Apps are native ARM ELF binaries running in the glasses' own embedded-Linux userland beside the prebuilt ai-core daemon — not phone-side code driving a peripheral. Documented loop: edit on a Debian/Ubuntu or WSL2 host, cross-compile with arm-rockchip831-linux-uclibcgnueabihf-gcc, adb push to /userdata/apps/, chmod +x, run. Unusually for this map, the device's own system UI is in the tree and forkable: src/ holds launcher-app (LVGL) and display-service, so a developer can rebuild the launcher and the display server rather than only side-loading alongside stock UI. An OSAIG Android companion client is described in the README but is not currently distributed (no .apk on any release, no client source in the tree); it is scoped to binding, status, RTSP preview and BLE debugging, and is not an app host.",
+          "note": "Apps are native ARM ELF binaries running in the glasses' own embedded-Linux userland beside the prebuilt ai-core daemon — not phone-side code driving a peripheral. Documented loop: edit on a Debian/Ubuntu or WSL2 host, cross-compile with arm-rockchip831-linux-uclibcgnueabihf-gcc, adb push to /userdata/apps/, chmod +x, run. Unusually for this map, the device's own system UI is in the tree and forkable: src/ holds launcher-app (LVGL) and display-service, so a developer can rebuild the launcher and the display server rather than only side-loading alongside stock UI. An OSAIG Android companion client is distributed as a prebuilt APK — osaig-0.3.0+9-release.apk, 58 MB, attached by the maintainer to the v0.7.0 release on 2026-08-06, three months after that release's own 2026-05-08 date — but its source is not in the tree; it is scoped to binding, status, RTSP preview and BLE debugging, and is not an app host.",
           "source": "https://raw.githubusercontent.com/Iam5tillLearning/OpenSource-Ai-Glasses/main/docs/APPLICATION_DEVELOPMENT.en.md"
         },
         "distribution": {
@@ -1436,7 +1436,7 @@
         "publicPublishing": {
           "status": "no",
           "label": "No store or developer program on the project's own surfaces",
-          "note": "No app store, submission flow, review process, signing requirement or developer program appears in the repository, its docs or its releases. All 8 GitHub Releases — v0.5.0 (2025-12-02) through v0.7.0 (2026-05-08), none draft or prerelease — carry firmware .img images and nothing else. Distribution to third parties is whatever a developer builds themselves. This reads as the expected shape of a single-maintainer maker platform rather than a deliberate gate; the negative is verified against the project's own surfaces, not against community channels.",
+          "note": "No app store, submission flow, review process, signing requirement or developer program appears in the repository, its docs or its releases. All 8 GitHub Releases — v0.5.0 (2025-12-02) through v0.7.0 (2026-05-08), none draft or prerelease — carry firmware .img images, plus a single Android companion APK the maintainer attached to the v0.7.0 assets on 2026-08-06 (invisible to a tag-date check, since that release is still dated 2026-05-08). A file attached to a release is a download, not a channel a third party can publish into. Distribution to third parties is whatever a developer builds themselves. This reads as the expected shape of a single-maintainer maker platform rather than a deliberate gate; the negative is verified against the project's own surfaces, not against community channels.",
           "source": "https://api.github.com/repos/Iam5tillLearning/OpenSource-Ai-Glasses/releases"
         },
         "displayUi": {
@@ -1450,6 +1450,183 @@
           "label": "Built-in AI read-only, but documented takeover for BYO AI",
           "note": "The built-in assistant runs inside the prebuilt ai-core service and the SDK exposes its output read-only — a three-function receive-only text-event client with sources AI_TEXT_SOURCE_ASR / _LLM / _SYS and no call to inject text, retarget the model or supply a key. Bring-your-own AI is a first-class documented path rather than a workaround: ai_audio_suspend_resources() asks AI-Core to release camera and audio, ai_audio_set_disable_aicore_physical_actions() lets an app override AI-Core's physical-button handling (two of the twelve shipped examples exist only for this), and the SDK ships mbedTLS-backed http_client and ws_client. Camera egress is RTSP — H.265 1920x1080 at rtsp://<device_lan_ip>:554/live/0 with a 704x576 sub-stream at /live/1 — which the project's own doc routes as \"Glasses RTSP stream -> LAN/VPN/gateway -> frame extraction or transcoding -> cloud AI inference\". So the stock assistant is a sealed box, but the SDK ships the switch that takes the mic and the button away from it.",
           "source": "https://raw.githubusercontent.com/Iam5tillLearning/OpenSource-Ai-Glasses/main/SDK/ai_glass_sdk/README.en.md"
+        }
+      }
+    },
+    {
+      "id": "alibaba-qianwen",
+      "name": "Alibaba Qianwen AI Glasses",
+      "href": "/docs/ecosystem/platforms/alibaba-qianwen",
+      "tier": "primary",
+      "review": true,
+      "cells": {
+        "sdk": {
+          "status": "partial",
+          "label": "Cloud Skill console self-serve; native SDK brokered",
+          "note": "Two halves. Self-serve: a login-required Skill platform where third-party capability arrives as an OpenAPI, MCP or Agent plugin — there is no SDK to download, no client code and nothing to compile, and the Chinese documentation set reads without an account. No fee is published for it, and no page states that it is free: 免费, 收费, 费用, 付费 and 价格 appear on none of the 49 documentation entries. Brokered: the 千问AI硬件开放平台专业版 SDK covers both mobile platforms from one surface — 双端一致的设备接入能力 — with account authorisation, Bluetooth connect, device management, photo, video, live video stream, media sync and mic recording; Alibaba's own SDK privacy notice states 本SDK支持的平台：iOS版、Android版 (terms.alicdn.com, effective 2026-07-15). No download link appears on any of the 49 public documentation entries — no Maven, Gradle, CocoaPods, .aar or .framework instruction of any kind; accessKeyId/accessKeySecret come from official customer service, and the industry platform states 当前暂无完全自助式配置后台 (doc 6668302). The logged-in console behind the identity gate was not inspected. A GitHub search finds no official repository — nothing under the alibaba, QwenLM or alibaba-inc orgs, and the aligenie and qianwen orgs do not exist — only a handful of zero-star third-party repos.",
+          "source": "https://device.qianwen.com/docs/qwen/6668299"
+        },
+        "appModel": {
+          "status": "partial",
+          "label": "Cloud-run Agent Skill (SKILL.md), no code on the glasses",
+          "note": "For a self-serve Skill, third-party code does not run on the glasses and does not run in a phone app you ship. A Skill is a directory — mandatory SKILL.md with YAML frontmatter (name 2-64 chars + description up to 1000 chars) plus an auto-generated tool_schema.json, optional references/ and assets/ — executed by Alibaba's cloud Agent, which calls out to your OpenAPI/MCP/Agent tools. Only name and description load at startup; full instructions load when a request matches. The layout mirrors Anthropic's Agent Skills convention closely, though the vendor never says so — Anthropic is named nowhere in the documentation set. Filename must be SKILL.md, case-sensitive. Body recommended ≤500 lines, hard cap 2000 lines or 80,000 chars; upload is one .zip/.tar/.tar.gz archive ≤20MB (doc 6683675). Three enterprise-only routes escape the cloud-only model: the Professional Edition SDK inside your own phone app, your own H5 pages hosted inside Alibaba's companion app with silent login (doc 6668316), or an RTC stream your own server consumes. The 千问AI穿戴 companion app is Alibaba's and is not optional.",
+          "source": "https://device.qianwen.com/docs/qwen/6679386"
+        },
+        "distribution": {
+          "status": "partial",
+          "label": "Skill market inside Alibaba's 千问AI穿戴 app",
+          "note": "Three publish scopes, chosen at release: 全局可见 (上架到千问AI穿戴APP 中的技能市场, installable by consumers), 个人私有 (发布到自己的私有设备上), and 企业专属 (bulk-mounted onto enterprise custom units). There is no sideload and no APK — the companion app is the only consumer distribution surface, and it is Alibaba's. One documented route runs inside it rather than through the market: an enterprise that takes the 双向授权 path can host its own H5 pages and have users open them from within the companion app with no second login, governed by a one-time, ≤5-minute, HTTPS-bound ticket (doc 6668316), and can have a custom entry placed on that app's home screen, replacing a 推荐服务 entry or adding one under 更多服务 (doc 6668317). Enterprise on-glasses desktop apps reach devices only through an offline process: contact platform staff for a productKey, agree a desktopAppCode, prepare five icon assets, and have the platform enter the configuration for you (docs 6668306 and 6668315).",
+          "source": "https://device.qianwen.com/docs/qwen/6679382"
+        },
+        "publicPublishing": {
+          "status": "partial",
+          "label": "Open market, staff-reviewed, behind a mainland-China ID gate",
+          "note": "There is a genuine public market any registered developer can publish into — no partner list, no invite — but two gates sit in front of it. First, review: every published version 自动进入小二审核环节 (platform-staff review); a rejection returns the Skill to 待上架 and it must be resubmitted. No review criteria are published — the 应用开发与上架规范 page exists in the navigation and is published with nothing but its own title. Second, and harder: registration requires 个人实名认证或企业认证. Sign-in is 手机号 / 千问App扫码 / 淘宝 / 支付宝; the portal's own registration form validates an 18-digit mainland-China ID number and tells Hong Kong, Macau and Taiwan applicants to email AliGenie@list.alibaba-inc.com instead (validator shipped in the front-end that device.qianwen.com loads). Enterprise verification needs a corporate Alipay account; applicants who cannot use one — the portal names large foreign enterprises, 如大型外企, as its example — are routed to an offline email approval process.",
+          "source": "https://device.qianwen.com/docs/qwen/6668302"
+        },
+        "displayUi": {
+          "status": "partial",
+          "label": "Three fixed templates on S1, single-colour display",
+          "note": "Real third-party rendering on the lens, but only through platform-owned templates. A Skill calls one of three 屏显工具: UiTool.all_text renders markdown 到带屏眼镜上; UiTool.pic_and_text takes title/subtitle/image/content (doc 6817150); UiTool.list takes a title plus items with icon/type/title/subtitle (doc 6817151). You choose the content, not the layout — there is no canvas, no component tree and no styling, none of the three tools takes a callback or input parameter, and some emoji do not render. The vendor's own limits describe the display as 单原色 (single primary colour) with a small display area, ask for simply-styled images (≤400x400px for image-text, ≤120x120px for list icons), and require every image URL to be served over HTTPS with a fully valid certificate or it will not render — that is the only display-property statement found on any vendor surface; no optical stack, resolution or brightness figure is published. Display-bearing hardware is the S1 only; G1's 显示方案 reads 无屏幕. Enterprise custom units get a slightly wider path (a 自定义画面 render instruction) plus desktop icons and a custom top bar, all configured by Alibaba staff rather than by the developer.",
+          "source": "https://device.qianwen.com/docs/qwen/6817149"
+        },
+        "aiAccess": {
+          "status": "yes",
+          "label": "Platform model callable as tools; bring-your-own documented",
+          "note": "The most open assistant surface in this landscape, and the opposite of the Meta/RayNeo pattern. The platform states 平台基于阿里千问模型 (doc 6679322) and hands third parties two official cloud tools rather than reserving the model behind a wake word: 4F2df8.general_qa_stream, documented only as 通用大模型问答工具，基于用户 query 生成回答, and 4F2df8.image_qa_stream, streaming image understanding from a public imageUrl plus a query (doc 6817148). Neither tool page names a model, version or family, so Qwen is the platform's brand here, not a documented model identity. Both are called from your own Skill; the daily quota is raised by asking support in a DingTalk group. Your Skill IS the agent — routing, prompting and tool choice are yours. Bring-your-own works too: the RTC path (public beta) pushes the wearer's mic and camera to an RTC service the protocol pins to provider ALIYUN_RTC (docs 6820210, 6817146), and your server drives the glasses back over an SSE channel with SPEAK and STOP_OUTPUT, so a fully self-hosted ASR/LLM/TTS loop is a documented shape. Skills are invoked by natural-language match on the SKILL.md description; the wake word itself is first-party, though enterprises can add a second Mandarin 3-5 character wake phrase (doc 6668310).",
+          "source": "https://device.qianwen.com/docs/qwen/6817147"
+        }
+      }
+    },
+    {
+      "id": "etvision",
+      "name": "Argus Science ETVision",
+      "tier": "extended",
+      "review": true,
+      "cells": {
+        "sdk": {
+          "status": "yes",
+          "label": "Ungated 42-page wire spec; sample code ships with the hardware",
+          "note": "Argus's SDK page is headed \"Open SDK, with samples\", and the public half is real: ETNetworkProtocol.pdf downloads with no login, no form and no redirect (HTTP 200, application/pdf, 680,265 bytes, Last-Modified 19 Nov 2025), and at 42 pages it is complete enough to write a client against with no other material. It specifies the 4-byte Argus signature (0x20414753, \" AGS\"), a twos-complement byte-order checksum with a worked 20-byte XDAT example, commands numbered 1 through 29, and the two inbound streaming message types: CMD_DATA_MSG (0x81) and the JPEG frame message at 0x82, which the manual's prose calls CMD_DATA_JPG while its own #define block and message header call it CMD_JPEG_MSG. Payload selection is a CheckState field Argus specifies as \"an 8-byte (64 bit) value\", whose section 3 table enumerates data items at bits 0 through 59 — binocular pupil and corneal reflections, gaze, vergence, head-tracker pose, eyelid position, blink confidence, fixation, and live AI object detections with bounding boxes. Argus's own document is internally inconsistent on that range: the prose says \"there are only 59 data items, so bits 0-58 are used\", while the table it points at runs to bit 59, AI_Objects. The command surface is control plus egress, not just telemetry: open, close and name data files, start and stop recording, start and stop data and video streaming over TCP or UDP, set XDAT event markers, start and stop auto-calibration, place and hide calibration target points, query a single data item by ID, and read AI object definitions (CMD_GET_AIOBJ_TOTALNUM, CMD_GET_AIOBJ_INFO). The gap is the code, not the protocol: the manual states the sample programs \"are provided as part of the ETRemote installation\" under C:\\Program Files\\Argus Science\\ETRemote\\ET_SDK_Samples, along with the ETNetLib.DLL COM library. Argus's SDK page claims the samples are \"Also available in the Download Center\", but they are not there — the Download Center's single \"Network Protocol, and SDK Samples\" anchor resolves to this same protocol PDF, and no ETRemote installer is published anywhere on the site. Hunted for a public copy and found none: GitHub repository search returns 0 for argusscience and for ETNetLib, PyPI 404s on etvision, and NuGet returns 0 hits for ETNetLib. No simulator or emulator for the network API is documented — a case-insensitive search of the protocol manual and the 132-page ETVision manual returns zero hits for simulator and emulator — which is absence of documentation, not proof that none exists.",
+          "source": "https://argusscience.com/file/ETNetworkProtocol.pdf"
+        },
+        "appModel": {
+          "status": "partial",
+          "label": "Host program on the LAN; nothing third-party runs on the eyewear",
+          "note": "Neither of the column's two shapes fits, and the reason is structural. The topology is three tiers: a 56 g optics unit whose \"cable extending from the earpiece connects to a small Controller\" (ARM Cortex A9, Linux, micro SD, rechargeable Li-Poly, >4 h, 345 g) worn on a belt, which connects over Wi-Fi 802.11ac or Gigabit Ethernet to a Windows PC running the ETVision application (topology and controller figures from ETVisionManual.pdf section 1 and ETVisionSpecs.pdf). Your code is a fourth thing outside all of it — the protocol manual's own term is \"external device\" — and it opens a TCP command socket to the ETVision application, plus a second TCP or UDP data socket for streams. That makes the PC application a mandatory intermediary: the documented API is an application-level network API, not a device API, and no path is documented for loading third-party code onto the eyewear, onto the Linux controller, or into the ETVision or ETAnalysis applications. An operator must also click \"Listen\" on the ETVision System Control Table before a command channel will accept a connection, so the integration assumes a supervised session rather than an unattended one, and ETVision streams to only one external device at a time. Argus does ship a phone app, ETPhone, on the App Store (id1529643726) and Google Play (argusscience.com.etphone) with direct APK downloads alongside, running calibration, live view of both eyes and the scene, and recording control — but that slot is first-party only, and third parties get the LAN protocol instead. This is the same shape as Pupil Labs Neon and Tobii Pro Glasses 3: correct for sensing eyewear, not a gap.",
+          "source": "https://argusscience.com/file/ETNetworkProtocol.pdf"
+        },
+        "distribution": {
+          "status": "partial",
+          "label": "Ship your own host program; SDK samples arrive bundled at purchase",
+          "note": "A third-party integration reaches a user the way ordinary lab software does — you write a host program and ship it yourself, and the recipient must already own an ETVision and be running the ETVision PC application on the same network. There is no Argus-operated channel to carry an artifact, and no package-manager route either: GitHub repository search, PyPI and NuGet all return nothing for this vendor, so a dependency line cannot pull anything. The vendor-side distribution that does exist runs the other way, toward the customer: the ETVision specification lists ETRemote and \"SDK Samples including Python, LSL, Matlab and others\" under Standard Items Included, alongside the ETVision and ETAnalysis licence and access to ETPhone. Argus's purchasing policy page states the commercial shape as \"Software is included with every system. No annual license fees.\" The practical consequence for a developer is that the free 42-page protocol PDF lets you design and even write a client before any commercial conversation, but the reference implementations, the ETNetLib COM library and the hardware all arrive together at purchase. The public Download Center is documentation only: all twelve of its file links are PDF manuals, specifications or brochures.",
+          "source": "https://argusscience.com/file/ETVisionSpecs.pdf"
+        },
+        "publicPublishing": {
+          "status": "no",
+          "label": "No store or submission path; structurally nothing to publish",
+          "note": "Hunted and found nothing, and the absence is structural rather than a policy choice: the eyewear and the Linux controller run no third-party code, so no artifact exists for a marketplace to carry. No store, marketplace, developer portal, app-submission process, review or certification path appears anywhere on argusscience.com — the 37-URL sitemap contains no such page, the site's nine product entries are all Argus's own software and hardware, and the only public documentation surface is a Download Center whose twelve file links are all PDFs, with a note that some material is handed out on request instead. The one non-document download Argus publishes is its own ETPhone Android package — five APK versions linked directly from etphone.html (iETPhone_1_0_1_0.apk through iETPhone_1_0_4_2.apk, ungated, HTTP 200), alongside the App Store and Google Play listings — which is first-party software handed to existing customers, not a channel a third party can publish through. The same gate reappears one level deeper for the AI toolchain: the AI training environment archive (ArgusAI_Vn.zip) is not downloadable at all, the manual instructing you to \"Consult Argus Science for a download link or to receive a USB thumb drive\". A developer's route to a user runs through that user already owning a system. This matches Pupil Labs Neon and Tobii Pro Glasses 3, where the same column is also \"no\" for the same reason.",
+          "source": "https://argusscience.com/download.html"
+        },
+        "displayUi": {
+          "status": "no",
+          "label": "No display — sensing-only eyewear",
+          "note": "There is no display, and this was checked by positive enumeration rather than by assumption. The manual's description of the headgear lists exactly what it contains — miniature eye cameras that view each eye, a scene camera that views the scene in front of the participant, a microphone, and an optional visor that mounts to the front — with no display element of any kind, and a case-insensitive full-text search of the 132-page ETVision manual returns zero occurrences of head-up display, heads-up display, HUD, waveguide, see-through, projector, microdisplay or augmented reality. The specification's optics block is consistent: colour, removable polarized shield, three exchangeable scene-camera lenses, prescription-glasses compatibility, nose-piece adjustment, scene-camera recording at 1080p (1920x1080) 30 Hz, eye-camera recording at 320x240 180 Hz for both eyes, 56 g. One thing in the protocol could be misread as a render surface and is not: CMD_SHOW_TP, CMD_HIDE_TP, CMD_DISPLAY_TPS_FULLSCREEN and CMD_SET_TP_TOTALNUM (maximum 20 points) place calibration target points, which the participant looks at on a stimulus screen or in the real world and which the operator clicks on the scene image. Nothing in the 29-command surface renders to the wearer. The only channel back to the wearer documented in the specification is a 3.5 mm headphone jack on the controller. Correct for this class, not a defect.",
+          "source": "https://argusscience.com/file/ETVisionManual.pdf"
+        },
+        "aiAccess": {
+          "status": "partial",
+          "label": "No assistant; the object-detection model is swappable via a paid add-on",
+          "note": "No assistant, wake word, chat or LLM appears anywhere in the documented surface, so \"open or bring your own\" is the wrong question — the platform AI is a scene-camera object detector, and it is genuinely third-party-extensible, which is unusual for this class. An \"ArgusAIModel\" is a two-file set (an AImodel file plus a companion AInames file); every new system ships with a model trained on a set of common objects, given elsewhere by Argus as a standard collection of 80 objects including people, laptops and a frisbee. Customers can replace it: the optional AIObjectTraining add-on to ETAnalysis reuses the Moving Area of Interest feature to auto-generate training and verification image sets, then trains a custom model that ETVision loads and runs live. Detections are fully exposed to third-party code over the network API rather than trapped in the vendor UI — the protocol's section 3 table assigns bit 58 to Gaze_AI_Obj_ID and bit 59 to the AI_Objects block (no_of_AI_objects and, per object, obj_ID, centre, width, height and gaze coordinates), though that manual's prose elsewhere claims bits 59-63 are always zero; CMD_GET_AIOBJ_TOTALNUM and CMD_GET_AIOBJ_INFO read the loaded model's object definitions. Three real limits keep this at partial: custom training is a paid add-on, not a standard item; it needs an Nvidia GPU of model 3060 or above with a CUDA-capable driver, at least 16 GB RAM and 200 GB free disk; and the training environment archive is not publicly downloadable, requiring a link or a USB stick from Argus. Inference also runs on the Windows PC — the \"Enable AI Auto Detection\" checkbox greys out if the PC's GPU driver does not support CUDA — not on the eyewear. Egress for running your own model is generous for gaze work but narrower than the full sensor set: the ETVision manual's section 7.9 says \"To stream one of the video channels to the external device, check \"Send Right Eye Video\", \"Send Left Eye Video\", or \"Send Scene Video\". Note that only one channel of video data can be sent\", alongside the 180 Hz digital data on a separate channel, and the video arrives as encoded JPEG frames rather than raw. Microphone audio is not on that path — the 42-page protocol manual never mentions audio at all; audio is a recording output, captured to the controller's micro SD card and muxed into the scene wmv on the ETVision PC.",
+          "source": "https://argusscience.com/file/ETVisionAITraining.pdf"
+        }
+      }
+    },
+    {
+      "id": "ganzin-sol",
+      "name": "Ganzin Sol Glasses",
+      "tier": "extended",
+      "review": true,
+      "cells": {
+        "sdk": {
+          "status": "partial",
+          "label": "Open UVC video + CSV, no approval; no published SDK",
+          "note": "Ganzin publishes no SDK on any surface it owns. The word \"SDK\" appears nowhere across the 34 URLs in its sitemap (14 pages, 20 news posts) or in the extractable text of the six PDFs it hosts; there is no developer, docs or download page; and Wayback holds no such path among the 1,238 unique ganzin.com URLs it has archived. The obvious developer subdomains (developer, docs, sdk, dev, support, download, api) serve no site of their own — they answer only on the wildcard DNS of Ganzin's WordPress.com host, where HTTPS fails on a certificate that does not cover them and plain HTTP redirects to the main site. What Ganzin does document, in the FAQ on the page cited here, is an approval-free raw path: \"Sol Glasses can be used as a standalone UVC camera to access the video stream directly\", so any host that reads a USB video device gets the scene stream with no software, account or approval, and Chronus and Caelus both export gaze, eye and event data as unencrypted CSV that users \"process with their own tools or analysis workflows\". Read that answer precisely: it covers scene video and post-hoc files, and names no live gaze stream. The negative is scoped to what Ganzin publishes and says nothing about what a paying customer receives with the hardware.",
+          "source": "https://ganzin.com/products/sol-glasses-wearable-eye-tracker/"
+        },
+        "appModel": {
+          "status": "no",
+          "label": "No app runtime — wired sensor plus a bundled phone",
+          "note": "Nothing third-party runs on the glasses, and Ganzin offers no phone SDK to extend either. Sol is a 32 g wired sensor on USB 3.1 Gen1 (Type-C) with a 1000 mm cable, driven by a smartphone Ganzin ships in the box: the spec table names the primary device as a Samsung Galaxy S series (6.2 inches), the FAQ states \"a smartphone is included in the Sol Glasses package. At the moment, we do not offer a glasses-only package\", and it recommends the Galaxy S24 for anyone buying a backup handset. That phone runs Ganzin's own Chronus app; analysis happens afterwards in Caelus on a desktop. A developer's code therefore lives on a host machine — reading the UVC stream or parsing exported CSV, for instance — never on the eyewear and never inside a companion app Ganzin lets you extend.",
+          "source": "https://ganzin.com/products/sol-glasses-wearable-eye-tracker/"
+        },
+        "distribution": {
+          "status": "no",
+          "label": "No channel — you hand over your own tooling",
+          "note": "There is nothing to distribute through. Ganzin ships two first-party applications (Chronus on the bundled phone, Caelus on desktop) and no third-party channel of any kind — its sitemap holds no store, shop, cart, pricing, checkout or registration path among 34 URLs, and none has ever been archived. Its FAQ frames the developer relationship as file-level: recordings come out as unencrypted CSV and \"Users can access these files directly and process them with their own tools or analysis workflows.\" So a third party reaches an end user the way research software always has, by handing over a script or an application directly. Every such end user is already a quote-only Ganzin customer, which caps the reachable population at whoever Ganzin has sold to.",
+          "source": "https://ganzin.com/products/sol-glasses-wearable-eye-tracker/"
+        },
+        "publicPublishing": {
+          "status": "no",
+          "label": "No store or publishing route; sales enquiry only",
+          "note": "Ganzin runs no marketplace and no publishing route, and nothing on ganzin.com invites a developer to register or submit anything — there is no store, pricing or registration path among the 34 URLs in its sitemap. The single place it addresses developers at all is one newsroom post (/news/ganzin-unveils-gaze2ai-reference-design-at-awe-2025/), under the heading \"Developer-Ready Toolkit for AR Innovators\", offering a hardware \"Design Kit with SOL Eye-Tracking Glasses\" that is \"fully customizable\" for camera placement and form factor: a design-in engagement negotiated with Ganzin, not a programme you join. Every product — Aurora, Sol Glasses, Chronus, Caelus — carries the same single CTA, Request a Quote, and the contact page cited here is explicitly a consultation funnel whose solution selector offers only Aurora, Sol Glasses, Both or Not Sure Yet. Nothing is gated by review or approval the way a platform release channel is; it is gated one step earlier, by whether Ganzin sells to you at all.",
+          "source": "https://ganzin.com/contact/"
+        },
+        "displayUi": {
+          "status": "no",
+          "label": "No display — capture only; .mp4 and .csv out",
+          "note": "Sol Glasses has no display, so there is no on-lens surface for anyone to render to. Ganzin's Technical Specifications table enumerates the entire hardware subsystem in ten rows — Material, Dimensions, Weight, Scene Camera Resolution, Scene Camera Frame Rate, Field of View, Video Format, Audio, Connectivity, Cable Length — and names no display, HUD, waveguide or optical engine at any point. The wearer-facing channels are a mono microphone in and, going out, .mp4 scene video plus .csv data; the Technology block gives Data Outputs as \"Open format (.csv)\". Everything a researcher sees appears in the two companion applications the page presents as the software around the glasses, Chronus on the phone and Caelus on the desktop.",
+          "source": "https://ganzin.com/products/sol-glasses-wearable-eye-tracker/"
+        },
+        "aiAccess": {
+          "status": "no",
+          "label": "No assistant; any AI is bring-your-own on a host",
+          "note": "There is no on-device assistant, no wake phrase and no chat surface, and Ganzin exposes no assistant API a developer could call. Ganzin does market AI around Sol, and neither instance is a runtime on the glasses. In the AWE 2025 newsroom post cited here it announces a live demo of a \"SOL-to-GenAI prototype Solution\" in which Sol is connected by USB-C to a smartphone and gaze plus visual context is \"streamed wirelessly to a PC for real-time GenAI response\", with the intelligence supplied by third-party platforms Ganzin names as \"Gemini, ChatGPT, Qwan or Microsoft Copilot\" — so even in Ganzin's own AI showcase the model is bring-your-own and runs off the eyewear. Separately, Ganzin's Caelus page names \"AI data mapping\" as a desktop feature alongside the automated gaze plots, heatmaps and custom-shaped AOIs it lists, without publishing what the mapping step does; whatever it does, it runs on finished recordings. Ganzin's newer Gaze2AI 2.0 announcement from AWE 2026 sits entirely on the Aurora module side and does not name Sol in its body. The question asked of a platform assistant has no analogue here: Sol's spec table gives its whole Audio row as \"Mono Microphone\", so there is no speaker to answer on and no display either.",
+          "source": "https://ganzin.com/news/ganzin-unveils-gaze2ai-reference-design-at-awe-2025/"
+        }
+      }
+    },
+    {
+      "id": "tilt-five",
+      "name": "Tilt Five",
+      "tier": "extended",
+      "review": true,
+      "cells": {
+        "sdk": {
+          "status": "yes",
+          "label": "Free, ungated SDK — Unity, Unreal, native C",
+          "note": "Free and ungated. tiltfive.com/make/home states \"Every kit is a developer kit. No license, hardware or software fees.\" The docs site needs no sign-in and the installer downloads unauthenticated — a HEAD on the 1.4.2 Windows SDK installer at files.tiltfive.com returns HTTP 200, Content-Length 98,088,216 and Last-Modified 25 February 2025 with no credentials; Linux .tar.xz builds are published beside it. Three first-party targets, listed on docs.tiltfive.com/t5_supported_features.html as \"Unity Plugin\", \"Unreal Engine Plugin\" and \"Native C SDK Support (Beta)\" — but only one is stable. The Unity plug-in is the mature one and is explicitly \"not a Unity XR API plug-in, however, since only one XR device at a time is supported by Unity\", because it drives several pairs of Glasses at once. The native C NDK is self-described beta: \"its C and C++ API is currently unstable; a minor revision may potentially break backwards compatibility.\" The Unreal path is currently an alpha — docs.tiltfive.com/t5_unreal_plugin.html (page last updated 10 April 2026) offers only Tilt_Five_Unreal_Engine_Plugin_5_6_Alpha.zip plus a UE 5.6 template project and the \"T5 Circuits\" sample with source, all three artifacts last modified 10 April 2026; the older getting-started page (last updated 9 January 2024) still reads \"We currently support Unity 2019.4 LTS and newer with our Unity Plug-in, Unreal Engine 4 (and Unreal Engine 5 using DirectX11) with our Unreal Plugin\". A Godot integration exists as a community project Tilt Five backs but does not steer: it \"has provided test equipment (Tilt Five systems) and development troubleshooting resources to various projects but does not directly manage or direct their work or prescribe API directions.\" The licence is split: the Unity package's source files and Unity assets are Apache-2.0, while the shipped .dll/.so binaries fall under the Tilt Five SDK License Agreement (January 1, 2022 version) — a \"limited, non-transferable, non-exclusive, non-sublicensable, revocable license\" that also designates the SDK and its documentation Confidential Information. Cadence is the weak point, and the published surface contradicts itself: tiltfive.com/make/developer-resources headlines \"LATEST RELEASE 1.4.2\", yet its \"download unity sdk\" and \"download native c sdk\" buttons both point at docs.tiltfive.com/latest_release.html, which meta-refreshes to the 1.5.0-beta.6 page, and its \"download unreal sdk\" button still serves a UE Plugin 1.3.2 zip last modified 24 April 2023. github.com/tiltfive/unity-sdk carries exactly one release, sdk-1.4.1+pkg.1, published 21 December 2023 — a mirror, not the canonical channel. The 1.5.0-beta.6 driver (27 January 2026) adds non-conformant OpenXR, \"support for applications using Direct3D 12\" and wide-angle camera streaming, but ships a documented camera regression: apps built against a prior SDK receive no images under it, and Tilt Five directs anyone who needs camera images back to the 1.4.2 driver.",
+          "source": "https://www.tiltfive.com/make/home"
+        },
+        "appModel": {
+          "status": "partial",
+          "label": "App runs on a tethered PC or Android phone",
+          "note": "There is no runtime on the glasses and no on-device app model. The developer's ordinary Windows, Linux or Android application becomes \"a client to the Tilt Five Service, reserve[s] Glasses, and directly access[es] the Glasses and the Wands attached to them\", rendering per-eye textures itself and submitting them via t5SendFrameToGlasses; the eyewear is a projector plus a tracker on the end of a USB-C cable. tiltfive.com/make/developer-program states \"Tilt Five supports Windows, Linux, and Android\". Android is a real target rather than an afterthought, but is still labelled Beta: docs.tiltfive.com/t5_android_support.html requires \"at least USB 3.0 support and a Type-C connector\" for a direct connection, warns that \"USB Type-C connectors on a device do not mean the device supports USB 3.0 data speeds\" and that some hubs \"downgrade a device's onboard USB 3.0/3.1/3.2 link speed to USB 2.0\", states \"Only ARMv7 and ARM64 devices are supported and Tilt Five SDKs target Android 10 NDK (API level 29)\", and publishes a tested-device table in which some phones connect directly (Pixel 4A, 4A 5G, 5A and 6; OnePlus 8 Pro and 8T+ 5G; Galaxy Note 20 Ultra 5G) while others need a powered hub (OnePlus 7 Pro; Galaxy S22 5G and S22+ 5G; Galaxy Z Fold 2 5G). The Control Panel and Service APKs must be sideloaded from the SDK's Native/android-service-beta directory. Audio is not an SDK surface: the same Android page says \"Android devices with UAC 2 audio capability will be able to support the speaker and microphone on the glasses\" — that is, the glasses' speaker and microphone arrive as USB audio, and Tilt Five documents that path for Android hosts only. No audio entry point is documented for any host: the NDK's 37 exported functions contain no audio call.",
+          "source": "https://docs.tiltfive.com/t5_native_sdk.html"
+        },
+        "distribution": {
+          "status": "yes",
+          "label": "Ship on your own storefront — Steam, itch.io",
+          "note": "A Tilt Five title is an ordinary PC or Android build with Tilt Five support compiled in, so it reaches users through whatever channel the developer already uses. The FAQ frames it as an addition to a shipping game rather than a separate port — \"After you've completed the integration (it's not a port – it's sup-port!) you can update your experience wherever you currently distribute it (Steam, itch.io, etc.)\" — and tiltfive.com/make/developer-program says outright that Tilt Five \"supports game stores like Steam and Itch.io\". Tilt Five runs no store, no launcher and no on-device catalogue. It does run two curated showcases. Full releases are listed at tiltfive.com/play/games, where each card links to a Tilt Five detail page at /games/<slug> rather than straight to a storefront, and the detail page carries the outbound links (The RPG Engine's resolves to store.steampowered.com/app/1818180/The_RPG_Engine/, shown alongside links to other storefronts). Free community work is listed in The Lab, likewise through /lab/<slug> detail pages — and there Tilt Five hosts third-party binaries itself: Go Monster Go's download is files.tiltfive.com/T5lab/Go%20Monster%20Go%20Setup%20-%201.4.1.exe, other entries are .zip archives on the same host (some outside the /T5lab/ path), and others such as Desktop for Tilt Five link out to itch.io instead. So \"Tilt Five has no store\" is true, while \"Tilt Five never distributes third-party builds\" is false. Two caveats. Tilt Five's feature list still files \"Google Play Store for Commercial Game Distribution\" under Upcoming Features — but that page was last updated 10 October 2023 and also still lists \"DirectX12 Graphics API support\" as upcoming although the January 2026 beta shipped \"support for applications using Direct3D 12\", so read it as an un-refreshed inventory rather than a current statement. And The Lab's \"Submit a Project\" button resolves to tiltfive.com/make/submit-a-project, a page that currently renders only navigation and a newsletter form, with no submission form or instructions on it.",
+          "source": "https://www.tiltfive.com/support/faq"
+        },
+        "publicPublishing": {
+          "status": "yes",
+          "label": "No Tilt Five gate on shipping",
+          "note": "Any developer can ship to any user without Tilt Five's permission, because publishing happens on the developer's own storefront and there is no Tilt Five store to be admitted to. Certification exists but is scoped to Tilt Five's showcase surfaces rather than to the right to release: the Technical Requirements Checklist \"covers both Full Release games & apps as well as Tilt Five Lab experiences\", with Lab entries taking \"a shorter and less-detailed TRC certification process\", and passing it is what earns a listing. Its content is quality and house style — TRC v0.8 (\"TRC Published Date: 18 January 2023\") requires 64-bit binaries (T5-1.2.2), a frame rate that \"remains constant at a minimum of 60FPS through all areas of the app when using single headset\" (T5-2.1.1), 3D spatial audio (T5-2.2.1), side-grip input support (T5-3.1.5), a check for whether a newer Tilt Five driver is needed (T5-1.4.1), online cross-play where a game already supports PC multiplayer (T5-1.3.4), and correct trademark use (\"Correct: Tilt Five / Incorrect: T5, Tilt5, Tilt 5\", T5-5.1.1). The SDK licence adds obligations that follow publication instead of gating it: credit-screen attribution, and a required statement that the product \"was made with Tilt Five's SDK which may include bugs and performance issues\". The honest limits on this yes: the licence is revocable at Tilt Five's discretion, and on termination the developer must \"discontinue the distribution, sale, and promotion of any Developed Product\"; and commercial Android distribution through the Play Store is still listed under Upcoming Features, on a page last updated 10 October 2023.",
+          "source": "https://docs.tiltfive.com/t5_developer_trc.html"
+        },
+        "displayUi": {
+          "status": "yes",
+          "label": "Full stereo scene projected onto a gameboard",
+          "note": "The opposite of a HUD: there is no overlay layer to draw into and no system chrome to sit beside, because the third-party app renders every pixel the wearer sees. \"The glasses project an image from each eye to the game board, which reflects back to the player's eyes to achieve a stereoscopic effect.\" The board is a retroreflective surface (LE or XE) that Tilt Five describes as \"A foldable, retroreflective portal to digital worlds\", and the vendor's framing for the resulting experience is social and tabletop — the homepage reads \"together is the gaME\" and \"TILT FIVE IS AR TO CROWD AROUND\". The app supplies its own per-eye textures through the NDK and gets head and wand poses back. The constraint is that tracking is inside-out against the board, so content is anchored to the board rather than to the world: 1.5.0-beta.6 added \"support for dynamically detecting the gameboard orientation\" and, in a source-breaking change, replaced the old GBD reference frame with STAGE while exposing the physical board separately as BOARD. Tilt Five pushes apps to be self-sufficient on-lens — TRC item T5-3.8.1 requires that \"the app should be functional and usable in its entirety while viewed through the Tilt Five glasses and should not require use of additional or external display devices for gameplay, UI or menus.\"",
+          "source": "https://docs.tiltfive.com/t5_unity_plugin.html"
+        },
+        "aiAccess": {
+          "status": "no",
+          "label": "No platform AI; licence restricts camera frames",
+          "note": "No AI, assistant, speech or model surface appears anywhere on Tilt Five's published developer surface. The NDK's 37 exported functions cover context lifetime, system and glasses parameters, glasses reservation and rendering, gameboard pose and size queries, wand streams and a wand haptic impulse (t5SendImpulse), camera buffers, and helpers such as t5GetDewarpedPixelCoordinate and t5GetResultMessage — there is not one audio, speech or model entry point among them. Any intelligence is the developer's own, running on the host PC or phone, where the full platform is available. Two things narrow that further than the usual bring-your-own answer. First, the glasses' camera IS reachable to third-party code (t5ConfigureCameraStreamForGlasses, t5SubmitEmptyCamImageBuffer, t5GetFilledCamImageBuffer, t5CancelCamImageBuffer; 1.5.0-beta.6 added \"support for streaming wide-angle camera images to applications\", though that same beta carries a regression in which apps built against a prior SDK receive no images) — but clause 2.1.9 of the SDK licence lists, under \"Developer is not permitted to:\", \"transmit, store, stream over the internet, or otherwise make available, the images or information captured via any computer vision camera operating the SDK\". That plainly rules out the ordinary cloud-vision pattern; whether the bar on \"store\" reaches purely local retention is ambiguous on the face of the clause, so at minimum any camera-based model would have to run on-device. Second, this is a gameboard-anchored tabletop system with no on-glasses compute, so the wearer-perspective capture most smart-glasses AI is built around is not what the device is for. The absence was hunted rather than assumed, across the docs corpus indexed at docs.tiltfive.com/search.json (43 content pages), the NDK's published function index, the supported-features list, and the shop, FAQ, developer-program and make/home pages.",
+          "source": "https://docs.tiltfive.com/licenses/Tilt%20Five%20FULL%20SDK%20License%20v2022_01_01.pdf"
         }
       }
     }

@@ -4,7 +4,7 @@
       "platformId": "meta",
       "platformShape": "one-maker-several-models",
       "maintenanceTier": "model",
-      "cheapestPathToRunCode": "Ray-Ban Meta (Gen 2), starting at $379 USD, is the cheapest model with fully documented DAT support — it is named on the Hardware requirements page, has its own firmware row (V127 at DAT 0.8.0), maps to GlassesModel.RAYBAN_META, and can be mock-simulated before you buy. The catch is that no model below $799 has a screen, so DAT's display APIs and the Display Web Apps path are inert until you reach Meta Ray-Ban Display at $799 USD including the Neural Band, which is US only as of 2026-07-30.",
+      "cheapestPathToRunCode": "Ray-Ban Meta (Gen 2), starting at $379 USD, is the cheapest model with fully documented DAT support — it is named on the Hardware requirements page, has its own firmware row (V125 at DAT 0.8.0, V126 at 0.9.0), maps to GlassesModel.RAYBAN_META, and can be mock-simulated before you buy. The catch is that no model below $799 has a screen, so DAT's display APIs and the Display Web Apps path are inert until you reach Meta Ray-Ban Display at $799 USD including the Neural Band, which is US only as of 2026-07-30.",
       "models": [
         {
           "name": "Ray-Ban Meta (Gen 1)",
@@ -139,7 +139,7 @@
           "regions": "Meta: \"Meta Glasses are sold in the US, UK, Canada, France, Italy, Spain, Germany, Ireland, Sweden, Denmark, Norway, Finland, Austria, Belgium, Netherlands, Switzerland and Australia\", \"available starting today\" via Meta.com, Lenscrafters, Sunglass Hut, Best Buy, Amazon and select retailers.",
           "maker": "Meta + EssilorLuxottica",
           "variantSummary": "2 frame styles at the identical 2380 kr entry price, differing only in shape.",
-          "devRelevance": "Meta's self-branded line: 12MP camera, Meta AI, spatial audio, and no on-lens display. The DAT Version Dependencies table at 0.8.0 carries no \"Meta Glasses\" firmware row, so DAT support for this line is not evidenced by Meta's own version table.",
+          "devRelevance": "Meta's self-branded line: 12MP camera, Meta AI, spatial audio, and no on-lens display. The Hardware requirements page does not name this line, but the DAT Version Dependencies tables do carry a bare \"Meta glasses\" firmware row — V125 at DAT 0.8.0 and V126 at 0.9.0 — so Meta's own version table does evidence support even though the requirements sentence omits it.",
           "ambiguities": [
             {
               "kind": "other",
@@ -148,7 +148,7 @@
             },
             {
               "kind": "other",
-              "detail": "The missing Meta Glasses row in the 0.8.0 version-dependency table may reflect a documentation lag rather than a support gap, and published sources do not settle it.",
+              "detail": "The Hardware requirements sentence names Ray-Ban Meta, Ray-Ban Meta Optics and Meta Ray-Ban Display but omits both this line and the Oakley models, while the Version Dependencies tables carry rows for all of them — so the requirements page is the stale surface, and published sources do not settle which models the bare \"Meta glasses\" row covers.",
               "source": "https://www.meta.com/blog/introducing-meta-glasses-a-range-of-new-styles-from-meta-and-essilorluxottica-starting-at-299/ ; https://www.meta.com/ai-glasses/shop-all/ ; https://www.meta.com/ai-glasses/meta-glasses/"
             }
           ],
@@ -163,7 +163,7 @@
           "regions": "Meta: \"Meta Glasses are sold in the US, UK, Canada, France, Italy, Spain, Germany, Ireland, Sweden, Denmark, Norway, Finland, Austria, Belgium, Netherlands, Switzerland and Australia\", \"available starting today\" via Meta.com, Lenscrafters, Sunglass Hut, Best Buy, Amazon and select retailers.",
           "maker": "Meta + EssilorLuxottica",
           "variantSummary": "2 frame styles at the identical 2380 kr entry price, differing only in shape.",
-          "devRelevance": "Meta's self-branded line: 12MP camera, Meta AI, spatial audio, and no on-lens display. The DAT Version Dependencies table at 0.8.0 carries no \"Meta Glasses\" firmware row, so DAT support for this line is not evidenced by Meta's own version table.",
+          "devRelevance": "Meta's self-branded line: 12MP camera, Meta AI, spatial audio, and no on-lens display. The Hardware requirements page does not name this line, but the DAT Version Dependencies tables do carry a bare \"Meta glasses\" firmware row — V125 at DAT 0.8.0 and V126 at 0.9.0 — so Meta's own version table does evidence support even though the requirements sentence omits it.",
           "ambiguities": [
             {
               "kind": "other",
@@ -172,7 +172,7 @@
             },
             {
               "kind": "other",
-              "detail": "The missing Meta Glasses row in the 0.8.0 version-dependency table may reflect a documentation lag rather than a support gap, and published sources do not settle it.",
+              "detail": "The Hardware requirements sentence names Ray-Ban Meta, Ray-Ban Meta Optics and Meta Ray-Ban Display but omits both this line and the Oakley models, while the Version Dependencies tables carry rows for all of them — so the requirements page is the stale surface, and published sources do not settle which models the bare \"Meta glasses\" row covers.",
               "source": "https://www.meta.com/blog/introducing-meta-glasses-a-range-of-new-styles-from-meta-and-essilorluxottica-starting-at-299/ ; https://www.meta.com/ai-glasses/shop-all/ ; https://www.meta.com/ai-glasses/meta-glasses/"
             }
           ],
@@ -181,7 +181,7 @@
         },
         {
           "name": "Meta Glasses Starfire",
-          "priceVerbatim": "Meta Store (Denmark locale): starting \"Fra 2380 kr\". No USD figure is published.",
+          "priceVerbatim": "Meta Store, read across five national storefronts 2026-08-24: \"3250 kr\" (DK) · \"£359\" (GB) · \"CA$549\" (CA) · \"419 €\" (FR and IT). No USD figure is published. The 2380 kr previously recorded here is the Adventurer/Fury line price, not Starfire's.",
           "availability": "buyable-now",
           "launched": "Launched 2026; no dedicated Meta newsroom announcement located",
           "regions": "Confirmed on the Meta Store in Denmark; US/Canada implied by the 2026-07-01 partner-integration post. No published country list.",
@@ -191,7 +191,7 @@
           "ambiguities": [
             {
               "kind": "other",
-              "detail": "The same firmware-floor gap applies: there is no Version Dependencies row for Meta Glasses on any SDK version.",
+              "detail": "A bare \"Meta glasses\" Version Dependencies row exists from DAT 0.8.0 onward (V125 at 0.8.0, V126 at 0.9.0), but it names no individual model, so it cannot be attributed to Starfire specifically rather than to Adventurer or Fury.",
               "source": "https://www.meta.com/ai-glasses/meta-glasses/"
             },
             {
@@ -285,7 +285,7 @@
           "reason": "Accessory bundled with Meta Ray-Ban Display at $799, not separately catalogued as a model; no standalone vendor price located."
         }
       ],
-      "platformNotes": "meta.com hard-geolocates and cannot be forced to a US locale: both `https://www.meta.com/us/ai-glasses/` and `https://www.meta.com/ai-glasses/?locale=en_US` return the same Danish-locale page (\"Fra 2029 kr\"). The path prefix and the locale query are ignored. Any live store read from this vantage is therefore DKK, VAT-inclusive, Denmark-scoped — record it verbatim as DKK and never derive a USD figure from it.\n\nThe reliable enumerating URL is `https://www.meta.com/ai-glasses/shop-all/`, which lists all 12 currently-sold SKUs with prices and status badges. The per-brand category pages are misleading: `/ai-glasses/` and `/ai-glasses/ray-ban-meta/` both advertise \"Fra 2029 kr\", which is the **Gen 1** entry price, not Gen 2 (3439 kr). A first pass that read a category page and attached its \"from\" price to the newest model would misprice Ray-Ban Meta by ~40%. `/ai-glasses/oakley-meta/` shows only \"Fra 3599 kr\" (HSTN) and never names Vanguard.\n\nUSD figures are only obtainable from Meta's own blog/newsroom posts, which are primary but dated (Sept 2025 – June 2026). Every USD number below is quoted verbatim from a fetched meta.com/blog URL; none is a conversion.\n\nMeta Ray-Ban Display does not appear in the Danish shop-all grid at all, and its DK product page carries no price and no buy control. That is a market-scope fact (Denmark was never a Display launch market), NOT evidence of delisting — do not label it delisted.\n\nAlso confirmed against Meta's own developer docs: the DAT hardware-requirements page still reads \"the SDK supports the Ray-Ban Meta (Gen 1 and Gen 2), Ray-Ban Meta Optics, and Meta Ray-Ban Display glasses\", and the Version Dependencies tables at 0.5.0–0.8.0 carry rows for Ray-Ban Meta, Meta Ray-Ban Display, Oakley Meta HSTN and Oakley Meta Vanguard. There is no \"Meta Glasses\" row in the 0.8.0 version-dependency table, so the self-branded line's DAT support level is not evidenced by that table (out of hardware-catalogue scope, but flagged for the page's Roadmap claim).",
+      "platformNotes": "meta.com hard-geolocates and cannot be forced to a US locale: both `https://www.meta.com/us/ai-glasses/` and `https://www.meta.com/ai-glasses/?locale=en_US` return the same Danish-locale page (\"Fra 2029 kr\"). The path prefix and the locale query are ignored. Any live store read from this vantage is therefore DKK, VAT-inclusive, Denmark-scoped — record it verbatim as DKK and never derive a USD figure from it.\n\nThe reliable enumerating URL is `https://www.meta.com/ai-glasses/shop-all/`, which lists all 12 currently-sold SKUs with prices and status badges. The per-brand category pages are misleading: `/ai-glasses/` and `/ai-glasses/ray-ban-meta/` both advertise \"Fra 2029 kr\", which is the **Gen 1** entry price, not Gen 2 (3439 kr). A first pass that read a category page and attached its \"from\" price to the newest model would misprice Ray-Ban Meta by ~40%. `/ai-glasses/oakley-meta/` shows only \"Fra 3599 kr\" (HSTN) and never names Vanguard.\n\nUSD figures are only obtainable from Meta's own blog/newsroom posts, which are primary but dated (Sept 2025 – June 2026). Every USD number below is quoted verbatim from a fetched meta.com/blog URL; none is a conversion.\n\nMeta Ray-Ban Display does not appear in the Danish shop-all grid at all, and its DK product page carries no price and no buy control. That is a market-scope fact (Denmark was never a Display launch market), NOT evidence of delisting — do not label it delisted.\n\nAlso confirmed against Meta's own developer docs: the DAT hardware-requirements page still reads \"the SDK supports the Ray-Ban Meta (Gen 1 and Gen 2), Ray-Ban Meta Optics, and Meta Ray-Ban Display glasses\", and the Version Dependencies tables at 0.5.0–0.8.0 carry rows for Ray-Ban Meta, Meta Ray-Ban Display, Oakley Meta HSTN and Oakley Meta Vanguard. The Version Dependencies tables DO carry a \"Meta glasses\" row — V125 at 0.8.0 and V126 at 0.9.0 — so Meta's own version table evidences DAT support for the self-branded line even though the hardware-requirements sentence omits it.",
       "verifiedOn": "2026-07-30"
     },
     {
@@ -1096,7 +1096,7 @@
         {
           "name": "RayNeo X2",
           "priceVerbatim": "$499.00 on the rayneo.com US store, the standing store price. EU store: €799,00. It launched on Indiegogo at roughly $699 early-bird; the current store prices are later standing prices, not the crowdfunding figure.",
-          "availability": "out-of-stock",
+          "availability": "discontinued-stated",
           "launched": "Shipped 2024 (Indiegogo-launched); US store product record published 2022-12-22",
           "regions": "Listed on both the US store (rayneo.com, $499.00) and the EU store (eu.rayneo.com, €799,00) — unbuyable on both. On the EU storefront the listing's sole variant carries a \"Selling Countries\" option whose only value is \"US\", so the EU listing is nominally US-only even where it appears.",
           "maker": "Thunderbird Innovation / RayNeo (TCL-backed)",
@@ -1110,8 +1110,8 @@
             },
             {
               "kind": "other",
-              "detail": "RayNeo has published no discontinuation or end-of-life notice for this model on either storefront. It remains listed, with a live price, inside the vendor's own curated \"AI Glasses\" collection — unbuyable but still listed, not a vendor-stated end of life.",
-              "source": "https://www.rayneo.com/products/tcl-rayneo-x2 ; https://eu.rayneo.com/products/tcl-rayneo-x2 ; https://www.rayneo.com/products/tcl-rayneo-x2.json ; https://www.rayneo.com/collections/ai-glasses"
+              "detail": "RayNeo lists this model in a vendor-curated collection titled verbatim \"Discontinued Products\" on BOTH storefronts — the sole member on the US store, one of five on the EU store. The collection is curated rather than stock-driven: other fully sold-out items are left out of it, so membership is RayNeo's own classification, not an automatic consequence of zero stock. That is what makes this a vendor statement rather than an inference from absence. The price stays live on both listings ($499.00 / €799,00) and the buy control reads \"Sold Out\".",
+              "source": "https://www.rayneo.com/collections/discontinued-products ; https://eu.rayneo.com/collections/discontinued-products ; https://www.rayneo.com/collections/discontinued-products/products.json ; https://www.rayneo.com/products/tcl-rayneo-x2 ; https://eu.rayneo.com/products/tcl-rayneo-x2"
             },
             {
               "kind": "other",
@@ -1145,7 +1145,7 @@
             }
           ],
           "source": "https://www.rayneo.com/products/tcl-rayneo-x2 ; https://eu.rayneo.com/products/tcl-rayneo-x2 ; https://www.rayneo.com/products/tcl-rayneo-x2.json ; https://www.rayneo.com/collections/ai-glasses",
-          "verifiedOn": "2026-07-30"
+          "verifiedOn": "2026-08-10"
         }
       ],
       "outOfScopeModels": [
@@ -1583,8 +1583,8 @@
       "models": [
         {
           "name": "INMO Air3 (Global version)",
-          "priceVerbatim": "$1,099.00 USD. Separately-priced optical and input SKUs: clear lens frame $10.00, single-vision myopia lenses $159.00, multi-focal lenses $159.00 (both non-returnable), touchpad $99.00, 3DoF Ring Control $159.00. A \"Productivity Bundle — $899 — INMO Air3 Solo (Save $200!)\" promo module appeared on the localized product pages on 2026-07-30.",
-          "availability": "buyable-now",
+          "priceVerbatim": "No price is stated on any INMO international surface as of 2026-08-24: the Air3 product page 301-redirects to the locale homepage in every locale, the store feed carries only the GO3 line, and /collections/air is empty. It last sold there at $1,099.00 USD, with separately-priced optical and input SKUs (clear lens frame $10.00, single-vision myopia lenses $159.00, multi-focal lenses $159.00 both non-returnable, touchpad $99.00, 3DoF Ring Control $159.00). INMO's Chinese site still promotes the Air3 with a JD.com buy link.",
+          "availability": "delisted-no-eol-notice",
           "launched": "Kickstarter campaign ran from 2025-10-09 (early bird through 2025-12-08); store product published 2025-11-30; shipping and reviewed in the wild through 2026",
           "regions": "Vendor states it \"ships to over 200 countries and regions worldwide.\" Shipping cost is quoted at checkout by destination; no free worldwide shipping. Localized /ja/ and /de/ storefronts exist but price in USD, not JPY or EUR.",
           "maker": "INMO XR (Yingmu Technology / 影目科技), Shenzhen",
@@ -1891,7 +1891,7 @@
           "regions": "Direct webstore internationally; physical retail Hong Kong, Japan, Malaysia only",
           "source": "https://solosglasses.com/collections/audio-smartglasses + https://solosglasses.com/products.json",
           "devRelevance": "Audio-only: no camera and no display. Mic (Audio Input API, mic array) and open-ear directional speaker (Audio Output API) are available, alongside Motion Sensor and E-Compass APIs and a capacitive Glasses Touch API on the temple. The SDK supports it as \"AirGo 3 / A5\", and as the current audio generation it is the audio pair the dev kit is most likely to ship — suitable for voice, sensor and touch work, and useless for anything visual.",
-          "variantSummary": "Eight frame models across the Hydro collection, 22 colour/size variants in total, all Blue Blocker lens in sizes M/L.",
+          "variantSummary": "Eight frame models across the Hydro collection, 23 colour/size variants in total (Hydro X/7/8/11/12/13/14 at three each, Hydro 15 at two), all Blue Blocker lens in sizes M/L.",
           "ambiguities": [
             {
               "kind": "other",
@@ -1966,34 +1966,34 @@
           "availability": "announced-only",
           "launched": "Reported announced 2026-07-15; no ship date published by the vendor",
           "regions": "None stated",
-          "source": "No vendor source located. Not present in https://solosglasses.com/products.json, absent from the vendor blog sitemap, and on-site search returns no matching product or article as of 2026-07-30. Reported announcement only.",
+          "source": "Vendor announcement, not a live surface: Solos-issued press release 「Solos 新一代 AirGo™ A6 及全新 Privacy Kit」, dateline 香港2026年7月15日, attributed SOURCE Solos, on the PR Newswire APAC wire (no English-wire equivalent). It states 「具體發售日期及定價將於稍後公佈」 — launch date and pricing to be announced later. Supports the announcement as history only; it can never support a present-tense availability or price claim. No live vendor surface carries the A6: still absent from https://solosglasses.com/products.json.",
           "devRelevance": "Reported as camera-free, which would place it alongside AirGo 3 and A5 as an audio-only target. It is not listed as SDK-supported — the Developers page still names only \"AirGo V 1/2\" and \"AirGo 3 / A5\". No developer should plan against it yet.",
           "variantSummary": "No frames, colours or sizes have been published.",
           "ambiguities": [
             {
               "kind": "other",
               "detail": "No vendor primary source covers this model; every detail here comes from third-party reporting rather than vendor documentation.",
-              "source": "No vendor source located. Not present in https://solosglasses.com/products.json, absent from the vendor blog sitemap, and on-site search returns no matching product or article as of 2026-07-30. Reported announcement only."
+              "source": "Vendor announcement, not a live surface: Solos-issued press release 「Solos 新一代 AirGo™ A6 及全新 Privacy Kit」, dateline 香港2026年7月15日, attributed SOURCE Solos, on the PR Newswire APAC wire (no English-wire equivalent). It states 「具體發售日期及定價將於稍後公佈」 — launch date and pricing to be announced later. Supports the announcement as history only; it can never support a present-tense availability or price claim. No live vendor surface carries the A6: still absent from https://solosglasses.com/products.json."
             },
             {
               "kind": "other",
               "detail": "There is no price, ship date, pre-order or store listing as of 2026-07-30.",
-              "source": "No vendor source located. Not present in https://solosglasses.com/products.json, absent from the vendor blog sitemap, and on-site search returns no matching product or article as of 2026-07-30. Reported announcement only."
+              "source": "Vendor announcement, not a live surface: Solos-issued press release 「Solos 新一代 AirGo™ A6 及全新 Privacy Kit」, dateline 香港2026年7月15日, attributed SOURCE Solos, on the PR Newswire APAC wire (no English-wire equivalent). It states 「具體發售日期及定價將於稍後公佈」 — launch date and pricing to be announced later. Supports the announcement as history only; it can never support a present-tense availability or price claim. No live vendor surface carries the A6: still absent from https://solosglasses.com/products.json."
             },
             {
               "kind": "other",
               "detail": "It is not named in the SDK's supported-model list, so even after it ships, SDK support is an assumption rather than a stated commitment.",
-              "source": "No vendor source located. Not present in https://solosglasses.com/products.json, absent from the vendor blog sitemap, and on-site search returns no matching product or article as of 2026-07-30. Reported announcement only."
+              "source": "Vendor announcement, not a live surface: Solos-issued press release 「Solos 新一代 AirGo™ A6 及全新 Privacy Kit」, dateline 香港2026年7月15日, attributed SOURCE Solos, on the PR Newswire APAC wire (no English-wire equivalent). It states 「具體發售日期及定價將於稍後公佈」 — launch date and pricing to be announced later. Supports the announcement as history only; it can never support a present-tense availability or price claim. No live vendor surface carries the A6: still absent from https://solosglasses.com/products.json."
             },
             {
               "kind": "other",
               "detail": "It is reported as camera-free, meaning it would not extend the platform's capability surface — it would be another audio-only, display-free model.",
-              "source": "No vendor source located. Not present in https://solosglasses.com/products.json, absent from the vendor blog sitemap, and on-site search returns no matching product or article as of 2026-07-30. Reported announcement only."
+              "source": "Vendor announcement, not a live surface: Solos-issued press release 「Solos 新一代 AirGo™ A6 及全新 Privacy Kit」, dateline 香港2026年7月15日, attributed SOURCE Solos, on the PR Newswire APAC wire (no English-wire equivalent). It states 「具體發售日期及定價將於稍後公佈」 — launch date and pricing to be announced later. Supports the announcement as history only; it can never support a present-tense availability or price claim. No live vendor surface carries the A6: still absent from https://solosglasses.com/products.json."
             },
             {
               "kind": "other",
               "detail": "It was announced alongside a Privacy Kit (reported at $39 / $49 / $79) and SolosChat 4.0, and none of these appear on the vendor store or blog either, leaving the whole announcement cluster without primary-source confirmation.",
-              "source": "No vendor source located. Not present in https://solosglasses.com/products.json, absent from the vendor blog sitemap, and on-site search returns no matching product or article as of 2026-07-30. Reported announcement only."
+              "source": "Vendor announcement, not a live surface: Solos-issued press release 「Solos 新一代 AirGo™ A6 及全新 Privacy Kit」, dateline 香港2026年7月15日, attributed SOURCE Solos, on the PR Newswire APAC wire (no English-wire equivalent). It states 「具體發售日期及定價將於稍後公佈」 — launch date and pricing to be announced later. Supports the announcement as history only; it can never support a present-tense availability or price claim. No live vendor surface carries the A6: still absent from https://solosglasses.com/products.json."
             }
           ],
           "verifiedOn": "2026-07-30"
@@ -2068,7 +2068,7 @@
         {
           "name": "Mentra Live",
           "maker": "Mentra",
-          "priceVerbatim": "$349.00 USD — mentraglass.com/live and the store catalogue both state $349.00, the separate prescription SKU \"Mentra Live | Single Vision RX\" is also $349.00, and the \"Infinity Cable for Mentra Live\" is $15.00.",
+          "priceVerbatim": "$449.00 USD — mentraglass.com/live states \"Mentra Live $449\" and its FAQ reads \"Mentra Live is $449, which includes glasses, charging case, and Infinity Cable\"; the Shopify catalogue prices both variants at $449.00 (Black available, Transparent not). Up from $349.00 at the 2026-07-30 check.",
           "availability": "buyable-now",
           "launched": "First 1,000 units shipped per the 2026-01-15 newsroom post 'Mentra Releases First Smart Glasses With An App Store'; US delivery had been pushed to 2026-02-15 by the 2025-12-21 shipping-update post",
           "regions": "US-facing storefront; free shipping over $75, standard delivery 3–5 business days, express available in select areas. International availability not stated on the product page.",
@@ -2813,6 +2813,30 @@
           "verifiedOn": "2026-07-30"
         },
         {
+          "name": "VITURE Pro 2 XR Glasses",
+          "priceVerbatim": "\"$299\" on the US store, with a compare-at price of $299 — the sticker carries no discount. €262.95 on the German store.",
+          "availability": "orderable-not-shipped",
+          "launched": "VITURE's 5th-anniversary line, badged \"The Anniversary Collection · 8.6.2026\" on viture.com/pro2. No ship date is published.",
+          "regions": "VITURE direct. Listed on the US store (viture.com), the German store (viture.com/de) and the Singapore store.",
+          "maker": "VITURE",
+          "variantSummary": "One glasses SKU, plus two dock bundles listed separately at $398 and $378.",
+          "devRelevance": "A tethered USB-C DisplayPort display SKU in the same class as the rest of this platform's glasses — Sony Micro-OLED, 50° FOV, 1600 nits, 0 to -5.0D dioptre adjustment, 63g. It does not change the platform's app model or display story; it is another host-driven external display, and the SDK story is unchanged.",
+          "ambiguities": [
+            {
+              "kind": "orderable-not-shipped",
+              "detail": "The vendor's own rendered string reads \"The VITURE Pro 2 XR Glasses is currently on backorder and will be shipped separately\" — checkout completes but the unit is not shipping, and no ship date is published anywhere. This is not a preorder: there is no preorder framing, no deposit and no ship window.",
+              "source": "https://www.viture.com/product/viture-pro-2-xr-glasses"
+            },
+            {
+              "kind": "bundle-pricing",
+              "detail": "Two bundle SKUs launched alongside it — /product/viture-pro-2-dock-pack at \"$398\" and /product/viture-pro-2-dock-mini-pack at \"$378\". These are bundles of this model with a dock, not separate models, so they are recorded here as a pricing qualification rather than as catalogue entries.",
+              "source": "https://www.viture.com/product/viture-pro-2-dock-pack"
+            }
+          ],
+          "source": "https://www.viture.com/product/viture-pro-2-xr-glasses",
+          "verifiedOn": "2026-08-10"
+        },
+        {
           "name": "VITURE Luma Ultra",
           "priceVerbatim": "$599USD",
           "availability": "buyable-now",
@@ -3431,8 +3455,8 @@
         },
         {
           "name": "RealWear HMT-1",
-          "priceVerbatim": "No price is published — the device is absent from shop.realwear.com entirely, including the all-products collection.",
-          "availability": "delisted-no-eol-notice",
+          "priceVerbatim": "RealWear has published an explicit end-of-life notice: \"Important Notice: The HMT series (HMT-1 and HMT-1Z1) devices are now officially End of Life (EOL) and End of Support (EOS). As a result, RealWear will no longer be providing technical support or security updates for these devices through our standard support channels.\" (support.realwear.com, checked 2026-08-24). No price is published — No price is published — the device is absent from shop.realwear.com entirely, including the all-products collection.",
+          "availability": "discontinued-stated",
           "launched": "2017 generation",
           "regions": "Not sold through the RealWear store in any region as of 2026-07-30",
           "maker": "RealWear",
@@ -3442,7 +3466,7 @@
           "ambiguities": [
             {
               "kind": "other",
-              "detail": "It is delisted with no published end-of-life or end-of-support notice; the absence of a store page is not a discontinuation statement.",
+              "detail": "RealWear has published an explicit EOL and EOS notice for the HMT series and recommends transitioning to the Navigator line, so this is a vendor-stated discontinuation rather than a silent delisting.",
               "source": "https://support.realwear.com/knowledge/add-a-new-app"
             },
             {
@@ -3470,8 +3494,8 @@
         },
         {
           "name": "RealWear HMT-1Z1",
-          "priceVerbatim": "No price is published — the device is absent from shop.realwear.com entirely, including the all-products collection.",
-          "availability": "delisted-no-eol-notice",
+          "priceVerbatim": "RealWear has published an explicit end-of-life notice: \"Important Notice: The HMT series (HMT-1 and HMT-1Z1) devices are now officially End of Life (EOL) and End of Support (EOS). As a result, RealWear will no longer be providing technical support or security updates for these devices through our standard support channels.\" (support.realwear.com, checked 2026-08-24). No price is published — No price is published — the device is absent from shop.realwear.com entirely, including the all-products collection.",
+          "availability": "discontinued-stated",
           "launched": "2018 generation",
           "regions": "Not sold through the RealWear store in any region as of 2026-07-30",
           "maker": "RealWear",
@@ -3632,18 +3656,18 @@
       "models": [
         {
           "name": "Moverio BT-45C",
-          "priceVerbatim": "No price shown. epson.com displays no price and no Add to Cart; epson.eu displays no price and no basket, only \"Where to buy\".",
-          "availability": "discontinued-stated",
+          "priceVerbatim": "Epson Germany: \"1.606,50 €\" \"inkl. MwSt. (1.350,00 € ohne MwSt.)\". Epson France: \"1.620,00 €\" \"TTC (1.350,00 € TVA non comprise)\". Epson UK: \"£1,380.00\" \"incl. VAT (£1,150.00 ex. VAT)\". No price on epson.com (US), which badges the model \"Discontinued\".",
+          "availability": "buyable-now",
           "launched": "2022 (BT-45 series)",
-          "regions": "US: epson.com product page badged \"Discontinued\", no price, no cart. EU: epson.eu product page (/p/36977) still live but states no price, no stock and no availability status — the only CTA is \"Where to buy\" (reseller locator), and the Epson Store search surface likewise offers only \"Learn More\" / \"Where to buy\". No Epson surface in either region transacts the headset.",
+          "regions": "Region-split. US: epson.com badges the product \"Discontinued\", no price, no cart. Germany, France and the UK: Epson's own national stores each show a live price, a stock string (\"Auf Lager\" / \"En stock\" / \"In Stock\") and a working \"Jetzt kaufen\" buy control with a matching Klarna instalment amount. The pan-EU epson.eu page (/p/36977) does show only \"Where to buy\" with no price — reading epson.eu alone, or epson.com alone, gives the wrong answer for this model.",
           "variantSummary": "One SKU, V11H970020 (US), plus two accessory packs that are not variants.",
-          "devRelevance": "A binocular Full HD Si-OLED see-through display driven by ordinary full-screen Android APKs, with the Moverio Basic Function SDK (.aar, minSdk 24) exposing display brightness, camera capture and headset sensors. This is the bring-your-own-host variant, tethering over USB-C DisplayPort Alt Mode to the user's own Android or Windows device via MOVERIO Link, while the BT-45CS bundles the BO-IC400N controller. Technically the most open display target in the extended tier, but archival: Epson states the line is discontinued and it cannot be bought from Epson in any region.",
+          "devRelevance": "A binocular Full HD Si-OLED see-through display driven by ordinary full-screen Android APKs, with the Moverio Basic Function SDK (.aar, minSdk 24) exposing display brightness, camera capture and headset sensors. This is the bring-your-own-host variant, tethering over USB-C DisplayPort Alt Mode to the user's own Android or Windows device via MOVERIO Link, while the BT-45CS bundles the BO-IC400N controller. Technically the most open display target in the extended tier, and still buyable from Epson in Europe despite the US line being badged discontinued.",
           "maker": "Epson",
           "source": "https://epson.com/For-Work/Wearables/Smart-Glasses/Moverio-BT-45C-AR-Smart-Glasses/p/V11H970020 (US, \"Discontinued\"); https://www.epson.eu/en_EU/p/36977 (EU, \"Where to buy\", no price); https://www.epson.eu/en_EU/search/shop?text=moverio (EU store, no price/basket); https://epson.com/Search?text=moverio (full line Discontinued)",
           "ambiguities": [
             {
               "kind": "other",
-              "detail": "Epson Europe has published no discontinuation statement of its own, so the EU product page remains live while the US page says \"Discontinued\"; the explicit US statement is the only one that exists, and the live EU page is a regional note rather than a competing availability.",
+              "detail": "Epson Europe has published no discontinuation statement of its own, and its NATIONAL stores transact the model: epson.de \"1.606,50 €\" / \"Auf Lager\" / \"Jetzt kaufen\", epson.fr \"1.620,00 €\" / \"En stock\", epson.co.uk \"£1,380.00\" / \"In Stock\". Only epson.com (US) says \"Discontinued\". This is a regional withdrawal, not a global end of life — and the pan-EU epson.eu page is the misleading surface, since it lists the model with no price and no basket while the national sites sell it.",
               "source": "https://epson.com/For-Work/Wearables/Smart-Glasses/Moverio-BT-45C-AR-Smart-Glasses/p/V11H970020 (US, \"Discontinued\"); https://www.epson.eu/en_EU/p/36977 (EU, \"Where to buy\", no price); https://www.epson.eu/en_EU/search/shop?text=moverio (EU store, no price/basket); https://epson.com/Search?text=moverio (full line Discontinued)"
             },
             {
@@ -3657,14 +3681,14 @@
               "source": "https://epson.com/For-Work/Wearables/Smart-Glasses/Moverio-BT-45C-AR-Smart-Glasses/p/V11H970020 (US, \"Discontinued\"); https://www.epson.eu/en_EU/p/36977 (EU, \"Where to buy\", no price); https://www.epson.eu/en_EU/search/shop?text=moverio (EU store, no price/basket); https://epson.com/Search?text=moverio (full line Discontinued)"
             }
           ],
-          "verifiedOn": "2026-07-30"
+          "verifiedOn": "2026-08-10"
         },
         {
           "name": "Moverio BT-45CS",
-          "priceVerbatim": "No price shown. epson.com displays no price and no Add to Cart; epson.eu (/p/36980, SKU V11H970140) displays no price and no basket for the headset, only \"Where to buy\".",
-          "availability": "discontinued-stated",
+          "priceVerbatim": "Epson Germany: \"2.142,00 €\" \"inkl. MwSt. (1.800,00 € ohne MwSt.)\". Epson France: \"2.160,00 €\" \"TTC (1.800,00 € TVA non comprise)\". Absent from the UK catalogue (/p/36980 returns 404). No price on epson.com (US), which badges the model \"Discontinued\".",
+          "availability": "buyable-now",
           "launched": "2022 (BT-45 series)",
-          "regions": "US: epson.com product page badged \"Discontinued\", price not displayed, Add to Cart not available. EU: product page live, price \"Not displayed\", stock \"Not stated\", no direct purchase — \"Where to buy\" only. Notably, accessories on that same EU page (Moverio Controller Holder, shade packs) do render \"Add to basket\" while the headset does not, confirming the absent basket is a genuine availability signal rather than a page-rendering gap.",
+          "regions": "Region-split. US: epson.com badged \"Discontinued\", no price, no cart. Germany and France: Epson's own national stores show a live price, \"Auf Lager\" / \"En stock\", and a working buy control. UK: not in the catalogue at all (/p/36980 404s) — delisted there without an EOL notice. The pan-EU epson.eu page shows no price and only \"Where to buy\", so epson.eu is not a reliable read for this model.",
           "variantSummary": "One SKU, V11H970120 (US) / V11H970140 (EU), plus two accessory packs that are not variants.",
           "devRelevance": "Same binocular Full HD see-through display and Basic Function SDK as the BT-45C, but this is the bundled-controller variant, shipping the BO-IC400N Android controller with MOVERIO Link Pro. That controller ships without Google Mobile Services, so app delivery is sideload via the pre-installed Files app rather than Google Play. Archival: Epson states the model is discontinued.",
           "maker": "Epson",
@@ -3686,14 +3710,14 @@
               "source": "https://epson.com/For-Work/Wearables/Smart-Glasses/Moverio-BT-45CS-AR-Smart-Glasses/p/V11H970120 (US, \"Discontinued\"); https://www.epson.eu/en_EU/p/36980 (EU, \"Where to buy\", no price/stock); https://epson.com/Search?text=moverio"
             }
           ],
-          "verifiedOn": "2026-07-30"
+          "verifiedOn": "2026-08-10"
         },
         {
           "name": "Moverio BT-40",
-          "priceVerbatim": "No price shown. epson.com displays no price and the cart control returns \"Error While Adding\"; epson.eu (/p/31095, SKU V11H969040) shows no price and no stock, only \"Where to buy\".",
-          "availability": "discontinued-stated",
+          "priceVerbatim": "Epson Germany: \"630,70 €\" \"inkl. MwSt. (530,00 € ohne MwSt.)\". Epson France: \"636,00 €\" \"TTC (530,00 € TVA non comprise)\". Epson UK: \"£579.00\" \"incl. VAT (£482.50 ex. VAT)\" but out of stock. No price on epson.com (US), which badges the model \"Discontinued\".",
+          "availability": "buyable-now",
           "launched": "2021 (BT-40 series)",
-          "regions": "US: epson.com product page badged \"Discontinued\"; no price; attempting the cart yields an \"Error While Adding\" state. EU: product page live with no price and no availability status, \"Where to buy\" only.",
+          "regions": "Region-split, and the UK page is the useful control case. US: epson.com badged \"Discontinued\", no price, cart returns \"Error While Adding\". Germany: \"630,70 €\", stock \"Noch 1 Artikel verfügbar\", buy control live. France: \"636,00 €\", \"Faible stock\", buy control live. UK: price still shown but the buy control is replaced by \"Notify me when available\" — which proves the buy buttons on the other national stores are stock-driven and real, not decorative.",
           "variantSummary": "One SKU, V11H969020 (US) / V11H969040 (EU), plus a shade pack and nose pads that are accessories rather than variants.",
           "devRelevance": "A Full HD 1080p Si-OLED see-through binocular display that works as a pure USB-C DisplayPort Alt Mode peripheral, connecting to the user's own Android or Windows host. Because the developer supplies the host, it has historically been the cheapest way into the Moverio SDK; the BT-40S (US) and BT-40SN (EU) are the bundled-controller siblings. Archival: Epson states the model is discontinued.",
           "maker": "Epson",
@@ -3715,14 +3739,14 @@
               "source": "https://epson.com/For-Work/Wearables/Smart-Glasses/Moverio-BT-40-Smart-Glasses-with-USB-Type-C-Connectivity-/p/V11H969020 (US, \"Discontinued\"); https://www.epson.eu/en_EU/p/31095 (EU, \"Where to buy\"); https://epson.com/Search?text=moverio"
             }
           ],
-          "verifiedOn": "2026-07-30"
+          "verifiedOn": "2026-08-10"
         },
         {
           "name": "Moverio BT-40SN",
-          "priceVerbatim": "No price shown. epson.eu (/p/39784) displays no price, no stock status and no purchase option — \"Where to buy\" only.",
-          "availability": "reseller-only",
+          "priceVerbatim": "Epson Germany: \"1.188,81 €\" \"inkl. MwSt. (999,00 € ohne MwSt.)\". Epson France: \"1.198,80 €\" \"TTC (999,00 € TVA non comprise)\". Absent from the UK catalogue (/p/39784 returns 404) and from epson.com (US) entirely.",
+          "availability": "buyable-now",
           "launched": "BT-40 series derivative; the BO-IC400N controller generation (Android 10 / Snapdragon XR1)",
-          "regions": "EU only. Listed in the Epson Europe \"Meet the range\" set alongside BT-40, BT-45C and BT-45CS, with a live product page carrying no price, no stock and a \"Where to buy\" reseller locator. Absent from epson.com entirely — it does not appear among the 20 Moverio SKUs returned by the US site search, so no US \"Discontinued\" badge exists for it.",
+          "regions": "Europe only, and genuinely transacting there. Germany and France: Epson's own national stores show a live price, \"Auf Lager\" / \"En stock\", and a working buy control. UK: not in the catalogue (/p/39784 404s). Absent from epson.com entirely — it does not appear among the 20 Moverio SKUs returned by the US site search, so no US \"Discontinued\" badge exists for it. The pan-EU epson.eu page carries no price and only a \"Where to buy\" locator.",
           "variantSummary": "One EU SKU, marketed as \"all-in-one commercial smart glasses\" and distinct from the US BT-40S.",
           "devRelevance": "BT-40 optics with an integrated Moverio Intelligent Controller: Snapdragon XR1 2.52GHz octa-core, 4GB RAM, 64GB storage, Android 10, and a Full HD 1080p Si-OLED see-through binocular display. Epson states \"Google Play Support: No\", so app delivery on the bundled controller is sideload-only, as on the BT-45CS, unlike the GMS-certified BT-40S. It is positioned for commercial deployments such as theatres, museums and dental practices, where a locked-down controller is a feature.",
           "maker": "Epson",
@@ -3749,7 +3773,7 @@
               "source": "https://www.epson.eu/en_EU/p/39784 (EU product page + specifications: Android 10, Snapdragon XR1, \"Google Play Support: No\", \"Where to buy\"); https://www.epson.eu/en_EU/moverio-smart-glasses (EU range listing); https://epson.com/Search?text=moverio (absent from US catalogue)"
             }
           ],
-          "verifiedOn": "2026-07-30"
+          "verifiedOn": "2026-08-10"
         },
         {
           "name": "Moverio BT-40S",
@@ -4206,9 +4230,9 @@
         },
         {
           "name": "Iristick.H1",
-          "priceVerbatim": "€2.275,00 one-time · excl. VAT (iristick.com/pricing). The vendor webshop lists the same unit at € 2 275,00. EUR is the only currency published, and no shipping cost or origin is stated.",
-          "availability": "buyable-now",
-          "launched": "Not published.",
+          "priceVerbatim": "No longer offered. The last published figure, €2.275,00 one-time · excl. VAT, survives only inside the product page's schema.org offer (\"price\":\"2275\",\"priceCurrency\":\"EUR\"), carried alongside \"availability\":\"https://schema.org/Discontinued\". The H1 has been removed from the iristick.com/pricing glasses chooser, which now offers only the G3 at €2.275,00 and the G2 PRO at €1.975,00.",
+          "availability": "discontinued-stated",
+          "launched": "Launch date not published. End of sale is vendor-stated but undated: Iristick's own page says the last units have shipped and it is not restocking.",
           "maker": "Iristick",
           "regions": "Belgium-based vendor (info@iristick.com, +32 (0)3 435 65 60); EUR-only pricing. No shipping regions, cost or origin stated by the vendor.",
           "variantSummary": "One hardware configuration, with mounting and optical accessories sold separately (helmet mount, headband, protective case, insertable prescription glasses) and the same €1.000,00 six-week credited trial.",
@@ -4236,7 +4260,7 @@
             }
           ],
           "source": "https://iristick.com/pricing ; https://shop.iristick.com/ ; https://shop.iristick.com/products/iristick-h1",
-          "verifiedOn": "2026-07-30"
+          "verifiedOn": "2026-08-10"
         },
         {
           "name": "Iristick.G2 PRO",
@@ -5329,7 +5353,7 @@
           "ambiguities": [
             {
               "kind": "other",
-              "detail": "No US price exists: vive.com/us runs a full marketing page with no purchase path, so no US$ figure is published here.",
+              "detail": "No US price is published by HTC: vive.com/us runs a full marketing page with no purchase path. An Amazon US listing carried $499 with a 1 September 2026 ship date from 13 July 2026, since delisted (every ASIN 404s), and HTC's own US store has run a VIVE Eagle \"Notify Me\" page since 7 August 2026 with no price or date attached. Seller identity on the Amazon listing was never established, so it is not evidence that HTC sold it.",
               "source": "https://www.vive.com/tw/product/vive-eagle/overview/"
             },
             {
@@ -5814,8 +5838,8 @@
         {
           "name": "DPVR G4 Smart Glasses",
           "maker": "DPVR (SDK and stack sourced from Shenzhen QC.wireless / 青橙无线)",
-          "priceVerbatim": "$99.99 $89.99",
-          "availability": "out-of-stock",
+          "priceVerbatim": "Product page removed: https://www.dpvr.com/en/product/dpvr-g4/ returns HTTP 404 as of 2026-08-24, and the G4 is gone from the storefront with no vendor end-of-life statement. It last listed at $99.99 $89.99",
+          "availability": "delisted-no-eol-notice",
           "regions": "Listed in USD on dpvr.com. The product page prints the vendor's own status string 无货 and shows no purchase button; the price above is what the page lists while unbuyable.",
           "variantSummary": "Single configuration listed at this price.",
           "devRelevance": "This is the interesting case for anyone reading the SDK page as a compatibility list: developer.dpvr.com names only G6, G3 and G1, yet DPVR's own G4 page distributes the identical qcglasses SDK zips, so the supported-device list reads stale rather than exclusionary. Specs match the $89.99 tier — 8MP camera with 6-axis anti-shake, UV400 lenses, open-ear audio, Bluetooth 5.4, 290mAh, recording-indicator LED, the DPVR Glasses app, \"Hey Sunny\" and 141-language translation. It is not purchasable today regardless.",
@@ -6232,6 +6256,389 @@
       ],
       "platformNotes": "Single reference device — one integrated kit sold by the maintainer, plus an explicitly documented bring-your-own-RV1106B-board route. A maker and reference platform rather than a consumer product line: no consumer brand, no company storefront, no publishing model. Repo created 2025-09-09, last push 2026-07-16, 220 stars, 46 forks, 5 open issues, not archived, effectively one committer (makevary), with no CI workflows or test suite in the tree.",
       "verifiedOn": "2026-07-31"
+    },
+    {
+      "platformId": "alibaba-qianwen",
+      "platformShape": "one-maker-several-models",
+      "maintenanceTier": "model",
+      "cheapestPathToRunCode": "Reading costs nothing and needs no account; running anything needs a Chinese identity document. All 49 documentation entries read anonymously (device.qianwen.com/docs returns HTTP 200 with window.loginStatus = false, while /guide 302s to /account/login), and once registered, authoring a Skill, importing an MCP/OpenAPI/Agent plugin and running it in the sandbox need no hardware. No fee is published for any of that, and no page states there is none — 免费, 收费, 费用, 付费 and 价格 appear on none of the 49 entries, so nothing about cost is asserted beyond the published quotas (official demo tools capped at 30 calls per API per user per day; an unpublished daily model-tool quota raised by asking support in a DingTalk group). Two walls follow. First, registration: 个人实名认证或企业认证 is mandatory, sign-in is 手机号 / 千问App扫码 / 淘宝 / 支付宝, the individual form validates an 18-digit mainland-China ID number with the full checksum, HK/Macau/Taiwan applicants are told to email AliGenie@list.alibaba-inc.com, and enterprise verification needs a corporate Alipay account (applicants who cannot use one, 如大型外企, are routed to offline email approval). Second, hardware: the 真机 step needs a physical S1 or G1 bound by QR through the 千问AI穿戴 app, and both SKUs sell only through Alibaba's Tmall storefront, whose price could not be read from an unauthenticated session. Practically: a developer outside mainland China can read the entire platform and design against it today, and can execute nothing on it.",
+      "models": [
+        {
+          "name": "千问 AI 眼镜 S1 (Qianwen AI Glasses S1)",
+          "launched": "No vendor launch-date page is readable. The dated primary signals are: the 千问AI穿戴 companion app first released on the China App Store 2025-10-21 (Apple's own lookup metadata, app id 6744239632, bundle com.alibaba.ios.wow), version 1.11.5 updated 2026-08-10; the developer documentation's earliest last-modified stamp is 2026-07-14 and its newest is 2026-08-18; the Professional Edition SDK's privacy notice and compliance guide both carry 更新日期/生效日期 2026年7月15日. Maker: Alibaba, under the 千问 (Qianwen/Qwen) brand; the platform operator and SDK provider of record is 上海智信普惠科技有限公司 (Shanghai Zhixin Puhui Technology Co., Ltd.), which is also the App Store seller. The product previously carried the Quark brand — Alibaba's own Tmall Genie hardware site still lists 天猫精灵,夸克ai眼镜,夸克智能眼镜,哇哦闺蜜机 in its meta keywords at https://tmallgenie.com/pages/pcHome.html (HTTP 200, re-read 2026-08-25), while zero occurrences of 夸克 remain in the current portal front-end or documentation.",
+          "priceVerbatim": "NOT QUOTED — no price could be read from any vendor surface. Alibaba's own storefront for this SKU is Tmall item 1035065479567, linked from the developer portal's own 产品中心 footer; the item page bounces an unauthenticated request to login.taobao.com (desktop, iPhone and crawler user agents all bounced), and on the one shell that does render the price element is served empty. No CNY figure is asserted here.",
+          "availability": "buyable-gated",
+          "regions": "No purchase path outside mainland China was found. The sole storefront located is Alibaba's Tmall listing, which requires a Taobao/Alipay account. There is no English developer surface (/en and /en/docs both 404; global.qianwen.com, developer.qianwen.com and device.qwen.com do not resolve) and all 49 documentation entries are lang=\"zh-Hans\". Purchasability and stock were NOT verified for this SKU: the Tmall item page bounces an unauthenticated fetch and renders its price element empty, so a live retail listing linked by the vendor is what is confirmed, not a completed purchase path. One genuine nuance cuts against a flat 'China-only' claim: the 千问AI穿戴 companion app IS listed in the CN, US and HK App Stores (absent from GB, DE, JP, SG) — an app listing, not a hardware purchase path.",
+          "variantSummary": "One model; no colour, size or lens variants are enumerated on any surface readable without a login. Enterprise 定制机 (custom units) are derived from S1 as the 主产品 and are not separately purchasable.",
+          "devRelevance": "The display-bearing target and the only device the three 屏显工具 can draw on — the industry platform names the two base products as 千问AI眼镜S1（带屏显）or G1（不带屏显）. The vendor's own portal card describes S1 as a 全感知旗舰 AI 终端 whose 显示方案 reads 双显双光机 (dual display, dual optical engines), tagged 双旗舰芯片 / 双显交互 / 多模态感知 / 全天候续航, with target scenes of 工业巡检、零售赋能、远程协作、智能播报. The enterprise icon specification corroborates the dual optical path: each 3D desktop icon needs 28 PNG frames per eye, 56 in total (doc 6668315). Third-party reach on it: capture_photo (800x600, 1-hour public URL, audible shutter and a blinking indicator LED so the wearer always knows), RTC audio and audio+video push in public beta (audio 16-bit/1ch/16kHz, video 720p at 2fps ~320kbps), get_geo_location (the phone's fix passed through, not a glasses sensor), the three UI templates, and the two platform model tools. No IMU, gesture, touchpad or button tool appears anywhere in the published tool list, the enterprise 镜端能力开放 section, or the Professional Edition SDK capability table. IMPORTANT: no optical-stack, resolution or brightness figure (Micro-LED, waveguide, nits) could be verified on any vendor surface readable from this session — those specs are not asserted. The only published display property is 单原色 (single primary colour) with a small display area.",
+          "ambiguities": [
+            {
+              "kind": "region-locked",
+              "detail": "Every purchase and registration path runs through mainland-China identity infrastructure — Tmall/Taobao for the hardware, and a portal sign-up whose form validates an 18-digit mainland PRC ID number with the full checksum, telling Hong Kong/Macau/Taiwan applicants to email AliGenie@list.alibaba-inc.com instead. Validated in the portal's own shipped front-end (currently g.alicdn.com/ai-fe/glasses-open-platform/0.0.16/js/main.js, the bundle device.qianwen.com loads today). Notably the phone field of the same form accepts an international country list, which isolates the ID field as the single hard block. A developer outside mainland China cannot self-register, and no international storefront was found.",
+              "source": "https://device.qianwen.com/"
+            },
+            {
+              "kind": "price-not-published",
+              "detail": "The price is published, but only behind a login. Both vendor storefront links (Tmall items 1035065479567 for S1 and 1020553105651 for G1) are carried in the developer portal's own shipped front-end under the heading 产品中心, and both bounce an unauthenticated fetch to login.taobao.com; the one shell that renders serves an empty price element. An earlier internal note recorded a CNY figure for G1 that could not be reproduced from any readable surface today, so no price is asserted here.",
+              "source": "https://device.qianwen.com/"
+            },
+            {
+              "kind": "price-not-published",
+              "detail": "No fee and no free tier is stated for the developer platform: 免费, 收费, 费用, 付费 and 价格 appear on none of the 49 documentation entries, and no billing console is documented. What IS published are quotas — official demo tools capped at 30 calls per API per user per day, and an unpublished daily model-tool quota raised by asking support in a DingTalk group. Separately, the build loop needs no hardware: the documentation reads anonymously and Skill authoring, tool import and sandbox debugging need only a registered account. Only the 真机 (real-device) step and any shipping Skill need a physical S1 or G1 plus the companion app.",
+              "source": "https://device.qianwen.com/docs/qwen/6683675"
+            }
+          ],
+          "source": "https://device.qianwen.com/docs/qwen/6674064",
+          "verifiedOn": "2026-08-25"
+        },
+        {
+          "name": "千问 AI 眼镜 G1 (Qianwen AI Glasses G1)",
+          "launched": "Same dated spine as S1 — no vendor launch-date page readable; the companion app that pairs both models first released on the China App Store 2025-10-21 (Apple lookup metadata, app id 6744239632), and the developer doc naming G1 as a base product was last modified 2026-07-16. Maker: Alibaba under the 千问 (Qianwen/Qwen) brand; platform operator and SDK provider of record 上海智信普惠科技有限公司 (Shanghai Zhixin Puhui Technology Co., Ltd.).",
+          "priceVerbatim": "NOT QUOTED — no price could be read from any vendor surface. Alibaba's own storefront for this SKU is Tmall item 1020553105651, linked from the developer portal's 产品中心 footer, and it bounces an unauthenticated request to login.taobao.com. No CNY figure is asserted here.",
+          "availability": "buyable-gated",
+          "regions": "No purchase path outside mainland China was found — same Tmall-and-Chinese-identity constraint as S1, with no international storefront and no English developer surface located. Purchasability and stock were NOT verified for this SKU: the Tmall item page bounces an unauthenticated fetch, so what is confirmed is that Alibaba's own developer portal links this SKU to a live Tmall retail listing today, not that an order can be completed.",
+          "variantSummary": "One model; no colour, size or lens variants readable without a login. Enterprise 定制机 derived from G1 are not separately purchasable.",
+          "devRelevance": "The displayless SKU, and the trap in this lineup: it is the lighter way onto the platform but it cannot run the display half of it. The industry platform names it 千问AI眼镜G1（不带屏显）, and the vendor's own portal card gives its 显示方案 as 无屏幕 (no screen), describing it as a 轻量化智能 AI 终端 tagged 双旗舰芯片 / 无感佩戴 / 智能语音 / 超长续航, with target scenes of 车载互联、语音播报、轻量采集. Everything except the three 屏显工具 still applies — capture_photo (800x600, 1-hour URL), RTC audio and audio+video push in public beta, get_geo_location, and the two platform model tools — so a voice-and-camera Skill runs identically; anything that draws on the lens does not.",
+          "ambiguities": [
+            {
+              "kind": "region-locked",
+              "detail": "Same mainland-China gate as S1 on both the purchase path and developer registration: the portal's sign-up form validates an 18-digit mainland PRC ID number and routes Hong Kong/Macau/Taiwan applicants to AliGenie@list.alibaba-inc.com, validated in the portal's own shipped front-end (currently g.alicdn.com/ai-fe/glasses-open-platform/0.0.16/js/main.js, the bundle device.qianwen.com loads today).",
+              "source": "https://device.qianwen.com/"
+            },
+            {
+              "kind": "price-not-published",
+              "detail": "Price published only behind a Taobao login; the vendor's own storefront link (Tmall item 1020553105651) is carried in the developer portal's shipped front-end under 产品中心 but bounces an unauthenticated fetch to login.taobao.com. No CNY figure is asserted anywhere in this entry.",
+              "source": "https://device.qianwen.com/"
+            },
+            {
+              "kind": "accessory-required-for-key-feature",
+              "detail": "G1 has no screen — its 显示方案 field reads 无屏幕 — so the three official display tools (UiTool.all_text / pic_and_text / list) have nothing to render to. A Skill written against them works on S1 and loses its output channel on G1: the lighter end of this lineup is not a cheaper way onto the same capability set.",
+              "source": "https://device.qianwen.com/docs/qwen/6674064"
+            }
+          ],
+          "source": "https://device.qianwen.com/docs/qwen/6674064",
+          "verifiedOn": "2026-08-25"
+        }
+      ],
+      "outOfScopeModels": [
+        {
+          "name": "夸克AI眼镜 / 夸克智能眼镜 (Quark AI Glasses)",
+          "reason": "Not a separate model — the same product under its former brand. Alibaba's own Tmall Genie hardware site still carries 天猫精灵,夸克ai眼镜,夸克智能眼镜,哇哦闺蜜机 in its meta keywords (tmallgenie.com/pages/pcHome.html, HTTP 200, re-read 2026-08-25), while every current developer surface says 千问 and the old portal host wearables.aligenie.com now 302s to device.qianwen.com."
+        },
+        {
+          "name": "Enterprise 定制机 (custom units built on S1/G1)",
+          "reason": "Not purchasable SKUs. They inherit from S1 or G1 as the 主产品 and exist only through an offline business process with no published price and no self-service console — the industry platform states 当前暂无完全自助式配置后台，接入采取线下对接的方式."
+        },
+        {
+          "name": "天猫精灵 (Tmall Genie) smart speakers and displays",
+          "reason": "Not eyewear. AliGenie is the same organisational lineage — the glasses portal's schema.org JSON-LD still carries url https://wearables.aligenie.com/ — but speakers have no wearable app model."
+        },
+        {
+          "name": "哇哦闺蜜机 (WOW portable smart screen)",
+          "reason": "Not eyewear. Appears alongside the glasses in Alibaba's own Tmall Genie site keywords and shares the 'wow' codename in the companion app's bundle id (com.alibaba.ios.wow), but it is a rolling smart display."
+        },
+        {
+          "name": "Alibaba Cloud Bailian (百炼 / Model Studio) and Coze (扣子)",
+          "reason": "Agent platforms this platform CONSUMES rather than glasses platforms. The quick-start builds its demo Skill on a Bailian MCP service, and the Agent plugin type takes a Bailian or Coze appId + apiKey."
+        },
+        {
+          "name": "千问 (Qianwen) assistant app and the Qwen model family",
+          "reason": "Software, not a wearable. The glasses platform states 平台基于阿里千问模型, but the assistant app and model family are outside this catalogue's device class."
+        }
+      ],
+      "verifiedOn": "2026-08-25"
+    },
+    {
+      "platformId": "etvision",
+      "platformShape": "single-device",
+      "maintenanceTier": "liveness",
+      "cheapestPathToRunCode": "There is no way to run code against ETVision without an ETVision system. The public route is design-only: download ETNetworkProtocol.pdf (no login, no form, HTTP 200, 42 pages, v3.0) and write a complete TCP/UDP client against the documented framing, the 29 commands and the CheckState table before any commercial contact. Executing it requires a purchased system — a wearer's optics unit and belt controller plus a Windows PC running the ETVision application, with an operator clicking \"Listen\" on the Network Configuration dialog to open the command socket. The reference samples (C++, MFC, C#/ETNetLib, Python, LSL, MATLAB, E-Prime) and the ETNetLib.DLL COM library are not downloadable anywhere on argusscience.com; they install with ETRemote, which is a Standard Item Included with a purchased system. No simulator or emulator for the network API is documented in either the protocol manual or the 132-page ETVision manual, so there is no documented offline path. Price is quote-only, so the entry cost is not published.",
+      "models": [
+        {
+          "name": "ETVision (Argus Science, LLC)",
+          "launched": "No launch date verified against a primary source in this pass. The product is plainly current and maintained: the network protocol manual is version 3.0 dated October 2025, the AI training manual is version 1.8 dated October 2025, the AI features require ETVision 1.0.7.2 or above and ETAnalysis 1.1.0.3 or above, and server Last-Modified headers show the specification refreshed 29 July 2026 and both the ETVision manual and the ETRemote manual 26 June 2026.",
+          "priceVerbatim": "No price published. Argus publishes none on any of its own surfaces — the purchasing policy offers only \"Request a quote by inquiry form or at sales@ArgusScience.com\", adding \"Academic, research, and multi-system discounts are available\" and \"Software is included with every system. No annual license fees.\" Two national distributor surfaces were checked for a published figure and neither shows one. Psymtec (Spain) does carry a live ETVision product page at psymtec.es/producto/eyetracker-etvision/ — WooCommerce, marked in stock — but it renders no price, carries no offer markup, and its theme explicitly hides the controls (\"Ocultar el boton Anadir al carrito\"). eyetracker (UK, Scandinavia, Netherlands) does not list the product at all: argusscience.com names it as the regional distributor, but eyetracker.co.uk is an eye-tracking services consultancy with no shop and zero occurrences of \"Argus\" or \"ETVision\" on its site.",
+          "availability": "quote-only",
+          "regions": "Sold worldwide, direct or through eleven regional distributors listed on argusscience.com/distributors.html: eyetracker (United Kingdom, Scandinavia, The Netherlands), E.M.S s.r.l (Italy), De La Rosa Research (Columbia, South America excluding Brazil — the site's own spelling), Brain Support (Brazil, South America), Psymtec Material Tecnico SL (Spain), Nihon Binary (Japan), ITS Corporation (Korea), United BMEC Pte Ltd (Singapore, Malaysia, Southeast Asia), SIMWEB (Taiwan), Eastern Light / Shenzhen Hanix United (China) and CIC Technology & Consultancy (Vietnam). The purchasing policy states systems \"ship worldwide, ITAR clean, with no export-license burden\", and the distributors page directs unrepresented regions to the Massachusetts office directly.",
+          "variantSummary": "One device, sold as a system rather than in model variants. The wearable optics unit is a 56 g eyeglasses frame with binocular eye cameras, a scene camera with a standard 96-degree 16x9 lens, and a microphone, cabled from the earpiece to a 150 x 80 x 36 mm, 345 g controller (ARM Cortex A9, Linux, micro SD card, rechargeable Li-Poly, >4 h, 9 VDC, 3.5 mm headphone jack) worn on a belt, which links to the ETVision PC over Wi-Fi 802.11ac or Gigabit Ethernet. Recording resolutions from the specification are scene camera 1080p (1920x1080) at 30 Hz and both eyes 320x240 at 180 Hz; note that the 1080p figure is the recording spec — the manual gives the PC's real-time scene display as 1280x720p updating 30 times per second. Configuration is by fitting and accessory rather than by SKU: three interchangeable nose pieces, three exchangeable scene-camera lenses, a removable polarized sun shield and wear-over-prescription compatibility. Priced options at quote time are ET3Space, StimTrac, EEG TTL Sync and the AI MOT Training Module for ETAnalysis; standard items include the ETVision and ETAnalysis licence, ETRemote, the SDK samples, access to ETPhone, calibration target, carry case, 9V power supply and controller belt.",
+          "devRelevance": "The most openly specified wire protocol of any sensing eyewear on this map, and the most closed code distribution. The free, login-free, 42-page ETNetworkProtocol.pdf v3.0 documents the transport (a TCP command socket plus a TCP or UDP data socket), the framing (\" AGS\" signature 0x20414753, twos-complement checksum with a worked example), commands 1 through 29, and a CheckState table enumerating data items at bits 0 through 59 — enough to implement a complete client in any language before owning hardware, which is rare. What you get out of it is 180 Hz binocular gaze at a stated 0.5 degrees accuracy, pupil size in millimetres or pixels, first and second corneal reflections, vergence angle and 3D vergence gaze, per-eye 3D eye location and gaze-direction vectors, eyelid position, blink confidence, live fixation duration and coordinates, head-tracker pose when ET3Space is fitted, LAOI and AI-object gaze hits with bounding boxes, plus one selectable JPEG video channel (left eye, right eye or scene — only one at a time) and remote control of recording, XDAT event marking and auto-calibration. Reference implementations exist for C++, MFC, C#, Python, LSL, MATLAB and E-Prime, with an ETNetLib.DLL multi-threaded COM library, and named samples ETReceiveData, ETReceiveImage, ETRecordData, ETSetXDAT, ETAutoCalibration and ETGetAIObjInfo — but all of it installs with ETRemote at C:\\Program Files\\Argus Science\\ETRemote\\ET_SDK_Samples rather than downloading. Built-in Lab Streaming Layer support makes it straightforward to align gaze with EEG and other physiological signals, and the specification lists third-party compatibility with Biopac Systems, iMotions, Vicon, Qualisys, Advanced Realtime Tracking, Ant Neuro and NaturalPoint OptiTrack. Suits anyone who needs gaze and egocentric video as an input signal; useless to anyone who wants to render something for the wearer to see.",
+          "ambiguities": [
+            {
+              "kind": "other",
+              "detail": "The SDK page states the samples are \"Also available in the Download Center\", but the Download Center's only link under the label \"Network Protocol, and SDK Samples\" points at file/ETNetworkProtocol.pdf — the same PDF. No sample archive, installer or code bundle is linked anywhere on the site, and no ETRemote installer appears on any of the 37 sitemap URLs, so the public surface is documentation only and the sentence overstates what is downloadable.",
+              "source": "https://argusscience.com/sdk.html"
+            },
+            {
+              "kind": "other",
+              "detail": "\"Open SDK\" is Argus's own word, but no licence, EULA or terms text appears on the SDK page (zero occurrences of licence, license, EULA or terms) and none is published inside the protocol PDF. Whether a client written from the public spec carries any commercial restriction is unstated — a materially different posture from Tobii, which ships an explicit research-use SDLA.",
+              "source": "https://argusscience.com/sdk.html"
+            },
+            {
+              "kind": "other",
+              "detail": "quote-only is taken from the vendor's own wording rather than inferred: no price, cart, configurator or stock indicator appears on any Argus page. The distributor picture is uneven — Psymtec (Spain) has a live in-stock WooCommerce page for ETVision with the price and add-to-cart controls suppressed, while eyetracker.co.uk, named by Argus as the UK/Scandinavia/Netherlands distributor, does not mention Argus or ETVision anywhere on its site. A distributor list price may still exist behind a sales conversation.",
+              "source": "https://argusscience.com/policy.html"
+            },
+            {
+              "kind": "other",
+              "detail": "No simulator, emulator or offline development mode is documented for the network API; a case-insensitive search of both the protocol manual and the 132-page ETVision manual returns zero hits for simulator and emulator. The specification's \"Playback Recorded Video: Yes\" is an ETVision application feature for reprocessing recordings, not a way to exercise the protocol without hardware, and the manual requires an operator to click \"Listen\" on the System Control Table before a command socket connects. This is unverified absence rather than a vendor statement.",
+              "source": "https://argusscience.com/file/ETVisionSpecs.pdf"
+            },
+            {
+              "kind": "other",
+              "detail": "No public code footprint was found. GitHub repository search returns zero results for argusscience and for ETNetLib; PyPI 404s on etvision; NuGet returns zero hits for ETNetLib. Nothing indicates a community of third-party clients, so an integrator should expect to be first.",
+              "source": "https://argusscience.com/sdk.html"
+            },
+            {
+              "kind": "other",
+              "detail": "The AI training environment is gated harder than the rest of the documentation: the manual instructs the reader to \"Consult Argus Science for a download link or to receive a USB thumb drive with the most recent \"ArgusAI_Vn.zip\" file\", and installation runs Install.bat or Install_Locally.bat with Administrator privileges. It also demands an Nvidia GPU of model 3060 or above with a CUDA-capable driver, at least 16 GB RAM and at least 200 GB of free space.",
+              "source": "https://argusscience.com/file/ETVisionAITraining.pdf"
+            },
+            {
+              "kind": "other",
+              "detail": "Argus's protocol manual contradicts itself on the CheckState range: the prose says the 8-byte value has \"only 59 data items, so bits 0-58 are used, and bits 59-63 of CheckState will always be 0\", while the section 3 table it points at runs to bit 59 (AI_Objects). Any client must follow the table, not the prose.",
+              "source": "https://argusscience.com/file/ETNetworkProtocol.pdf"
+            },
+            {
+              "kind": "other",
+              "detail": "The JPEG frame message carries two names in the same document: the prose calls it CMD_DATA_JPG(0x82) while the section 2 #define block and the message-format header call it CMD_JPEG_MSG. Both are Argus's; a reader grepping for one may miss the other.",
+              "source": "https://argusscience.com/file/ETNetworkProtocol.pdf"
+            },
+            {
+              "kind": "other",
+              "detail": "The protocol PDF's own text is dated October 2025 while the file's server Last-Modified header reads 19 November 2025, so the published date and the upload date differ by about a month. Version 3.0 is the current revision either way.",
+              "source": "https://argusscience.com/file/ETNetworkProtocol.pdf"
+            },
+            {
+              "kind": "other",
+              "detail": "The ETPhone manual PDF carries a Last-Modified header of 11 May 2023 while the Android APKs on the ETPhone page run to iETPhone_1_0_4_2.apk and the page advertises versions 1.0 through 4.2, so the documentation may lag the shipped app. ETPhone is first-party and is not a third-party development surface.",
+              "source": "https://argusscience.com/etphone.html"
+            },
+            {
+              "kind": "other",
+              "detail": "Head-pose data items (hdtrk_X/Y/Z, azimuth, elevation, roll) and the ET3S_ and SSC_ gaze coordinates appear in the streaming table but depend on the optional ET3Space and Stationary Scene Camera products being fitted, so a base system will not populate them. The protocol document does not flag which CheckState bits require which option.",
+              "source": "https://argusscience.com/file/ETNetworkProtocol.pdf"
+            },
+            {
+              "kind": "other",
+              "detail": "Only one video channel can be streamed at a time — the manual states \"To stream one of the video channels to the external device, check \"Send Right Eye Video\", \"Send Left Eye Video\", or \"Send Scene Video\". Note that only one channel of video data can be sent\", with digital data available in addition only if the receiving device opens a separate channel for each. ETVision also streams to only one external device at a time; if multiple are connected, data goes to the last one that sent a stream command. Plan bandwidth and channel choice accordingly.",
+              "source": "https://argusscience.com/file/ETVisionManual.pdf"
+            },
+            {
+              "kind": "other",
+              "detail": "Scene resolution differs between two Argus documents because they describe different things: the specification gives scene camera recording as 1080p (1920x1080) at 30 Hz, while the manual gives the PC's real-time scene display as 1280x720p updating 30 times per second. Do not read either figure as the resolution of the streamed JPEG channel, which the protocol manual does not fix.",
+              "source": "https://argusscience.com/file/ETVisionManual.pdf"
+            }
+          ],
+          "source": "https://argusscience.com/file/ETVisionSpecs.pdf",
+          "verifiedOn": "2026-08-25"
+        }
+      ],
+      "outOfScopeModels": [
+        {
+          "name": "ET3Space",
+          "reason": "A software and integration option that fuses head position and orientation from an external motion-capture system (Vicon, Qualisys, Advanced Realtime Tracking, OptiTrack) with the gaze vector to produce room-referenced 3D gaze. An add-on to an ETVision system, not a separate wearable."
+        },
+        {
+          "name": "StimTrac",
+          "reason": "Software option that transforms scene-camera gaze coordinates into the coordinate space of stimuli presented on a screen. No hardware of its own."
+        },
+        {
+          "name": "Stationary Scene Camera",
+          "reason": "A room-mounted camera accessory providing a synchronized fixed view; not head-worn and not eyewear."
+        },
+        {
+          "name": "ETAnalysis (with the optional AIObjectTraining / AI MOT Training Module)",
+          "reason": "Post-hoc analysis desktop software for fixations, saccades, pupillometry, moving areas of interest, heatmaps and group statistics, plus the paid custom AI-model training add-on. Included with every system; software, not hardware."
+        },
+        {
+          "name": "ETRemote",
+          "reason": "Argus's own network client for remote monitoring and recording control. It is the reference application the SDK samples install inside, not a device."
+        },
+        {
+          "name": "ETPhone (iOS and Android)",
+          "reason": "Argus's first-party phone app for calibration, live view and recording control, live on the App Store (id1529643726) and Google Play (argusscience.com.etphone) with direct APK downloads alongside. A companion app, not a device, and not a third-party development surface."
+        },
+        {
+          "name": "ETMobile and ETServer (legacy), and ASL systems",
+          "reason": "Superseded earlier Argus Science eye-tracking generations, carried on the site only as legacy documentation. ETVision is the current wearable and the only one the v3.0 network protocol targets."
+        }
+      ],
+      "verifiedOn": "2026-08-25"
+    },
+    {
+      "platformId": "ganzin-sol",
+      "platformShape": "single-device",
+      "maintenanceTier": "liveness",
+      "cheapestPathToRunCode": "There is exactly one path to hardware and it has no published price: the quote-only Sol Glasses package, which Ganzin says bundles a smartphone and has no glasses-only SKU. Once you hold one, the cheapest code you can write needs nobody's permission and nothing further from Ganzin — Ganzin documents that the glasses work as a standalone UVC camera, so any host that reads a USB video device gets the scene stream with no SDK, account or approval, and Chronus and Caelus recordings drop out as unencrypted CSV you can parse with your own tools. What Ganzin does not document anywhere public is a live gaze path or any developer toolkit. There is no simulator, no free tier, no evaluation unit advertised and no hardware-less route of any kind: on this platform the hardware and the software are the same gate, and there is no way to obtain one without the other.",
+      "models": [
+        {
+          "name": "Sol Glasses",
+          "launched": "Not stated by Ganzin. The oldest Sol-named artifact Ganzin hosts is a brochure whose filename is dated 2021-03-02 and which Ganzin's own media library records as uploaded 2021-03-25 — weak evidence for Sol's age, because the document's body is headed \"Ganzin Auroa II development kit\" (sic) and describes different optics (1080p at 140° FOV, plus a gyro sensor). A Sol datasheet follows, dated 2023-05-25 in its filename and uploaded 2023-05-30. The current 32 g / 120 Hz specification is the one live on the product page as of 2026-08-25.",
+          "priceVerbatim": "No price published, in any currency. Every purchase CTA on Ganzin's Sol Glasses page reads \"Request a Quote\", and no currency figure appears anywhere in the text of the 34 URLs in Ganzin's sitemap (14 pages, 20 news posts) or on the archived Traditional Chinese Sol specification page (Wayback, 2023-09-25). Ganzin hosts six PDFs; neither Sol document among them carries a price in its extractable text, but that material is overwhelmingly image-based — three of the six extract two characters and the 32 MB Sol datasheet yields under 400 — so a figure rendered inside artwork cannot be ruled out by text search alone. Resellers and distributors were not checked: this session's web-search budget was exhausted, so a third-party listing bearing a figure cannot be excluded. The claim is scoped to Ganzin's own surfaces.",
+          "availability": "quote-only",
+          "regions": "One global English site. ganzin.com.tw, www.ganzin.com.tw and ganzin.com/tw/ all land on ganzin.com, and the site's language menu offers English only — the Traditional and Simplified Chinese entries are present in the page source but commented out. No storefront exists in any country, so there is no national price to compare. Enquiries are solicited worldwide: the contact form's Country selector lists 25 named countries plus Other — Australia, Brazil, Canada, China, France, Germany, Hong Kong, India, Israel, Italy, Japan, Macau, Malaysia, Netherlands, New Zealand, Singapore, South Korea, Spain, Sweden, Switzerland, Taiwan, Thailand, United Kingdom, United States, Vietnam.",
+          "variantSummary": "1 hardware configuration. Optional prescription lens kit (default −3 to −7 diopters in 0.5-diopter steps; customised kits available outside that range and for farsighted users). A smartphone is included in the package and Ganzin states there is no glasses-only SKU.",
+          "devRelevance": "The whole platform is this one device, and its developer story is defined by what Ganzin documents. Open with no approval: the glasses act as a standalone UVC camera over the USB-C tether, so any host reading a USB video device gets the scene stream (1328 × 1200 at 30 Hz, ~90°(H) × 85°(V)) with no SDK, account or sign-up; and Chronus and Caelus both export gaze, eye and event data as unencrypted CSV for you to parse with your own tools. Not documented on any public Ganzin surface: a live gaze stream, which the raw-data FAQ answer does not name, and any developer toolkit — no Ganzin page or hosted PDF mentions an SDK. Sensing is binocular, one sensor per eye with 2 × IR LEDs, at 120 Hz, with pupil measurement in mm and blink detection, zero-calibration or single-point. Hard limits for anyone thinking of it as an application platform: no display, so nothing renders to the wearer; a mono microphone is the only audio; approximately 2 hours of continuous recording per charge; and the phone in the loop is Ganzin's, running Ganzin's app.",
+          "ambiguities": [
+            {
+              "kind": "price-not-published",
+              "detail": "Ganzin lists no price anywhere on its own surfaces. The sole CTA across every product is \"Request a Quote\", and the contact form routes to a sales consultation rather than a configurator or cart, so the cost of entry is unknowable from Ganzin's published material. Two gaps in the negative are worth stating: most of Ganzin's hosted PDF material is image-based and cannot be searched as text, and resellers were not tested because this session's web-search budget was exhausted.",
+              "source": "https://ganzin.com/products/sol-glasses-wearable-eye-tracker/"
+            },
+            {
+              "kind": "bundle-pricing",
+              "detail": "Whatever the quote turns out to be, it is not a glasses-only price. Ganzin states plainly: \"Yes, a smartphone is included in the Sol Glasses package. At the moment, we do not offer a glasses-only package.\" It further recommends the Samsung Galaxy S24 for anyone buying a backup handset, so a second unit is an additional purchase on top.",
+              "source": "https://ganzin.com/products/sol-glasses-wearable-eye-tracker/"
+            },
+            {
+              "kind": "other",
+              "detail": "The developer surface is split in a way a single status hides, and one half of it is invisible from outside. Ganzin's own answer to \"Can I access the raw data from Sol Glasses?\" names exactly two paths — the standalone UVC video stream and the unencrypted CSV exports — and no live gaze stream; separately, no Ganzin page or hosted PDF names an SDK at all. Both of those are claims about what Ganzin PUBLISHES. What ships to a paying customer alongside the hardware is described nowhere public, so this row cannot say whether a purchaser also receives developer software. The gate on this platform therefore looks commercial rather than editorial: nobody reviews your application, and nothing beyond the two documented raw paths is offered to anyone Ganzin has not sold to.",
+              "source": "https://ganzin.com/products/sol-glasses-wearable-eye-tracker/"
+            }
+          ],
+          "source": "https://ganzin.com/products/sol-glasses-wearable-eye-tracker/",
+          "verifiedOn": "2026-08-25"
+        }
+      ],
+      "outOfScopeModels": [
+        {
+          "name": "Aurora SW / Aurora IIS / Aurora IIE",
+          "reason": "Eye-tracking modules and computer-vision algorithms licensed to device makers for integration into their own eyewear and XR hardware, not a wearable a developer can buy and run code on. Ganzin's Aurora page sells them as \"integrated hardware modules and computer vision algorithms for next-generation smart eyewear and XR devices\" across three processor platforms — Qualcomm Snapdragon XR for Aurora SW, a dedicated Edge AI processor for Aurora IIS, and Ganzin's in-house ASIC for Aurora IIE. Aurora is the eye-tracking half of a device, never the display half: Ganzin's own reference designs pair it with other companies' optics, an EPSON BT40 optical engine and HTC VIVE Flow pancake optics. Belongs to the component layer, not the platform layer."
+        },
+        {
+          "name": "JORJIN J7EF Gaze, J9, HJ1",
+          "reason": "Other makers' smart glasses that embed Ganzin Aurora eye tracking. They are JORJIN products with JORJIN's own developer surface; Ganzin is the sensor supplier, not the platform owner."
+        },
+        {
+          "name": "DPVR P2 Vision, P1 PRO-4K (ULTRA)",
+          "reason": "VR headsets that embed Ganzin eye tracking. A separate device category from smart glasses, and served by DPVR's own SDK stack."
+        },
+        {
+          "name": "EPSON BT40 and HTC VIVE Flow reference designs",
+          "reason": "Integration reference designs showing Aurora fitted to third-party optics. Demonstrations of the module, not products anyone buys from Ganzin."
+        },
+        {
+          "name": "Chronus and Caelus",
+          "reason": "First-party software (phone recording app and desktop analysis suite), not hardware. Both are quote-only alongside the glasses and neither is separately priced."
+        }
+      ],
+      "verifiedOn": "2026-08-25"
+    },
+    {
+      "platformId": "tilt-five",
+      "platformShape": "one-maker-several-models",
+      "maintenanceTier": "liveness",
+      "cheapestPathToRunCode": "Writing code costs nothing: the docs are public and the Windows SDK installer downloads unauthenticated — a HEAD on the 1.4.2 installer returns HTTP 200 with Content-Length 98,088,216 and Last-Modified 25 February 2025, with no account, no application and no NDA — and tiltfive.com/make/home states \"Every kit is a developer kit. No license, hardware or software fees.\" Running it on hardware is the problem. The cheapest listed SKU is the Tilt Five: Ready Player 1 Bundle at $359 (1x Glasses, 1x Wand, 1x XE Gameboard), and it is genuinely full-capability, since Tilt Five sells no tiered devkit. But no bundle can be bought today: the shop's own H1 is \"Out of Stock\" and all five \"Buy Now\" buttons are dead href=\"#\" anchors. Two routes remain, both unpriced. The institutional one is named on the shop page and repeated in a nav banner sitewide — \"Partners and institutions can contact us directly to discuss products and services\". The developer one is the Tilt Five Developer Program, which states \"Tilt Five provides funding, hardware, tools, demos, marketing support and more\"; it is an application with no published eligibility criteria or turnaround, not a purchase. You also need a host: a Windows PC with a SuperSpeed USB port (the getting-started page says \"Be sure to use a SuperSpeed USB port, usually indicated with a SuperSpeed (SS) icon next to the port\"), a Linux machine, or an ARMv7/ARM64 Android 10+ phone with true USB 3.0 over Type-C, often via a powered hub. Resale and second-hand channels were not checked, so \"cannot be bought\" is verified for the vendor's own store and for the eight regional storefront paths probed, not for the wider market.",
+      "models": [
+        {
+          "name": "Tilt Five: Game Night Bundle",
+          "launched": "",
+          "priceVerbatim": "$699 (shown against a struck-through $959)",
+          "availability": "out-of-stock",
+          "regions": "One global storefront at tiltfive.com/shop, priced in USD (the site's own commerce config declares currencyCode \"USD\" and the symbol \"$\"). No national storefront variant was found — /uk, /eu, /de, /shop/uk, /shop/eu, /en-gb/shop, /shop/ca and /store all return HTTP 404 — and the Terms of Service names no shipping regions, countries of sale or returns terms.",
+          "variantSummary": "1 configuration; no colour, lens or frame options offered",
+          "devRelevance": "The 3-glasses kit: 3x Glasses, 3x Wands, 1x XE Gameboard, 1x Kickstand Set, 3x USB cable, 1x Cleaning cloth, 3x USB Type-C to Type-A adapter. The only in-store route to three headsets, which matters because \"The Tilt Five NDK provides support for driving multiple Glasses on a local computer\" and Tilt Five's Developer Program treats local co-op as a preference when picking titles to back — \"Tilt Five is couch co-ops epic comeback... NOTE: THIS is not a requirement, but it is a preference\". (The TRC itself does not require multi-glasses local play: its only multiplayer item is online cross-play, T5-1.3.4, and its frame-rate item is scoped to a single headset.) There is no separate developer SKU and no published developer discount — Tilt Five's position is \"Every kit is a developer kit\" — but there is a gated first-party hardware route: the Developer Program states \"Tilt Five provides funding, hardware, tools, demos, marketing support and more\", so an accepted applicant can be supplied glasses while the shop is out of stock. Marked \"*Requires PC or Android\". Verified 2026-08-25.",
+          "ambiguities": [
+            {
+              "kind": "out-of-stock",
+              "detail": "The shop page's own H1 is \"Out of Stock\", and every \"Buy Now\" button on the page — all three bundles and both gameboards — is href=\"#\", a dead anchor rather than a checkout. Nothing on this store can be purchased today.",
+              "source": "https://www.tiltfive.com/shop"
+            },
+            {
+              "kind": "list-vs-promo-price",
+              "detail": "$699 is displayed against a struck-through $959. Tilt Five publishes no start or end date for the reduction, so it reads as the standing price rather than a dated promotion; there is no way to tell from the page which number the vendor would charge if stock returned.",
+              "source": "https://www.tiltfive.com/shop"
+            },
+            {
+              "kind": "quote-only",
+              "detail": "The only live purchase route Tilt Five names is institutional and unpriced: the shop's own subhead reads \"Partners and institutions can contact us directly to discuss products and services\". That exact string appears on the shop page only, but a differently-worded nav banner repeats the position on every page checked — \"OUT OF STOCK - PARTNERS & INSTITUTIONS CAN CONTACT US DIRECTLY TO DISCUSS PRODUCTS & SERVICES\".",
+              "source": "https://www.tiltfive.com/shop"
+            },
+            {
+              "kind": "dev-price-differs-from-consumer",
+              "detail": "Separate from the store, the Tilt Five Developer Program supplies hardware to accepted applicants: \"Tilt Five provides funding, hardware, tools, demos, marketing support and more.\" No price, no eligibility criteria and no turnaround are published, so this is an application, not a purchase.",
+              "source": "https://www.tiltfive.com/make/developer-program"
+            }
+          ],
+          "source": "https://www.tiltfive.com/shop",
+          "verifiedOn": "2026-08-25"
+        },
+        {
+          "name": "Tilt Five: Ready Player 2 Bundle",
+          "launched": "",
+          "priceVerbatim": "$499 (shown against a struck-through $659)",
+          "availability": "out-of-stock",
+          "regions": "One global storefront at tiltfive.com/shop, priced in USD; no national storefront variant found (see the Game Night Bundle entry for the paths probed).",
+          "variantSummary": "1 configuration; no colour, lens or frame options offered",
+          "devRelevance": "2x Glasses, 2x Wands, 1x XE Gameboard, 1x Kickstand Set, 2x USB cable, 1x Cleaning cloth, 2x USB Type-C to Type-A adapter. The cheapest kit that lets a developer exercise the multi-glasses path on one host, which is the platform's distinguishing capability — both the NDK and the Unity plug-in document support for driving multiple Glasses from a single computer. Marked \"*Requires PC or Android\". Verified 2026-08-25.",
+          "ambiguities": [
+            {
+              "kind": "out-of-stock",
+              "detail": "Same page-level status as the rest of the shop: H1 \"Out of Stock\", and this SKU's \"Buy Now\" button is href=\"#\".",
+              "source": "https://www.tiltfive.com/shop"
+            },
+            {
+              "kind": "list-vs-promo-price",
+              "detail": "$499 is displayed against a struck-through $659, with no promotion dates published.",
+              "source": "https://www.tiltfive.com/shop"
+            }
+          ],
+          "source": "https://www.tiltfive.com/shop",
+          "verifiedOn": "2026-08-25"
+        },
+        {
+          "name": "Tilt Five: Ready Player 1 Bundle",
+          "launched": "",
+          "priceVerbatim": "$359",
+          "availability": "out-of-stock",
+          "regions": "One global storefront at tiltfive.com/shop, priced in USD; no national storefront variant found (see the Game Night Bundle entry for the paths probed).",
+          "variantSummary": "1 configuration; no colour, lens or frame options offered",
+          "devRelevance": "1x Glasses, 1x Wand, 1x XE Gameboard, 1x Kickstand Set, 1x USB cable, 1x Cleaning cloth, 1x USB Type-C to Type-A adapter. The single-headset entry point and the cheapest listed way to run third-party code on real hardware — and, unusually for this map, not a trap: the cheapest SKU is fully SDK-capable, because Tilt Five sells no tiered devkit (\"Every kit is a developer kit\") and no capability differs across the three bundles. No struck-through comparator price is shown against it. Marked \"*Requires PC or Android\". Verified 2026-08-25.",
+          "ambiguities": [
+            {
+              "kind": "out-of-stock",
+              "detail": "Same page-level status as the rest of the shop: H1 \"Out of Stock\", and this SKU's \"Buy Now\" button is href=\"#\".",
+              "source": "https://www.tiltfive.com/shop"
+            },
+            {
+              "kind": "free-sdk-paid-hardware",
+              "detail": "The SDK is free and downloads without an account, so writing code costs nothing; this SKU is the cheapest listed price for running it on hardware, and it cannot be bought from the vendor today. The gap between \"can develop\" and \"can run\" is the whole story on this platform.",
+              "source": "https://www.tiltfive.com/make/home"
+            },
+            {
+              "kind": "dev-price-differs-from-consumer",
+              "detail": "The Tilt Five Developer Program is the one first-party route that can put hardware in a developer's hands while the store is empty: \"Tilt Five provides funding, hardware, tools, demos, marketing support and more.\" It is an application with no published price, criteria or turnaround.",
+              "source": "https://www.tiltfive.com/make/developer-program"
+            },
+            {
+              "kind": "accessory-required-for-key-feature",
+              "detail": "The glasses only produce an image over a retroreflective game board, so the bundled XE Gameboard is not an optional accessory — without it the system has no display surface at all. Spare boards are listed separately at $59 (LE) and $69 (XE), with the same dead \"Buy Now\" anchors.",
+              "source": "https://www.tiltfive.com/shop"
+            }
+          ],
+          "source": "https://www.tiltfive.com/shop",
+          "verifiedOn": "2026-08-25"
+        }
+      ],
+      "outOfScopeModels": [
+        {
+          "name": "LE Gameboard ($59)",
+          "reason": "Accessory, not eyewear — a retroreflective play surface listed under \"Accessories (REQUIRES A TILT FIVE SYSTEM!!!)\". Load-bearing rather than optional (the glasses produce no image without a board), but it is not a wearable and does not belong in a smart-glasses model catalogue. Same status as the rest of the shop: dead \"Buy Now\" anchor."
+        },
+        {
+          "name": "XE Gameboard ($69)",
+          "reason": "Accessory, not eyewear. The larger board, bundled with all three kits and sold separately with a folding kickstand. Same exclusion and same out-of-stock status as the LE."
+        },
+        {
+          "name": "Tilt Five Wand",
+          "reason": "Accessory, not eyewear — the 6DoF tracked controller. Bundled one per headset with every kit and not offered as a standalone SKU on the shop page, so it has no price of its own to catalogue."
+        },
+        {
+          "name": "Standalone Tilt Five Glasses SKU",
+          "reason": "Does not exist. The eyewear is sold only inside the three bundles; there is no glasses-only line item on tiltfive.com/shop, so a per-unit glasses price cannot be quoted from a primary source."
+        }
+      ],
+      "verifiedOn": "2026-08-25"
     }
   ]
 }
