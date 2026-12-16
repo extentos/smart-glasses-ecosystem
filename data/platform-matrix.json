@@ -349,6 +349,51 @@
       }
     },
     {
+      "id": "mira",
+      "name": "MIRA",
+      "tier": "primary",
+      "review": false,
+      "cells": {
+        "sdk": {
+          "status": "yes",
+          "label": "Official Rust SDK (miralib) + cargo mira CLI",
+          "note": "Public developer docs and a published Rust crate (miralib on docs.rs). Apps implement one miralib::App type (start/tick/event/message/stop). The docs also ship a SKILL.md so AI coding agents (e.g. Claude Code) can build and package apps.",
+          "source": "https://trymira.com/docs/how-apps-work"
+        },
+        "appModel": {
+          "status": "yes",
+          "label": "On-glasses WASM app + optional phone page",
+          "note": "Glasses half is Rust compiled to WebAssembly and runs on the glasses (display, taps/swipes, head tracking). Optional phone half is HTML/CSS/JS running inside the MIRA iPhone app (phone screen, networking, storage, mic audio, voice commands). The halves exchange small text messages over Bluetooth. Installed apps open on the glasses without the phone.",
+          "source": "https://trymira.com/docs/how-apps-work"
+        },
+        "distribution": {
+          "status": "partial",
+          "label": "Sideload a single HTML file via the iPhone app",
+          "note": "cargo mira build packages the app into one HTML file. Users add it in the MIRA iPhone app (Apps -> Build your own app -> choose file -> Install). Sharing is done by sending the file directly; the recipient installs it the same way. No app store is documented.",
+          "source": "https://trymira.com/docs/install-and-update"
+        },
+        "publicPublishing": {
+          "status": "partial",
+          "label": "No store; open self-distribution",
+          "note": "Any developer can build and share an app file without an application or allowlist. MIRA runs automated checks on the file at install; no human review is documented. There is no public listing or store channel.",
+          "source": "https://trymira.com/docs/install-and-update"
+        },
+        "displayUi": {
+          "status": "yes",
+          "label": "640x480 per eye, 16-level grayscale",
+          "note": "Apps draw directly: lines, Bezier curves, rects, circles, triangles, 4-bit grayscale bitmaps, UTF-8 text at 18/24/32/40 px, and depth layering (-8 to 8). One display per eye. Animate by redrawing (no video API). MIRA's own answers can appear on top of an app.",
+          "source": "https://trymira.com/docs/drawing"
+        },
+        "aiAccess": {
+          "status": "partial",
+          "label": "BYO-AI via phone page; voice commands + dictation",
+          "note": "Phone page exposes voice commands (setVoiceCommands) and dictation (startDictation) and handles networking, so apps can call their own AI. The docs describe no API for calling MIRA's built-in assistant.",
+          "source": "https://trymira.com/docs/voice"
+        }
+      },
+      "href": null
+    },
+    {
       "id": "vuzix",
       "name": "Vuzix",
       "href": "/docs/ecosystem/platforms/vuzix",

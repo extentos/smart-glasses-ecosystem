@@ -1398,6 +1398,39 @@
       "verifiedOn": "2026-07-30"
     },
     {
+      "platformId": "mira",
+      "platformShape": "single-device",
+      "maintenanceTier": "liveness",
+      "cheapestPathToRunCode": "MIRA Glasses is the only device and the only way to run code on it. The listed price is $649 USD without prescription, with the MIRA ring included (on sale for $574 USD at the time of verification). The SDK, the docs and the cargo mira build tool are free and public, and an app is installed by adding a single HTML file in the MIRA iPhone app, so the glasses plus an iPhone are the whole setup.",
+      "models": [
+        {
+          "name": "MIRA Glasses",
+          "maker": "MIRA",
+          "priceVerbatim": "Product page: non-prescription \"$574\" (shown as \"was $649\"); prescription \"$674\" (shown as \"was $749\"). The control ring is listed in \"What's in the box\" and has no separate price. \"Free shipping.\"",
+          "availability": "buyable-now",
+          "launched": "Not stated on the product page.",
+          "regions": "\"US shipping only.\" \"Ships within 24 hours when you order before 2 PM PT on a weekday.\" The product page notes the next prescription batch ships in January.",
+          "variantSummary": "One frame (matte black, clear lenses, 1.74 index), sold non-prescription or with single-vision prescription lenses (an optional reading ADD from 0.00 to +3.50). Box: glasses, control ring, 3 replaceable nose pads, USB-C charger, case and microfiber cloth. Specs from the product page: dual waveguide display at 640 x 480 with a 28 degree field of view, dual MEMS microphones, dual built-in speakers, no camera, 15 hours of battery, 40-minute charge, 39 g.",
+          "devRelevance": "Third-party apps are written in Rust against the public miralib crate, compiled to WebAssembly and run on the glasses, with an optional HTML/JS phone page inside the MIRA iPhone app for networking, storage, mic audio and voice commands. cargo mira build packages an app as one HTML file that the user installs from the iPhone app. Apps draw directly on the 640 x 480 per-eye grayscale display. The companion app is iPhone only (\"We only support iOS right now\").",
+          "ambiguities": [
+            {
+              "kind": "other",
+              "detail": "The $574 and $674 prices were a limited-time sale at verification; the regular prices shown are $649 and $749.",
+              "source": "https://trymira.com/products/mira-glasses"
+            },
+            {
+              "kind": "other",
+              "detail": "The product page lists single-vision prescriptions with an optional ADD but does not list progressive lenses as a purchasable option.",
+              "source": "https://trymira.com/products/mira-glasses"
+            }
+          ],
+          "source": "https://trymira.com/products/mira-glasses ; https://trymira.com/user-guide ; https://trymira.com/docs/how-apps-work ; https://trymira.com/docs/install-and-update ; https://trymira.com/docs/drawing",
+          "verifiedOn": "2026-12-16"
+        }
+      ],
+      "verifiedOn": "2026-12-16"
+    },
+    {
       "platformId": "vuzix",
       "platformShape": "one-maker-several-models",
       "maintenanceTier": "model",
